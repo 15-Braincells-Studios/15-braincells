@@ -154,6 +154,10 @@ namespace Project.Scripts.Core
         // The finished sentence for a clue, like "The King has summoned me to the study tonight."
         public string Render(GenClue clue) => Renderer.Render(clue);
 
+        // Fills a template like "Issued by {victim}" with the clue's values. See ClueTextRenderer.RenderTemplate.
+        public string RenderTemplate(string template, GenClue clue, IReadOnlyDictionary<string, string> extra = null) =>
+            Renderer.RenderTemplate(template, clue, extra);
+
         // A room as used in a sentence, like "the library" or "the King's bedroom".
         public string RenderRoom(PlacedRoom room) => Renderer.RenderRoom(room);
 
