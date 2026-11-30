@@ -78,7 +78,7 @@ public class PauseMenuManager : MonoBehaviour
     {
 	    if (!_escapeAction.WasPressedThisFrame()) return;
 
-	    // The game is over and the result screen is showing: don't pause on top of it
+	    // The player has signed (review or result screen is showing): don't pause or close on top of it
 	    if (accuseDoor != null && accuseDoor.HasAccused) return;
 
 	    if (!isPaused)

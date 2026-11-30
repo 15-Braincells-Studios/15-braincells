@@ -46,6 +46,13 @@ public class AccuseDoor : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
+    // Called when the player signs. The canvas stays open so they can review their answers,
+    // but Cancel/Escape and the door itself can't be used anymore.
+    public void LockAccusation()
+    {
+        HasAccused = true;
+    }
+
     // After an accusation hide the canvas, but leave the player frozen.
     // The HUD stays hidden too (no PlayerHud.Show), since the result screen comes next.
     public void FinishAccusation()

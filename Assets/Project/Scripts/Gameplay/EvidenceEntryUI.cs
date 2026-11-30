@@ -15,6 +15,8 @@ public class EvidenceEntryUI : MonoBehaviour
     private ClueData clue;
     private EvidencePicker picker;
 
+    public ClueData Clue => clue;
+
     public void Setup(ClueData clueData, EvidencePicker evidencePicker)
     {
         clue = clueData;
@@ -34,5 +36,12 @@ public class EvidenceEntryUI : MonoBehaviour
     {
         if (background != null)
             background.color = selected ? selectedColor : normalColor;
+    }
+
+    // Review mode after signing: the row becomes plain text that can't be clicked.
+    public void Lock()
+    {
+        button.enabled = false;
+        SetSelected(false);
     }
 }

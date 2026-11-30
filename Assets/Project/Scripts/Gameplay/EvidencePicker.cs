@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EvidencePicker : MonoBehaviour
 {
@@ -67,6 +68,27 @@ public class EvidencePicker : MonoBehaviour
 
         RefreshText();
         return Selected.Contains(clue);
+    }
+
+    // Review mode after signing: hide every row that wasn't picked and lock the rest.
+    // Only the rows change, never this GameObject: OnEnable -> Rebuild() would clear Selected.
+    public void ShowSelectedOnly()
+    {
+        foreach (Transform child in listParent)
+        {
+            EvidenceEntryUI entry = child.GetComponent<EvidenceEntryUI>();
+            if (entry == null) continue;
+
+            bool keep = Selected.Contains(entry.Clue);
+            child.gameObject.SetActive(keep);
+            if (keep) entry.Lock();
+        }
+
+        // The list got shorter, so jump back to the top
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)listParent);
+        ScrollRect scrollRect = listParent.GetComponentInParent<ScrollRect>();
+        if (scrollRect != null)
+            scrollRect.verticalNormalizedPosition = 1f;
     }
 
     void RefreshText()
