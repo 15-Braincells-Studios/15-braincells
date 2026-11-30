@@ -2748,6 +2748,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_Dropdown
+--- !u!1 &1837508390 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
+  m_PrefabInstance: {fileID: 398457631984597513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1837508391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837508390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
+  dialog: {fileID: 0}
+  wanderWidth: 5
+  wanderDepth: 5
+  moveSpeed: 1.5
+  turnSpeed: 6
+  minWait: 1
+  maxWait: 3
 --- !u!1001 &1838439314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3260,7 +3284,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1837508391}
   m_SourcePrefab: {fileID: 100100000, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
 --- !u!1001 &614667908910007685
 PrefabInstance:
