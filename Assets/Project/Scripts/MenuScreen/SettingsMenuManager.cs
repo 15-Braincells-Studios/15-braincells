@@ -6,7 +6,6 @@ using TMPro;
 using Project.Scripts.Core;
 using Unity.Cinemachine;
 
-[RequireComponent(typeof(CinemachineCamera))]
 public class SettingsMenuManager : MonoBehaviour
 {
     [Header("Settings Panels")] [SerializeField]
@@ -70,7 +69,8 @@ public class SettingsMenuManager : MonoBehaviour
     public float maxFOV = 110f;
     
     private Resolution[] resolutions;
-    private CinemachineCamera vcam;
+    
+    private CameraSettings cameraSettings;
     
     private void Start()
     {
@@ -95,6 +95,9 @@ public class SettingsMenuManager : MonoBehaviour
     
     private void fovConfig()
     {
+        // Is null in the main menu (no player there); that's fine, we just save the value
+        cameraSettings = FindFirstObjectByType<CameraSettings>();
+        
         fovSlider.minValue = minFOV;
         fovSlider.maxValue = maxFOV;
         fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 40f));
@@ -106,17 +109,13 @@ public class SettingsMenuManager : MonoBehaviour
     //update the fov slider and adjust it in realtime
     public void UpdateFOV(float value)
     {
-        vcam = GetComponent<CinemachineCamera>();
-        Apply(PlayerPrefs.GetFloat("FOV", defaultFOV));
         PlayerPrefs.SetFloat("FOV", value);
-        PlayerPrefs.Save();
+            PlayerPrefs.Save();
+        
+        if (cameraSettings != null)
+            cameraSettings.Apply(value);
     }
     
-    //adjusting the view lens based on the fov
-    public void Apply(float fov)
-    {
-        vcam.Lens.FieldOfView = Mathf.Clamp(fov, minFOV, maxFOV);
-    }
     // CATEGORY SWITCHING
 
     public void ShowAudioSettings()
