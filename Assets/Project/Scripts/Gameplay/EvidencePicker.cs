@@ -14,6 +14,8 @@ public class EvidencePicker : MonoBehaviour
 
     [Tooltip("Every case has exactly 5 pieces of evidence: when/where, method, fake alibi, contradiction, motive.")]
     public int maxSelected = 5;
+    [Tooltip("Counter text. {0} = how many are selected, {1} = the maximum.")]
+    public string counterFormat = "[{0}/{1}]";
 
     [Header("Review (after signing)")]
     [Tooltip("Replaces the [x/5] counter after signing.")]
@@ -136,6 +138,6 @@ public class EvidencePicker : MonoBehaviour
     void RefreshText()
     {
         if (selectedText != null)
-            selectedText.text = $"[{Selected.Count}/{maxSelected}]";
+            selectedText.text = string.Format(counterFormat, Selected.Count, maxSelected);
     }
 }
