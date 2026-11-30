@@ -35,6 +35,10 @@ public class AccuseManager : MonoBehaviour
     public GameObject closeButton;
     [Tooltip("Shown after signing. Its OnClick should call AccuseManager.ContinueToResults.")]
     public GameObject continueButton;
+    [Tooltip("Colour of a correct answer or correct evidence after signing.")]
+    public Color correctColor = new Color32(0x2E, 0x6B, 0x2F, 0xFF); // dark green, same as the result screen
+    [Tooltip("Colour of a wrong answer or wrong evidence after signing.")]
+    public Color wrongColor = new Color32(0x8B, 0x1E, 0x1E, 0xFF);   // dark red, same as the result screen
 
     [Header("Optional")]
     [Tooltip("Keep your old rule: also require all clue items to be collected. Turn off until supporting evidence is implemented.")]
@@ -127,7 +131,7 @@ public class AccuseManager : MonoBehaviour
         accuseDoor.LockAccusation();
         timer.StopTimer();
 
-        EnterReviewMode();
+        EnterReviewMode(correctTargetID, correctCulpritID);
     }
 
     // Continue button (only visible after signing). Closes the canvas and shows the result.
@@ -144,22 +148,23 @@ public class AccuseManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    // Turns the filled-in form into a read-only report
-    private void EnterReviewMode()
+    // Turns the filled-in form into a read-only, marked report
+    private void EnterReviewMode(string correctTargetID, string correctCulpritID)
     {
-        ShowAnswer(targetDropdown, targetAnswerText);
-        ShowAnswer(culpritDropdown, culpritAnswerText);
+        ShowAnswer(targetDropdown, targetAnswerText, targetCorrect, correctTargetID);
+        ShowAnswer(culpritDropdown, culpritAnswerText, culpritCorrect, correctCulpritID);
 
         if (evidencePicker != null)
-            evidencePicker.ShowSelectedOnly();
+            evidencePicker.ShowSelectedOnly(correctColor, wrongColor);
 
         if (signButton != null) signButton.SetActive(false);
         if (closeButton != null) closeButton.SetActive(false);
         if (continueButton != null) continueButton.SetActive(true);
     }
 
-    // Swap a dropdown for a plain text with the chosen name
-    private void ShowAnswer(TMP_Dropdown dropdown, TMP_Text answerText)
+    // Swap a dropdown for a plain text with the chosen name, marked right (green) or wrong (red).
+    // A wrong answer is struck through, with the right name after it: "Chef → Prince"
+    private void ShowAnswer(TMP_Dropdown dropdown, TMP_Text answerText, bool correct, string correctID)
     {
         if (dropdown == null) return;
 
@@ -169,7 +174,25 @@ public class AccuseManager : MonoBehaviour
             return;
         }
 
-        answerText.text = dropdown.options[dropdown.value].text;
+        string chosen = dropdown.options[dropdown.value].text;
+
+        if (correct)
+        {
+            answerText.color = correctColor;
+            answerText.text = chosen;
+        }
+        else
+        {
+            string rightName = CaseManager.Instance.GetDisplayName(correctID);
+            string green = ColorUtility.ToHtmlStringRGBA(correctColor);
+
+            answerText.color = wrongColor;
+            answerText.text = $"<s>{chosen}</s>  <color=#{green}>→ {rightName}</color>";
+
+            // "wrong → right" can be wider than the dropdown was; let it run on instead of being cut off
+            answerText.overflowMode = TextOverflowModes.Overflow;
+        }
+
         answerText.gameObject.SetActive(true);
         dropdown.gameObject.SetActive(false);
     }
@@ -182,7 +205,7 @@ public class AccuseManager : MonoBehaviour
             return 0;
 
         return evidencePicker.Selected
-            .Where(clue => clue.generatorClue != null && clue.generatorClue.IsEvidence)
+            .Where(EvidencePicker.IsRealEvidence)
             .Select(clue => clue.generatorClue)
             .Distinct()
             .Count();

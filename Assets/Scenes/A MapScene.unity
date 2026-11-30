@@ -10864,6 +10864,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4857495611453114678, guid: 3f098f90fc1bb284fa8552d0c0ab4bcc, type: 3}
   m_PrefabInstance: {fileID: 1705769652}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &66082632 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4368065007655200771, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &66086121 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5888202501199529565, guid: 3b5fd672c3d1fb04a93e22c3ed54aa44, type: 3}
@@ -27042,6 +27047,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 871278710187444172, guid: bb37b2f35d32c2c479938493bb946103, type: 3}
   m_PrefabInstance: {fileID: 880495960}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &168545689 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7472293409816088737, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &168700077
 PrefabInstance:
@@ -51497,6 +51507,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9755f5c6a33cb64da844e430813d915, type: 3}
+--- !u!1 &324897552 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8755919412665465644, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &324918704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -118204,6 +118219,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5888202501199529565, guid: 3b5fd672c3d1fb04a93e22c3ed54aa44, type: 3}
   m_PrefabInstance: {fileID: 1689211228}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &735065303 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7384627426078538316, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &735174576
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131360,6 +131386,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3254956945725381708, guid: a436993fc9fc9f04c9259b16d9af4e40, type: 3}
   m_PrefabInstance: {fileID: 822964338}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &823020410 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8223221851488473060, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &823174204 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6894951946036467895, guid: b9755f5c6a33cb64da844e430813d915, type: 3}
@@ -319690,6 +319727,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1609153922}
     - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: signButton
+      value: 
+      objectReference: {fileID: 324897552}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: closeButton
+      value: 
+      objectReference: {fileID: 66082632}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
       propertyPath: clueManager
       value: 
       objectReference: {fileID: 596244748}
@@ -319697,6 +319742,10 @@ PrefabInstance:
       propertyPath: resultScreen
       value: 
       objectReference: {fileID: 533159893}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: continueButton
+      value: 
+      objectReference: {fileID: 168545689}
     - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
       propertyPath: evidencePicker
       value: 
@@ -319709,6 +319758,14 @@ PrefabInstance:
       propertyPath: culpritDropdown
       value: 
       objectReference: {fileID: 50639374}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: targetAnswerText
+      value: 
+      objectReference: {fileID: 823020410}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: culpritAnswerText
+      value: 
+      objectReference: {fileID: 735065303}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -344597,6 +344654,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7858619531176974383, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1995620503}
     - target: {fileID: 8123707413032999284, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
