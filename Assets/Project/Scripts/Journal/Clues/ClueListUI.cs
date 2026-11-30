@@ -37,6 +37,12 @@ public class ClueListUI : MonoBehaviour
     // Displays the selected clue on the right page
     public void ShowClue(ClueData clue)
     {
+        clueImage.color = new Color(
+            clueImage.color.r,
+            clueImage.color.g,
+            clueImage.color.b,
+            1f
+        );
         clueImage.sprite = clue.clueImage;
         clueImage.enabled = clue.clueImage != null;
 
