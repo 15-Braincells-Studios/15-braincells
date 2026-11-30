@@ -4,7 +4,6 @@ using Project.Scripts.NPC;
 
 public class NPC_Set_Wander : MonoBehaviour
 {
-    [SerializeField] private Dialog dialog;
     
     [Header("Waypoints")]
     public List<Transform> waypoints;
@@ -34,11 +33,6 @@ public class NPC_Set_Wander : MonoBehaviour
 
     void Update()
     {
-        if (dialog != null && dialog.IsInteracting)
-        {
-            // stop all movement until dialogue is finished
-            return;
-        }
         
         if (points.Count == 0) return;
         if (waitTimer > 0)

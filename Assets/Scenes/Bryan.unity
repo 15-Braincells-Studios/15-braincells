@@ -946,7 +946,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 641772735}
+    m_TransformParent: {fileID: 664776766}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3bb8b2d93625e134e9ef18ec0bfd4bd7, type: 3}
       propertyPath: m_LocalScale.x
@@ -1103,9 +1103,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 934416609f3b3d64084ae841260a2848, type: 3}
---- !u!4 &641772735 stripped
+--- !u!4 &664776766 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 5186734951224569142, guid: 5affe28a1f5730c45bc1fad97e6b0ed5, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2500507767770625157, guid: 5affe28a1f5730c45bc1fad97e6b0ed5, type: 3}
   m_PrefabInstance: {fileID: 794114759}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &693651277
@@ -1435,10 +1435,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5186734951224569142, guid: 5affe28a1f5730c45bc1fad97e6b0ed5, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 2500507767770625157, guid: 5affe28a1f5730c45bc1fad97e6b0ed5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 132953989}
-    - targetCorrespondingSourceObject: {fileID: 5186734951224569142, guid: 5affe28a1f5730c45bc1fad97e6b0ed5, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 2500507767770625157, guid: 5affe28a1f5730c45bc1fad97e6b0ed5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1880789109}
     m_AddedComponents: []
@@ -2092,7 +2092,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 641772735}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 13f183df5929eeb4e90281caa2805b48, type: 3}
       propertyPath: m_LocalScale.z
@@ -2748,30 +2748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_Dropdown
---- !u!1 &1837508390 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-  m_PrefabInstance: {fileID: 398457631984597513}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1837508391
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1837508390}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
 --- !u!1001 &1838439314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3284,10 +3260,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1837508391}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
 --- !u!1001 &614667908910007685
 PrefabInstance:
