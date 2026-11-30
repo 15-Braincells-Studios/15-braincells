@@ -4,6 +4,9 @@ using UnityEngine;
 // Uses smooth Perlin noise (not Random) so it looks like real fire, and every torch
 // gets its own random offset so they never flicker in sync.
 // Shadows are handed out by TorchShadowManager, only the torches closest to the camera get them.
+// The flame only gets its height changed here (a transform change). Its colour flicker and random seed
+// live in the StylizedFlame shader, so we never touch the material: a MaterialPropertyBlock would
+// break the SRP Batcher for every flame.
 public class TorchFlicker : MonoBehaviour
 {
     [Header("References")]
@@ -38,10 +41,6 @@ public class TorchFlicker : MonoBehaviour
     private Vector3 lightBasePosition;
     private Vector3 flameBaseScale;
     private float shadowWeight;
-    private MaterialPropertyBlock flameProperties;
-
-    private static readonly int FlameIntensityId = Shader.PropertyToID("_FlameIntensity");
-    private static readonly int SeedId = Shader.PropertyToID("_Seed");
 
     void Awake()
     {
@@ -51,13 +50,7 @@ public class TorchFlicker : MonoBehaviour
             lightBasePosition = torchLight.transform.localPosition;
 
         if (flameRenderer != null)
-        {
             flameBaseScale = flameRenderer.transform.localScale;
-            flameProperties = new MaterialPropertyBlock();
-            flameRenderer.GetPropertyBlock(flameProperties);
-            flameProperties.SetFloat(SeedId, seed);
-            flameRenderer.SetPropertyBlock(flameProperties);
-        }
 
         // no shadows until the manager says this torch is close enough
         SetShadowWeight(0f);
@@ -104,10 +97,6 @@ public class TorchFlicker : MonoBehaviour
                 flameBaseScale.x,
                 flameBaseScale.y * flameStrength * Mathf.Max(IntensityMultiplier, 0f),
                 flameBaseScale.z);
-
-            flameRenderer.GetPropertyBlock(flameProperties);
-            flameProperties.SetFloat(FlameIntensityId, Mathf.Lerp(0.9f, 1.1f, flicker));
-            flameRenderer.SetPropertyBlock(flameProperties);
         }
     }
 

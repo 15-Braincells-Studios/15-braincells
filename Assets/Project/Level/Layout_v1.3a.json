@@ -1,0 +1,1655 @@
+{
+ "name": "Map_v1.3a",
+ "source": "Figma v1.3a (10 Figma units = 1 m). Plan x = east (Unity +X), plan y = south (Unity -Z).",
+ "origin": [
+  80,
+  0,
+  40
+ ],
+ "storeyHeight": 4,
+ "floors": [
+  {
+   "id": "F1",
+   "label": "F1 Ground floor",
+   "level": 0,
+   "floorPrefab": "stone",
+   "rooms": [
+    {
+     "name": "Staff bed room",
+     "kind": "room",
+     "rect": [
+      -20,
+      -13,
+      -12,
+      -8
+     ],
+     "roomNameKey": "",
+     "displayName": "Staff bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Staff bedroom",
+     "kind": "room",
+     "rect": [
+      -20,
+      -8,
+      -12,
+      -3
+     ],
+     "roomNameKey": "",
+     "displayName": "Staff bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Staff work room",
+     "kind": "room",
+     "rect": [
+      -20,
+      -3,
+      -12,
+      9
+     ],
+     "roomNameKey": "",
+     "displayName": "Staff work room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Staff room",
+     "kind": "room",
+     "rect": [
+      -20,
+      9,
+      -12,
+      18
+     ],
+     "roomNameKey": "room_staff_room",
+     "displayName": "Staff room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Stairs west",
+     "kind": "stairs",
+     "rect": [
+      -20,
+      18,
+      -12,
+      22
+     ],
+     "roomNameKey": "",
+     "displayName": "Stairs",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Alchemy room",
+     "kind": "room",
+     "rect": [
+      -20,
+      22,
+      -12,
+      29
+     ],
+     "roomNameKey": "room_alchemy_room",
+     "displayName": "Alchemy room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Infirmary",
+     "kind": "room",
+     "rect": [
+      -20,
+      29,
+      -12,
+      40
+     ],
+     "roomNameKey": "room_infirmary",
+     "displayName": "Infirmary",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Ballroom",
+     "kind": "room",
+     "rect": [
+      -22,
+      40,
+      -12,
+      61
+     ],
+     "roomNameKey": "room_ballroom",
+     "displayName": "Ballroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Staff corridor",
+     "kind": "corridor",
+     "rect": [
+      -12,
+      -13,
+      -8,
+      47
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "North corridor west",
+     "kind": "corridor",
+     "rect": [
+      -8,
+      -4,
+      0,
+      0
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "North corridor mid",
+     "kind": "corridor",
+     "rect": [
+      0,
+      -4,
+      10,
+      0
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Stairs north",
+     "kind": "stairs",
+     "rect": [
+      0,
+      -8,
+      10,
+      -4
+     ],
+     "roomNameKey": "",
+     "displayName": "Stairs",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Parlor room",
+     "kind": "room",
+     "rect": [
+      10,
+      -9,
+      18,
+      0
+     ],
+     "roomNameKey": "room_parlor",
+     "displayName": "Parlor room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "North corridor east",
+     "kind": "corridor",
+     "rect": [
+      18,
+      -4,
+      27,
+      0
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Throne room",
+     "kind": "hall",
+     "rect": [
+      0,
+      0,
+      20,
+      32
+     ],
+     "roomNameKey": "room_throne_room",
+     "displayName": "Throne room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "West courtyard",
+     "kind": "room",
+     "rect": [
+      -8,
+      0,
+      0,
+      32
+     ],
+     "roomNameKey": "",
+     "displayName": "Courtyard",
+     "floorPrefab": ""
+    },
+    {
+     "name": "East courtyard",
+     "kind": "room",
+     "rect": [
+      20,
+      0,
+      27,
+      32
+     ],
+     "roomNameKey": "",
+     "displayName": "Courtyard",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Guards corridor",
+     "kind": "corridor",
+     "rect": [
+      27,
+      -12,
+      31,
+      48
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Guards room 1",
+     "kind": "room",
+     "rect": [
+      31,
+      -12,
+      39,
+      -7
+     ],
+     "roomNameKey": "room_guards_room",
+     "displayName": "Guards room 1",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Guards room 2",
+     "kind": "room",
+     "rect": [
+      31,
+      -7,
+      39,
+      -2
+     ],
+     "roomNameKey": "room_guards_room",
+     "displayName": "Guards room 2",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Armory",
+     "kind": "room",
+     "rect": [
+      31,
+      -2,
+      39,
+      9
+     ],
+     "roomNameKey": "room_armory",
+     "displayName": "Armory",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Storage",
+     "kind": "room",
+     "rect": [
+      31,
+      9,
+      39,
+      19
+     ],
+     "roomNameKey": "",
+     "displayName": "Storage",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Stairs east",
+     "kind": "stairs",
+     "rect": [
+      31,
+      19,
+      39,
+      23
+     ],
+     "roomNameKey": "",
+     "displayName": "Stairs",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Kitchen",
+     "kind": "room",
+     "rect": [
+      31,
+      23,
+      39,
+      32
+     ],
+     "roomNameKey": "room_kitchen",
+     "displayName": "Kitchen",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Kitchen storage",
+     "kind": "room",
+     "rect": [
+      31,
+      32,
+      39,
+      41
+     ],
+     "roomNameKey": "room_kitchen_storage",
+     "displayName": "Kitchen storage",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Pantry",
+     "kind": "room",
+     "rect": [
+      35,
+      38,
+      39,
+      41
+     ],
+     "roomNameKey": "",
+     "displayName": "Pantry",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Dining room",
+     "kind": "room",
+     "rect": [
+      31,
+      41,
+      41,
+      62
+     ],
+     "roomNameKey": "room_dining_room",
+     "displayName": "Dining room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "South corridor",
+     "kind": "corridor",
+     "rect": [
+      -8,
+      32,
+      2,
+      36
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Closet",
+     "kind": "room",
+     "rect": [
+      -5,
+      36,
+      2,
+      40
+     ],
+     "roomNameKey": "",
+     "displayName": "Closet",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance room",
+     "kind": "hall",
+     "rect": [
+      2,
+      32,
+      18,
+      46
+     ],
+     "roomNameKey": "room_entrance",
+     "displayName": "Entrance room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Small ball room",
+     "kind": "room",
+     "rect": [
+      18,
+      32,
+      27,
+      44
+     ],
+     "roomNameKey": "room_small_ball_room",
+     "displayName": "Small ball room",
+     "floorPrefab": ""
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "label": "F2 First floor",
+   "level": 1,
+   "floorPrefab": "wood",
+   "rooms": [
+    {
+     "name": "Princess bedroom",
+     "kind": "room",
+     "rect": [
+      -20,
+      -1,
+      -12,
+      8
+     ],
+     "roomNameKey": "",
+     "displayName": "Princess's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Toilet west",
+     "kind": "room",
+     "rect": [
+      -20,
+      8,
+      -16,
+      12
+     ],
+     "roomNameKey": "",
+     "displayName": "Toilet",
+     "floorPrefab": "stone"
+    },
+    {
+     "name": "Hall west",
+     "kind": "corridor",
+     "rect": [
+      -16,
+      8,
+      -12,
+      12
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Fancy bathroom",
+     "kind": "room",
+     "rect": [
+      -20,
+      12,
+      -12,
+      18
+     ],
+     "roomNameKey": "room_royal_bathroom",
+     "displayName": "Fancy bathroom",
+     "floorPrefab": "stone"
+    },
+    {
+     "name": "Stairs west",
+     "kind": "stairs",
+     "rect": [
+      -20,
+      18,
+      -12,
+      22
+     ],
+     "roomNameKey": "",
+     "displayName": "Stairs",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Prince bedroom",
+     "kind": "room",
+     "rect": [
+      -20,
+      22,
+      -12,
+      32
+     ],
+     "roomNameKey": "",
+     "displayName": "Prince's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "West corridor",
+     "kind": "corridor",
+     "rect": [
+      -12,
+      -4,
+      -8,
+      32
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "South corridor",
+     "kind": "corridor",
+     "rect": [
+      -12,
+      32,
+      2,
+      36
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Guest room 1",
+     "kind": "room",
+     "rect": [
+      -8,
+      36,
+      -3,
+      42
+     ],
+     "roomNameKey": "room_guest_room",
+     "displayName": "Guest room 1",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Guest room 2",
+     "kind": "room",
+     "rect": [
+      -3,
+      36,
+      2,
+      42
+     ],
+     "roomNameKey": "room_guest_room",
+     "displayName": "Guest room 2",
+     "floorPrefab": ""
+    },
+    {
+     "name": "King study room",
+     "kind": "room",
+     "rect": [
+      -8,
+      0,
+      0,
+      5
+     ],
+     "roomNameKey": "room_study_room",
+     "displayName": "King study room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "King bedroom",
+     "kind": "room",
+     "rect": [
+      -8,
+      5,
+      0,
+      16
+     ],
+     "roomNameKey": "",
+     "displayName": "King's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Small room",
+     "kind": "room",
+     "rect": [
+      -8,
+      16,
+      0,
+      21
+     ],
+     "roomNameKey": "room_small_room_1",
+     "displayName": "Small room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Queen bedroom",
+     "kind": "room",
+     "rect": [
+      -8,
+      21,
+      0,
+      32
+     ],
+     "roomNameKey": "",
+     "displayName": "Queen's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "North corridor west",
+     "kind": "corridor",
+     "rect": [
+      -8,
+      -4,
+      10,
+      0
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Stairs landing north",
+     "kind": "corridor",
+     "rect": [
+      0,
+      -8,
+      2,
+      -4
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Stairs north",
+     "kind": "stairs",
+     "rect": [
+      2,
+      -8,
+      10,
+      -4
+     ],
+     "roomNameKey": "",
+     "displayName": "Stairs",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Tower room",
+     "kind": "room",
+     "rect": [
+      10,
+      -9,
+      18,
+      0
+     ],
+     "roomNameKey": "",
+     "displayName": "Tower room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "North corridor east",
+     "kind": "corridor",
+     "rect": [
+      18,
+      -4,
+      27,
+      0
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Gallery west",
+     "kind": "corridor",
+     "rect": [
+      0,
+      0,
+      3,
+      32
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Gallery",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Gallery east",
+     "kind": "corridor",
+     "rect": [
+      17,
+      0,
+      20,
+      32
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Gallery",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Balcony",
+     "kind": "corridor",
+     "rect": [
+      3,
+      29,
+      17,
+      32
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Balcony",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Throne room (open)",
+     "kind": "void",
+     "rect": [
+      3,
+      0,
+      17,
+      29
+     ],
+     "roomNameKey": "room_throne_room",
+     "displayName": "Throne room (open)",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Head of household bedroom",
+     "kind": "room",
+     "rect": [
+      20,
+      0,
+      27,
+      6
+     ],
+     "roomNameKey": "",
+     "displayName": "Head of household's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Staff work room",
+     "kind": "room",
+     "rect": [
+      20,
+      6,
+      27,
+      14
+     ],
+     "roomNameKey": "",
+     "displayName": "Staff work room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Head chef bedroom",
+     "kind": "room",
+     "rect": [
+      20,
+      14,
+      27,
+      19
+     ],
+     "roomNameKey": "",
+     "displayName": "Head chef's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Hall east",
+     "kind": "corridor",
+     "rect": [
+      20,
+      19,
+      27,
+      23
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Head guard bedroom",
+     "kind": "room",
+     "rect": [
+      20,
+      23,
+      27,
+      30
+     ],
+     "roomNameKey": "",
+     "displayName": "Head guard's bedroom",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Head guard closet",
+     "kind": "room",
+     "rect": [
+      20,
+      30,
+      27,
+      32
+     ],
+     "roomNameKey": "",
+     "displayName": "Closet",
+     "floorPrefab": ""
+    },
+    {
+     "name": "East corridor",
+     "kind": "corridor",
+     "rect": [
+      27,
+      -4,
+      31,
+      32
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Small room NE",
+     "kind": "room",
+     "rect": [
+      31,
+      -1,
+      36,
+      2
+     ],
+     "roomNameKey": "room_small_room_2",
+     "displayName": "Small room NE",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Guest room 3",
+     "kind": "room",
+     "rect": [
+      31,
+      2,
+      36,
+      8
+     ],
+     "roomNameKey": "room_guest_room",
+     "displayName": "Guest room 3",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Hall east 2",
+     "kind": "corridor",
+     "rect": [
+      31,
+      8,
+      35,
+      12
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Toilet east",
+     "kind": "room",
+     "rect": [
+      35,
+      8,
+      39,
+      12
+     ],
+     "roomNameKey": "",
+     "displayName": "Toilet",
+     "floorPrefab": "stone"
+    },
+    {
+     "name": "Staff bathroom",
+     "kind": "room",
+     "rect": [
+      31,
+      12,
+      39,
+      19
+     ],
+     "roomNameKey": "room_staff_bathroom",
+     "displayName": "Staff bathroom",
+     "floorPrefab": "stone"
+    },
+    {
+     "name": "Stairs east",
+     "kind": "stairs",
+     "rect": [
+      31,
+      19,
+      39,
+      23
+     ],
+     "roomNameKey": "",
+     "displayName": "Stairs",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance balcony",
+     "kind": "corridor",
+     "rect": [
+      2,
+      32,
+      18,
+      34
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Balcony",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance landing west",
+     "kind": "corridor",
+     "rect": [
+      2,
+      34,
+      4,
+      38
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Balcony",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance landing east",
+     "kind": "corridor",
+     "rect": [
+      14,
+      34,
+      18,
+      38
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Balcony",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance room (open)",
+     "kind": "void",
+     "rect": [
+      4,
+      34,
+      14,
+      46
+     ],
+     "roomNameKey": "room_entrance",
+     "displayName": "Entrance room (open)",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance stairwell west",
+     "kind": "void",
+     "rect": [
+      2,
+      38,
+      4,
+      46
+     ],
+     "roomNameKey": "room_entrance",
+     "displayName": "Entrance stairwell west",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Entrance stairwell east",
+     "kind": "void",
+     "rect": [
+      14,
+      38,
+      18,
+      46
+     ],
+     "roomNameKey": "room_entrance",
+     "displayName": "Entrance stairwell east",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Library",
+     "kind": "room",
+     "rect": [
+      18,
+      32,
+      36,
+      41
+     ],
+     "roomNameKey": "room_library",
+     "displayName": "Library",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Library room",
+     "kind": "room",
+     "rect": [
+      31,
+      38,
+      36,
+      41
+     ],
+     "roomNameKey": "",
+     "displayName": "Library room",
+     "floorPrefab": ""
+    },
+    {
+     "name": "Tower shaft",
+     "kind": "void",
+     "rect": [
+      12,
+      -8,
+      16,
+      -2
+     ],
+     "roomNameKey": "room_parlor",
+     "displayName": "Parlor",
+     "floorPrefab": ""
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": -10.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "center": -9.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": -5.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "center": -4.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": 0,
+   "center": 19,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "center": 2.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": 9,
+   "center": 35,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 27,
+   "center": 11,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "center": 13.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": 25.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 27,
+   "center": 34.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 18,
+   "center": 34.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": 36,
+   "center": -3.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 35,
+   "center": 39.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": 41,
+   "center": 33.5,
+   "width": 2,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "center": 44,
+   "width": 2,
+   "marker": "gold"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -8,
+   "center": -9,
+   "width": 1,
+   "marker": "red"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 27,
+   "center": -8,
+   "width": 1,
+   "marker": "red"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": 43,
+   "width": 2,
+   "marker": "red"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": 46,
+   "center": 10,
+   "width": 2,
+   "marker": "red"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": 3,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": 13.5,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "center": 34.5,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "center": 27.5,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 10,
+   "center": -2,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -8,
+   "center": 16,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -12,
+   "center": 0.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 0,
+   "center": 24,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 31,
+   "center": 0.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 5,
+   "center": -4,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 31,
+   "center": 5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -8,
+   "center": 10.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 31,
+   "center": 13.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -12,
+   "center": 15.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 19,
+   "center": 23.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -8,
+   "center": 22.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 27,
+   "center": 26,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 30,
+   "center": 21.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 32,
+   "center": 29,
+   "width": 2,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 18,
+   "center": 33,
+   "width": 2,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 2,
+   "center": 33,
+   "width": 2,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 36,
+   "center": -0.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 36,
+   "center": -5.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 38,
+   "center": 34,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -12,
+   "center": 26.5,
+   "width": 1,
+   "marker": "gold"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -16,
+   "center": 10,
+   "width": 1,
+   "marker": "red"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 35,
+   "center": 10,
+   "width": 1,
+   "marker": "red"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -8,
+   "center": 18.5,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 10,
+   "center": -2,
+   "width": 1,
+   "marker": "assumed"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 27,
+   "center": 10,
+   "width": 1,
+   "marker": "assumed"
+  }
+ ],
+ "edges": [
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": 32,
+   "start": 8,
+   "end": 12,
+   "mode": "open",
+   "note": "Main opening throne room -> entrance (lightgrey in Figma)"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": -4,
+   "start": 0,
+   "end": 2,
+   "mode": "open",
+   "note": "Way into the north stairs"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": -12,
+   "start": 20,
+   "end": 22,
+   "mode": "open",
+   "note": "Way into the west stairs"
+  },
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 31,
+   "start": 21,
+   "end": 23,
+   "mode": "open",
+   "note": "Way into the east stairs"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 2,
+   "start": -8,
+   "end": -6,
+   "mode": "open",
+   "note": "Top of the north stairs"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": -12,
+   "start": 18,
+   "end": 20,
+   "mode": "open",
+   "note": "Top of the west stairs"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 31,
+   "start": 19,
+   "end": 21,
+   "mode": "open",
+   "note": "Top of the east stairs"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 38,
+   "start": 2,
+   "end": 4,
+   "mode": "open",
+   "note": "Top of the west entrance stairs"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 38,
+   "start": 16,
+   "end": 18,
+   "mode": "open",
+   "note": "Top of the east entrance stairs"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 2,
+   "start": 34,
+   "end": 36,
+   "mode": "wall",
+   "note": "Closes the gap next to the double door south corridor -> entrance balcony"
+  }
+ ],
+ "stairs": [
+  {
+   "name": "Stairs north",
+   "flights": [
+    {
+     "rect": [
+      2,
+      -6,
+      6,
+      -4
+     ],
+     "up": "E",
+     "baseHeight": 0
+    },
+    {
+     "rect": [
+      2,
+      -8,
+      6,
+      -6
+     ],
+     "up": "W",
+     "baseHeight": 2
+    }
+   ],
+   "landings": [
+    {
+     "rect": [
+      6,
+      -8,
+      10,
+      -4
+     ],
+     "height": 2
+    }
+   ]
+  },
+  {
+   "name": "Stairs west",
+   "flights": [
+    {
+     "rect": [
+      -16,
+      20,
+      -12,
+      22
+     ],
+     "up": "W",
+     "baseHeight": 0
+    },
+    {
+     "rect": [
+      -16,
+      18,
+      -12,
+      20
+     ],
+     "up": "E",
+     "baseHeight": 2
+    }
+   ],
+   "landings": [
+    {
+     "rect": [
+      -20,
+      18,
+      -16,
+      22
+     ],
+     "height": 2
+    }
+   ]
+  },
+  {
+   "name": "Stairs east",
+   "flights": [
+    {
+     "rect": [
+      31,
+      21,
+      35,
+      23
+     ],
+     "up": "E",
+     "baseHeight": 0
+    },
+    {
+     "rect": [
+      31,
+      19,
+      35,
+      21
+     ],
+     "up": "W",
+     "baseHeight": 2
+    }
+   ],
+   "landings": [
+    {
+     "rect": [
+      35,
+      19,
+      39,
+      23
+     ],
+     "height": 2
+    }
+   ]
+  },
+  {
+   "name": "Entrance stairs west",
+   "flights": [
+    {
+     "rect": [
+      2,
+      38,
+      4,
+      46
+     ],
+     "up": "N",
+     "baseHeight": 0
+    }
+   ],
+   "landings": []
+  },
+  {
+   "name": "Entrance stairs east",
+   "flights": [
+    {
+     "rect": [
+      16,
+      38,
+      18,
+      46
+     ],
+     "up": "N",
+     "baseHeight": 0
+    }
+   ],
+   "landings": []
+  }
+ ],
+ "torchSpacingRoom": 8,
+ "torchSpacingCorridor": 11,
+ "torchHeight": 2.4
+}
