@@ -36,6 +36,7 @@ public class PauseMenuManager : MonoBehaviour
     [Header("Game Settings")]
     [SerializeField] private string menuSceneName = "MainMenuScene";
 
+    private string mainMenuScene;
     private bool isPaused = false;
     private InputAction _escapeAction;
 	public PlayerMovement player;
@@ -182,9 +183,8 @@ public class PauseMenuManager : MonoBehaviour
 
     public void ConfirmQuit()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(menuSceneName);
-        //Application.Quit();
+	    Time.timeScale = 1f;
+	    SceneManager.LoadScene("MainMenuScene");
     }
 
 	public void BackFromSettings()
