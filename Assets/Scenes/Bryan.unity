@@ -605,6 +605,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 67f1976cd8cdf304491889a7a09738a2, type: 3}
   m_PrefabInstance: {fileID: 1005315980}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &352721230
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.566532
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.50000006
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.7435894
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467735520044097035, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8128930053132180813, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
+      propertyPath: m_Name
+      value: Vial
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 536df7e7a4d20c94b9346547b9690309, type: 3}
 --- !u!114 &362344664 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
@@ -3311,14 +3368,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 72008099}
     - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      propertyPath: TypeSpeed
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      propertyPath: characterId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
       propertyPath: clueManager
       value: 
       objectReference: {fileID: 1734125833}
@@ -3541,14 +3590,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 72008099}
     - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      propertyPath: TypeSpeed
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      propertyPath: characterId
-      value: head_guard
-      objectReference: {fileID: 0}
-    - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
       propertyPath: clueManager
       value: 
       objectReference: {fileID: 1734125833}
@@ -3637,14 +3678,6 @@ PrefabInstance:
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
-    - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      propertyPath: TypeSpeed
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      propertyPath: characterId
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
       propertyPath: clueManager
       value: 
@@ -3800,14 +3833,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 72008099}
     - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      propertyPath: TypeSpeed
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      propertyPath: characterId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
       propertyPath: clueManager
       value: 
       objectReference: {fileID: 1734125833}
@@ -3950,21 +3975,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1209737220}
     - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      propertyPath: dialogId
-      value: guard_1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
-    - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      propertyPath: TypeSpeed
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      propertyPath: characterId
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
       propertyPath: clueManager
       value: 
@@ -4233,14 +4246,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 72008099}
     - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      propertyPath: TypeSpeed
-      value: 0.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      propertyPath: characterId
-      value: weapons_master
-      objectReference: {fileID: 0}
-    - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
       propertyPath: clueManager
       value: 
       objectReference: {fileID: 1734125833}
@@ -4351,3 +4356,4 @@ SceneRoots:
   - {fileID: 8530472014967221073}
   - {fileID: 2967132107687412842}
   - {fileID: 614667908910007685}
+  - {fileID: 352721230}
