@@ -32,11 +32,14 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private TMP_Text quitQuestionText;
     [SerializeField] private TMP_Text yesButtonText;
     [SerializeField] private TMP_Text noButtonText;
+    
+    [Header("Game Settings")]
+    [SerializeField] private string menuSceneName = "MainMenuScene";
 
     private string mainMenuScene;
     private bool isPaused = false;
     private InputAction _escapeAction;
-    public PlayerMovement player;
+	public PlayerMovement player;
 
     private void Start()
     {
@@ -222,7 +225,7 @@ public class PauseMenuManager : MonoBehaviour
 
         if (quitButtonText != null)
             quitButtonText.text = Localization.Get("pause_quit");
-
+	
         if (quitQuestionText != null)
             quitQuestionText.text = Localization.Get("pause_quit_question");
 

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.Audio;
 using TMPro;
 using Project.Scripts.Core;
+using Unity.Cinemachine;
 
 public class SettingsMenuManager : MonoBehaviour
 {
@@ -52,15 +53,24 @@ public class SettingsMenuManager : MonoBehaviour
     [SerializeField] private TMP_Text ResolutionText;
     [SerializeField] private TMP_Text QualityText;
     [SerializeField] private TMP_Text fovText;
+
+    [SerializeField] private TMP_Text camerasensitivityText;
+    [SerializeField] private TMP_Text languageText;
+    
+    [SerializeField] private TMP_Text subtitleText;
+    [SerializeField] private TMP_Text subtitleBackgroundOpacityText;
     
     [Header("Camera Settings")]
     [SerializeField] private Slider fovSlider;
 
     [Header("FOV Range")]
+    [SerializeField] private float defaultFOV = 90f;
     public float minFOV = 60f;
     public float maxFOV = 110f;
     
     private Resolution[] resolutions;
+    
+    private CameraSettings cameraSettings;
     
     private void Start()
     {
@@ -85,6 +95,9 @@ public class SettingsMenuManager : MonoBehaviour
     
     private void fovConfig()
     {
+        // Is null in the main menu (no player there); that's fine, we just save the value
+        cameraSettings = FindFirstObjectByType<CameraSettings>();
+        
         fovSlider.minValue = minFOV;
         fovSlider.maxValue = maxFOV;
         fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 40f));
@@ -93,14 +106,16 @@ public class SettingsMenuManager : MonoBehaviour
         fovSlider.onValueChanged.AddListener(UpdateFOV);
     }
 
+    //update the fov slider and adjust it in realtime
     public void UpdateFOV(float value)
     {
         PlayerPrefs.SetFloat("FOV", value);
-        PlayerPrefs.Save();
+            PlayerPrefs.Save();
+        
+        if (cameraSettings != null)
+            cameraSettings.Apply(value);
     }
-
     
-
     // CATEGORY SWITCHING
 
     public void ShowAudioSettings()
@@ -404,5 +419,11 @@ public class SettingsMenuManager : MonoBehaviour
         musicVolumeText.text = Localization.Get("music_vol");
         soundEffectsText.text = Localization.Get("sfx_vol");
         dialogueText.text = Localization.Get("dialogue_vol");
+
+        camerasensitivityText.text = Localization.Get("camera_sensitivity");
+        languageText.text = Localization.Get("language");
+        
+        subtitleText.text = Localization.Get("subtitle_text");
+        subtitleBackgroundOpacityText.text = Localization.Get("background_opacity_text");
     }
 }
