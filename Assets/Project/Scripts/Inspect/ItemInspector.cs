@@ -401,7 +401,8 @@ public class ItemInspector : MonoBehaviour
             InventoryItem inventoryItem = new InventoryItem
             {
                 itemName = clue.itemSO.itemName,
-                itemImage = clue.itemSO.icon
+                // no picture set on the Item SO: take one of the model that was found
+                itemImage = clue.itemSO.icon != null ? clue.itemSO.icon : ItemSnapshot.TakeSprite(clue.gameObject)
             };
 
             if (!inventory.AddItem(inventoryItem))
