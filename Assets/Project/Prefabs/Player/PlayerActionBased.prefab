@@ -739,7 +739,6 @@ GameObject:
   - component: {fileID: 4226227178733897899}
   - component: {fileID: 5841965767235910403}
   - component: {fileID: 7776863426925830414}
-  - component: {fileID: 8707035610242115890}
   - component: {fileID: 7360165046154036756}
   m_Layer: 3
   m_Name: PlayerActionBased
@@ -892,6 +891,10 @@ MonoBehaviour:
   gravity: -9.81
   playerCamera: {fileID: 6359509461545086432}
   mouseSensitivity: 0.1
+  standingCameraY: 0.8
+  crouchCameraOffset: 0.6
+  crouchSpeed: 2
+  crouchTransitionSpeed: 10
 --- !u!114 &4226227178733897899
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -958,28 +961,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawerInteractor
   playerCamera: {fileID: 4638932010850724385}
   interactRange: 3
---- !u!64 &8707035610242115890
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2896664513219903051}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &7360165046154036756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1331,7 +1312,7 @@ Transform:
   m_GameObject: {fileID: 4636647809084663986}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.12, y: 0.49, z: -0.07}
+  m_LocalPosition: {x: 0.12, y: 0.8, z: -0.07}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1364,7 +1345,7 @@ MonoBehaviour:
     FieldOfView: 40
     OrthographicSize: 10
     NearClipPlane: 0.1
-    FarClipPlane: 5000
+    FarClipPlane: 100
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -1393,8 +1374,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSettings
   defaultFOV: 70
-  minFOV: 30
-  maxFOV: 70
+  minFOV: 40
+  maxFOV: 90
 --- !u!1 &5033368661099927113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1561,7 +1542,7 @@ Transform:
   m_GameObject: {fileID: 5058222918578366311}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.11999893, y: 0.49000013, z: -0.07000017}
+  m_LocalPosition: {x: 0.119995914, y: 0.8, z: -0.07000012}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1599,7 +1580,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.1
-  far clip plane: 5000
+  far clip plane: 100
   field of view: 40
   orthographic: 0
   orthographic size: 10
@@ -1801,7 +1782,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
