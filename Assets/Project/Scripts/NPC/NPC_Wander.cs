@@ -3,8 +3,9 @@ using Project.Scripts.NPC;
 
 public class NPC_Wander : MonoBehaviour
 {
-    [SerializeField] private Dialog dialog; 
-    
+    [SerializeField] private Dialog dialog;
+    [SerializeField] private Animator animator;
+
     [Header("Wander Area")]
     public float wanderWidth = 5;
     public float wanderDepth = 5;
@@ -16,12 +17,22 @@ public class NPC_Wander : MonoBehaviour
     public float minWait = 1;
     public float maxWait = 3;
 
+    private static readonly int IsWalkingHash = Animator.StringToHash("isWalking");
+
     private Vector3 targetPosition;
     private float waitTimer;
     private float floorY;
 
     void Start()
     {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (dialog == null)
+            dialog = GetComponentInParent<Dialog>();
+        if (dialog == null)
+            dialog = GetComponentInChildren<Dialog>();
+
         floorY = transform.position.y;
         startingPosition = new Vector2(transform.position.x, transform.position.z);
         PickNewTarget();
@@ -31,12 +42,13 @@ public class NPC_Wander : MonoBehaviour
     {
         if (dialog != null && dialog.IsInteracting)
         {
-            // stop all movement until dialogue is finished
+            SetWalking(false);
             return;
         }
-        // timer in between walking positions
+
         if (waitTimer > 0)
         {
+            SetWalking(false);
             waitTimer -= Time.deltaTime;
             return;
         }
@@ -45,20 +57,27 @@ public class NPC_Wander : MonoBehaviour
 
         if (direction.magnitude < 0.1f)
         {
+            SetWalking(false);
             waitTimer = Random.Range(minWait, maxWait);
             PickNewTarget();
             return;
         }
 
-        // rotate playermodel to face walking direction
+        SetWalking(true);
+
         Quaternion lookRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, turnSpeed * Time.deltaTime);
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
     }
 
+    private void SetWalking(bool value)
+    {
+        if (animator != null)
+            animator.SetBool(IsWalkingHash, value);
+    }
+
     void PickNewTarget()
     {
-        // randomly choose target X and Z position
         float randomX = Random.Range(-wanderWidth / 2, wanderWidth / 2);
         float randomZ = Random.Range(-wanderDepth / 2, wanderDepth / 2);
         targetPosition = new Vector3(startingPosition.x + randomX, floorY, startingPosition.y + randomZ);
@@ -66,7 +85,6 @@ public class NPC_Wander : MonoBehaviour
 
     public void OnDrawGizmosSelected()
     {
-        // Color wander area
         Gizmos.color = Color.red;
 
         Vector2 center = startingPosition;
