@@ -136,16 +136,19 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1745748585377101748}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 3462027968480015187}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1101941650799405526}
+      addedObject: {fileID: 5171243379800473444}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5171243379800473444}
+      addedObject: {fileID: 8900908358752041623}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5732717664155931730}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7626301779134427744}
   m_SourcePrefab: {fileID: 100100000, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
 --- !u!4 &102351708819757116 stripped
 Transform:
@@ -157,27 +160,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fcff4e3265f1b4f4ba1264f2172e52bc, type: 3}
   m_PrefabInstance: {fileID: 495705107550601175}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1745748585377101748
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 729707361445036678}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &3462027968480015187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,7 +192,30 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 0
---- !u!95 &1101941650799405526
+--- !u!114 &5171243379800473444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729707361445036678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
+  dialog: {fileID: 0}
+  animator: {fileID: 0}
+  wanderWidth: 5
+  wanderDepth: 5
+  moveSpeed: 1.5
+  turnSpeed: 6
+  minWait: 1
+  maxWait: 3
+  blockedTime: 0.15
+  stuckTime: 0.5
+  walkSpeedThreshold: 0.1
+--- !u!95 &8900908358752041623
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -232,7 +237,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5171243379800473444
+--- !u!114 &5732717664155931730
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -252,3 +257,31 @@ MonoBehaviour:
   turnSpeed: 6
   minWait: 1
   maxWait: 3
+  blockedTime: 0.15
+  stuckTime: 1
+  walkSpeedThreshold: 0.1
+--- !u!143 &7626301779134427744
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729707361445036678}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.4
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 1, z: 0}
