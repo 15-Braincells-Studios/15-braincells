@@ -4,9 +4,9 @@ using Unity.Cinemachine;
 [RequireComponent(typeof(CinemachineCamera))]
 public class CameraSettings : MonoBehaviour
 {
-    [SerializeField] private float defaultFOV = 90f;
-    [SerializeField] private float minFOV = 60f;
-    [SerializeField] private float maxFOV = 110f;
+    [SerializeField] private float defaultFOV = 70f;
+    [SerializeField] public float minFOV = 40;
+    [SerializeField] public float maxFOV = 90;
 
     private CinemachineCamera vcam;
 
@@ -20,4 +20,4 @@ public class CameraSettings : MonoBehaviour
     {
         vcam.Lens.FieldOfView = Mathf.Clamp(fov, minFOV, maxFOV);
     }
-}
+}   

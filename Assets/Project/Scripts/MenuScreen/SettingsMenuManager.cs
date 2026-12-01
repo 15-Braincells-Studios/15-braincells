@@ -100,7 +100,7 @@ public class SettingsMenuManager : MonoBehaviour
         
         fovSlider.minValue = minFOV;
         fovSlider.maxValue = maxFOV;
-        fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 40f));
+        fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 70f));
 
         fovSlider.onValueChanged.RemoveListener(UpdateFOV);
         fovSlider.onValueChanged.AddListener(UpdateFOV);
