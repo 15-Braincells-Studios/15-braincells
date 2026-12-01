@@ -18,16 +18,13 @@ public class NPC_Wander : MonoBehaviour
     public float maxWait = 3;
 
     [Header("Wall / stuck detection")]
-    [Tooltip("Hoe lang (sec) hij tegen een muur mag duwen voordat hij stopt")]
     public float blockedTime = 0.15f;
-    [Tooltip("Vangnet als er geen CharacterController is")]
     public float stuckTime = 0.5f;
     private Vector3 lastPosition;
     private float stuckTimer;
     private float blockedTimer;
 
     [Header("Animation")]
-    [Tooltip("Vanaf deze snelheid (m/s) speelt de Walking-animatie")]
     public float walkSpeedThreshold = 0.1f;
 
     private static readonly int IsWalkingHash = Animator.StringToHash("isWalking");

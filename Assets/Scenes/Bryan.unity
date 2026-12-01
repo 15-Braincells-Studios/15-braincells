@@ -166,80 +166,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5031971013883987809, guid: c0860fe5e76828043b227d8214fba575, type: 3}
   m_PrefabInstance: {fileID: 790068084}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &76558875 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 729707361445036678, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-  m_PrefabInstance: {fileID: 4987512450115107175}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &76558879
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76558875}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &76558880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76558875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &76558885
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76558875}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &99960408
 GameObject:
   m_ObjectHideFlags: 0
@@ -494,20 +420,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3187453855380466172, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7087445581428192614, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1481555764}
-    - targetCorrespondingSourceObject: {fileID: 7087445581428192614, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1481555765}
-    - targetCorrespondingSourceObject: {fileID: 7087445581428192614, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1481555770}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
 --- !u!1 &132953988 stripped
 GameObject:
@@ -624,154 +540,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9755f5c6a33cb64da844e430813d915, type: 3}
---- !u!1 &146809921 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1189753861869327429, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
-  m_PrefabInstance: {fileID: 971705955}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &146809925
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 146809921}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &146809926
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 146809921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &146809931
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 146809921}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
---- !u!1 &153633198 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 949242207071989874, guid: 934416609f3b3d64084ae841260a2848, type: 3}
-  m_PrefabInstance: {fileID: 584728716}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &153633202
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153633198}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &153633203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153633198}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &153633208
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153633198}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &172529206
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1229,80 +997,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5e7a1533c59cbba4aa1f888981ebc44c, type: 3}
---- !u!1 &566892749 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6896097954304957603, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
-  m_PrefabInstance: {fileID: 8530472014967221073}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &566892753
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 566892749}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &566892754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 566892749}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &566892759
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 566892749}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &568735075
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1461,20 +1155,10 @@ PrefabInstance:
       propertyPath: SpeakerNameText
       value: 
       objectReference: {fileID: 108815492}
-    m_RemovedComponents:
-    - {fileID: 934866958723924817, guid: 934416609f3b3d64084ae841260a2848, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 949242207071989874, guid: 934416609f3b3d64084ae841260a2848, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 153633202}
-    - targetCorrespondingSourceObject: {fileID: 949242207071989874, guid: 934416609f3b3d64084ae841260a2848, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 153633203}
-    - targetCorrespondingSourceObject: {fileID: 949242207071989874, guid: 934416609f3b3d64084ae841260a2848, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 153633208}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 934416609f3b3d64084ae841260a2848, type: 3}
 --- !u!4 &664776766 stripped
 Transform:
@@ -1538,80 +1222,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5850ee2fc57ae5c4a9544ef24a526c23, type: 3}
---- !u!1 &700116990 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7627988634348413022, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-  m_PrefabInstance: {fileID: 6044063324973360338}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &700116994
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700116990}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &700116995
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700116990}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &700117000
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700116990}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &749829380 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8068073526183931155, guid: e1d235b4905c0e248b066725683131a4, type: 3}
@@ -2342,20 +1952,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3609812979244223456, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1189753861869327429, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 146809925}
-    - targetCorrespondingSourceObject: {fileID: 1189753861869327429, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 146809926}
-    - targetCorrespondingSourceObject: {fileID: 1189753861869327429, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 146809931}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
 --- !u!1001 &993970062
 PrefabInstance:
@@ -2617,80 +2217,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 132953994}
   m_SourcePrefab: {fileID: 100100000, guid: 13f183df5929eeb4e90281caa2805b48, type: 3}
---- !u!1 &1070397437 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-  m_PrefabInstance: {fileID: 398457631984597513}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1070397443
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1070397437}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1070397444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1070397437}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1070397449
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1070397437}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &1081177321
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2748,80 +2274,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9755f5c6a33cb64da844e430813d915, type: 3}
---- !u!1 &1130450613 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3327889321582244162, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-  m_PrefabInstance: {fileID: 1981399091945101528}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1130450617
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1130450613}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1130450618
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1130450613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1130450623
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1130450613}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &1176193480
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2970,80 +2422,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61ca72277b3632843a77b997d7759c4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemInspector
---- !u!1 &1226816303 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3677441352739424269, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-  m_PrefabInstance: {fileID: 9110939430150924476}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1226816307
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1226816303}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1226816308
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1226816303}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1226816313
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1226816303}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &1233569341 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e1d235b4905c0e248b066725683131a4, type: 3}
@@ -3103,80 +2481,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &1367390904 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4446224412922478230, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-  m_PrefabInstance: {fileID: 4894747346556111456}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1367390908
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1367390904}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1367390909
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1367390904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1367390914
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1367390904}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &1407387733 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6131237223212871516, guid: 3c63db35677e29045803998c12d798c3, type: 3}
@@ -3188,228 +2492,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d66283b0d51bbe94f88f7be1a0fd6a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
---- !u!1 &1454573454 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2649448061381978174, guid: 63d65d8538677e8469a2c242c4866994, type: 3}
-  m_PrefabInstance: {fileID: 1838439314}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1454573458
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1454573454}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1454573459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1454573454}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1454573464
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1454573454}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
---- !u!1 &1481555760 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7087445581428192614, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
-  m_PrefabInstance: {fileID: 120557834}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1481555764
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1481555760}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1481555765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1481555760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1481555770
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1481555760}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
---- !u!1 &1488525894 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5482139165784502026, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
-  m_PrefabInstance: {fileID: 2967132107687412842}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1488525898
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1488525894}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1488525899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1488525894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1488525904
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1488525894}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &1519951465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3467,80 +2549,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c816fc376f1417b43bbf388299e9e90f, type: 3}
---- !u!1 &1585083914 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1791587886850667821, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
-  m_PrefabInstance: {fileID: 614667908910007685}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1585083918
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1585083914}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1585083919
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1585083914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1585083924
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1585083914}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &1612833530
 GameObject:
   m_ObjectHideFlags: 0
@@ -3789,11 +2797,11 @@ PrefabInstance:
     - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
       propertyPath: targetDropdown
       value: 
-      objectReference: {fileID: 2010350261}
+      objectReference: {fileID: 0}
     - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
       propertyPath: culpritDropdown
       value: 
-      objectReference: {fileID: 1793796523}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3900,17 +2908,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 114508945}
   m_SourcePrefab: {fileID: 100100000, guid: 4459508b14ae8d2408c8724114767477, type: 3}
---- !u!114 &1793796523 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2060704278065928907, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
-  m_PrefabInstance: {fileID: 869844058}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_Dropdown
 --- !u!1001 &1838439314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3995,20 +2992,10 @@ PrefabInstance:
       propertyPath: SpeakerNameText
       value: 
       objectReference: {fileID: 108815492}
-    m_RemovedComponents:
-    - {fileID: 3849699942209555320, guid: 63d65d8538677e8469a2c242c4866994, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2649448061381978174, guid: 63d65d8538677e8469a2c242c4866994, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1454573458}
-    - targetCorrespondingSourceObject: {fileID: 2649448061381978174, guid: 63d65d8538677e8469a2c242c4866994, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1454573459}
-    - targetCorrespondingSourceObject: {fileID: 2649448061381978174, guid: 63d65d8538677e8469a2c242c4866994, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1454573464}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63d65d8538677e8469a2c242c4866994, type: 3}
 --- !u!1 &1879901464 stripped
 GameObject:
@@ -4020,80 +3007,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3bb8b2d93625e134e9ef18ec0bfd4bd7, type: 3}
   m_PrefabInstance: {fileID: 568735075}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1895092299 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7238402735213539888, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-  m_PrefabInstance: {fileID: 6457723532110259504}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1895092303
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895092299}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1895092304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895092299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &1895092309
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895092299}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.4
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &1905897974 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8068073526183931155, guid: e1d235b4905c0e248b066725683131a4, type: 3}
@@ -4126,17 +3039,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2619086233303812490, guid: e1d235b4905c0e248b066725683131a4, type: 3}
---- !u!114 &2010350261 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3390236801306787623, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
-  m_PrefabInstance: {fileID: 869844058}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_Dropdown
 --- !u!1001 &2023545096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4561,24 +3463,10 @@ PrefabInstance:
       propertyPath: SpeakerNameText
       value: 
       objectReference: {fileID: 108815492}
-    - target: {fileID: 7620480739576601860, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7620480739576601860, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1070397443}
-    - targetCorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1070397444}
-    - targetCorrespondingSourceObject: {fileID: 1999010993122848298, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1070397449}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
 --- !u!1001 &614667908910007685
 PrefabInstance:
@@ -4664,20 +3552,10 @@ PrefabInstance:
       propertyPath: SpeakerNameText
       value: 
       objectReference: {fileID: 108815492}
-    m_RemovedComponents:
-    - {fileID: 5412693139921929500, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1791587886850667821, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1585083918}
-    - targetCorrespondingSourceObject: {fileID: 1791587886850667821, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1585083919}
-    - targetCorrespondingSourceObject: {fileID: 1791587886850667821, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1585083924}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
 --- !u!1001 &1981399091945101528
 PrefabInstance:
@@ -4763,20 +3641,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IdleCook2
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5630786889715220869, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3327889321582244162, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1130450617}
-    - targetCorrespondingSourceObject: {fileID: 3327889321582244162, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1130450618}
-    - targetCorrespondingSourceObject: {fileID: 3327889321582244162, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1130450623}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
 --- !u!1001 &2967132107687412842
 PrefabInstance:
@@ -4862,20 +3730,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IdleQueen
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 291110318419569783, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5482139165784502026, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1488525898}
-    - targetCorrespondingSourceObject: {fileID: 5482139165784502026, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1488525899}
-    - targetCorrespondingSourceObject: {fileID: 5482139165784502026, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1488525904}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
 --- !u!1001 &4894747346556111456
 PrefabInstance:
@@ -4961,20 +3819,10 @@ PrefabInstance:
       propertyPath: SpeakerNameText
       value: 
       objectReference: {fileID: 108815492}
-    m_RemovedComponents:
-    - {fileID: 6211374180376599805, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4446224412922478230, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1367390908}
-    - targetCorrespondingSourceObject: {fileID: 4446224412922478230, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1367390909}
-    - targetCorrespondingSourceObject: {fileID: 4446224412922478230, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1367390914}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
 --- !u!1001 &4987512450115107175
 PrefabInstance:
@@ -5060,20 +3908,10 @@ PrefabInstance:
       propertyPath: SpeakerNameText
       value: 
       objectReference: {fileID: 108815492}
-    m_RemovedComponents:
-    - {fileID: 1745748585377101748, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 729707361445036678, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 76558879}
-    - targetCorrespondingSourceObject: {fileID: 729707361445036678, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 76558880}
-    - targetCorrespondingSourceObject: {fileID: 729707361445036678, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 76558885}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
 --- !u!1001 &5738332901735369087
 PrefabInstance:
@@ -5268,20 +4106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IdleCook1
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 2784533784906470461, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7627988634348413022, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 700116994}
-    - targetCorrespondingSourceObject: {fileID: 7627988634348413022, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 700116995}
-    - targetCorrespondingSourceObject: {fileID: 7627988634348413022, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 700117000}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
 --- !u!1001 &6104212123663289162
 PrefabInstance:
@@ -5424,20 +4252,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5363378297763517095, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7238402735213539888, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1895092303}
-    - targetCorrespondingSourceObject: {fileID: 7238402735213539888, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1895092304}
-    - targetCorrespondingSourceObject: {fileID: 7238402735213539888, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1895092309}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
 --- !u!1001 &8530472014967221073
 PrefabInstance:
@@ -5523,20 +4341,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IdleKing
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 1566107756763000205, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6896097954304957603, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 566892753}
-    - targetCorrespondingSourceObject: {fileID: 6896097954304957603, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 566892754}
-    - targetCorrespondingSourceObject: {fileID: 6896097954304957603, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 566892759}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
 --- !u!1001 &8681041643510641754
 PrefabInstance:
@@ -5711,20 +4519,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7819407227651245427, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3677441352739424269, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1226816307}
-    - targetCorrespondingSourceObject: {fileID: 3677441352739424269, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1226816308}
-    - targetCorrespondingSourceObject: {fileID: 3677441352739424269, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1226816313}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
