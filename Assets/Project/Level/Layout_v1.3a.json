@@ -25,7 +25,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Staff bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Staff bedroom",
@@ -38,7 +39,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Staff bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Staff work room",
@@ -51,7 +53,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Staff work room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "staff"
     },
     {
      "name": "Staff room",
@@ -64,7 +67,8 @@
      ],
      "roomNameKey": "room_staff_room",
      "displayName": "Staff room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "staff"
     },
     {
      "name": "Stairs west",
@@ -77,7 +81,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Stairs",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Alchemy room",
@@ -90,7 +95,8 @@
      ],
      "roomNameKey": "room_alchemy_room",
      "displayName": "Alchemy room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "alchemy"
     },
     {
      "name": "Infirmary",
@@ -103,7 +109,8 @@
      ],
      "roomNameKey": "room_infirmary",
      "displayName": "Infirmary",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "infirmary"
     },
     {
      "name": "Ballroom",
@@ -116,7 +123,8 @@
      ],
      "roomNameKey": "room_ballroom",
      "displayName": "Ballroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "ballroom"
     },
     {
      "name": "Staff corridor",
@@ -129,33 +137,22 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
-     "name": "North corridor west",
+     "name": "North corridor",
      "kind": "corridor",
      "rect": [
       -8,
       -4,
-      0,
+      27,
       0
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
-    },
-    {
-     "name": "North corridor mid",
-     "kind": "corridor",
-     "rect": [
-      0,
-      -4,
-      10,
-      0
-     ],
-     "roomNameKey": "room_hallway",
-     "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Stairs north",
@@ -168,33 +165,22 @@
      ],
      "roomNameKey": "",
      "displayName": "Stairs",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Parlor room",
      "kind": "room",
      "rect": [
       10,
-      -9,
+      -13,
       18,
-      0
+      -4
      ],
      "roomNameKey": "room_parlor",
      "displayName": "Parlor room",
-     "floorPrefab": ""
-    },
-    {
-     "name": "North corridor east",
-     "kind": "corridor",
-     "rect": [
-      18,
-      -4,
-      27,
-      0
-     ],
-     "roomNameKey": "room_hallway",
-     "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "parlor"
     },
     {
      "name": "Throne room",
@@ -207,11 +193,12 @@
      ],
      "roomNameKey": "room_throne_room",
      "displayName": "Throne room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "throne"
     },
     {
      "name": "West courtyard",
-     "kind": "room",
+     "kind": "solid",
      "rect": [
       -8,
       0,
@@ -219,12 +206,13 @@
       32
      ],
      "roomNameKey": "",
-     "displayName": "Courtyard",
-     "floorPrefab": ""
+     "displayName": "Closed off",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "East courtyard",
-     "kind": "room",
+     "kind": "solid",
      "rect": [
       20,
       0,
@@ -232,8 +220,9 @@
       32
      ],
      "roomNameKey": "",
-     "displayName": "Courtyard",
-     "floorPrefab": ""
+     "displayName": "Closed off",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Guards corridor",
@@ -246,7 +235,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Guards room 1",
@@ -259,7 +249,8 @@
      ],
      "roomNameKey": "room_guards_room",
      "displayName": "Guards room 1",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "guards"
     },
     {
      "name": "Guards room 2",
@@ -272,7 +263,8 @@
      ],
      "roomNameKey": "room_guards_room",
      "displayName": "Guards room 2",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "guards"
     },
     {
      "name": "Armory",
@@ -285,7 +277,8 @@
      ],
      "roomNameKey": "room_armory",
      "displayName": "Armory",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "armory"
     },
     {
      "name": "Storage",
@@ -298,7 +291,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Storage",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "storage"
     },
     {
      "name": "Stairs east",
@@ -311,7 +305,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Stairs",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Kitchen",
@@ -324,7 +319,8 @@
      ],
      "roomNameKey": "room_kitchen",
      "displayName": "Kitchen",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "kitchen"
     },
     {
      "name": "Kitchen storage",
@@ -337,7 +333,8 @@
      ],
      "roomNameKey": "room_kitchen_storage",
      "displayName": "Kitchen storage",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "storage"
     },
     {
      "name": "Pantry",
@@ -350,7 +347,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Pantry",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "storage"
     },
     {
      "name": "Dining room",
@@ -363,7 +361,8 @@
      ],
      "roomNameKey": "room_dining_room",
      "displayName": "Dining room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "dining"
     },
     {
      "name": "South corridor",
@@ -376,7 +375,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Closet",
@@ -389,7 +389,36 @@
      ],
      "roomNameKey": "",
      "displayName": "Closet",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "closet"
+    },
+    {
+     "name": "Under guest rooms west",
+     "kind": "solid",
+     "rect": [
+      -8,
+      36,
+      -5,
+      42
+     ],
+     "roomNameKey": "",
+     "displayName": "Closed off",
+     "floorPrefab": "",
+     "decor": ""
+    },
+    {
+     "name": "Under guest rooms south",
+     "kind": "solid",
+     "rect": [
+      -5,
+      40,
+      2,
+      42
+     ],
+     "roomNameKey": "",
+     "displayName": "Closed off",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance room",
@@ -402,7 +431,8 @@
      ],
      "roomNameKey": "room_entrance",
      "displayName": "Entrance room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "entrance"
     },
     {
      "name": "Small ball room",
@@ -415,7 +445,8 @@
      ],
      "roomNameKey": "room_small_ball_room",
      "displayName": "Small ball room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "ballroom"
     }
    ]
   },
@@ -436,7 +467,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Princess's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "royal"
     },
     {
      "name": "Toilet west",
@@ -449,7 +481,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Toilet",
-     "floorPrefab": "stone"
+     "floorPrefab": "stone",
+     "decor": "bath"
     },
     {
      "name": "Hall west",
@@ -462,7 +495,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Fancy bathroom",
@@ -475,7 +509,8 @@
      ],
      "roomNameKey": "room_royal_bathroom",
      "displayName": "Fancy bathroom",
-     "floorPrefab": "stone"
+     "floorPrefab": "stone",
+     "decor": "bath"
     },
     {
      "name": "Stairs west",
@@ -483,12 +518,27 @@
      "rect": [
       -20,
       18,
-      -12,
+      -16,
       22
      ],
      "roomNameKey": "",
      "displayName": "Stairs",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
+    },
+    {
+     "name": "Stairs landing west",
+     "kind": "corridor",
+     "rect": [
+      -16,
+      18,
+      -12,
+      22
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Prince bedroom",
@@ -501,7 +551,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Prince's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "royal"
     },
     {
      "name": "West corridor",
@@ -514,7 +565,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "South corridor",
@@ -527,7 +579,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Guest room 1",
@@ -540,7 +593,8 @@
      ],
      "roomNameKey": "room_guest_room",
      "displayName": "Guest room 1",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Guest room 2",
@@ -553,7 +607,8 @@
      ],
      "roomNameKey": "room_guest_room",
      "displayName": "Guest room 2",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "King study room",
@@ -566,7 +621,8 @@
      ],
      "roomNameKey": "room_study_room",
      "displayName": "King study room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "study"
     },
     {
      "name": "King bedroom",
@@ -579,7 +635,8 @@
      ],
      "roomNameKey": "",
      "displayName": "King's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "royal"
     },
     {
      "name": "Small room",
@@ -592,7 +649,8 @@
      ],
      "roomNameKey": "room_small_room_1",
      "displayName": "Small room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Queen bedroom",
@@ -605,20 +663,22 @@
      ],
      "roomNameKey": "",
      "displayName": "Queen's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "royal"
     },
     {
-     "name": "North corridor west",
+     "name": "North corridor",
      "kind": "corridor",
      "rect": [
       -8,
       -4,
-      10,
+      27,
       0
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Stairs landing north",
@@ -626,54 +686,44 @@
      "rect": [
       0,
       -8,
-      2,
+      6,
       -4
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Stairs north",
      "kind": "stairs",
      "rect": [
-      2,
+      6,
       -8,
       10,
       -4
      ],
      "roomNameKey": "",
      "displayName": "Stairs",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Tower room",
      "kind": "room",
      "rect": [
       10,
-      -9,
+      -13,
       18,
-      0
+      -4
      ],
      "roomNameKey": "",
      "displayName": "Tower room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "study"
     },
     {
-     "name": "North corridor east",
-     "kind": "corridor",
-     "rect": [
-      18,
-      -4,
-      27,
-      0
-     ],
-     "roomNameKey": "room_hallway",
-     "displayName": "Hallway",
-     "floorPrefab": ""
-    },
-    {
-     "name": "Gallery west",
+     "name": "Balcony west",
      "kind": "corridor",
      "rect": [
       0,
@@ -681,12 +731,13 @@
       3,
       32
      ],
-     "roomNameKey": "room_hallway",
-     "displayName": "Gallery",
-     "floorPrefab": ""
+     "roomNameKey": "room_throne_room",
+     "displayName": "Throne room balcony",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
-     "name": "Gallery east",
+     "name": "Balcony east",
      "kind": "corridor",
      "rect": [
       17,
@@ -694,12 +745,13 @@
       20,
       32
      ],
-     "roomNameKey": "room_hallway",
-     "displayName": "Gallery",
-     "floorPrefab": ""
+     "roomNameKey": "room_throne_room",
+     "displayName": "Throne room balcony",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
-     "name": "Balcony",
+     "name": "Balcony south",
      "kind": "corridor",
      "rect": [
       3,
@@ -707,9 +759,10 @@
       17,
       32
      ],
-     "roomNameKey": "room_hallway",
-     "displayName": "Balcony",
-     "floorPrefab": ""
+     "roomNameKey": "room_throne_room",
+     "displayName": "Throne room balcony",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Throne room (open)",
@@ -722,7 +775,8 @@
      ],
      "roomNameKey": "room_throne_room",
      "displayName": "Throne room (open)",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Head of household bedroom",
@@ -735,7 +789,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Head of household's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Staff work room",
@@ -748,7 +803,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Staff work room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "staff"
     },
     {
      "name": "Head chef bedroom",
@@ -761,7 +817,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Head chef's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Hall east",
@@ -774,7 +831,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Head guard bedroom",
@@ -787,7 +845,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Head guard's bedroom",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Head guard closet",
@@ -800,7 +859,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Closet",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "closet"
     },
     {
      "name": "East corridor",
@@ -813,7 +873,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Small room NE",
@@ -826,7 +887,8 @@
      ],
      "roomNameKey": "room_small_room_2",
      "displayName": "Small room NE",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Guest room 3",
@@ -839,7 +901,8 @@
      ],
      "roomNameKey": "room_guest_room",
      "displayName": "Guest room 3",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "bedroom"
     },
     {
      "name": "Hall east 2",
@@ -852,7 +915,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Hallway",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Toilet east",
@@ -865,7 +929,8 @@
      ],
      "roomNameKey": "",
      "displayName": "Toilet",
-     "floorPrefab": "stone"
+     "floorPrefab": "stone",
+     "decor": "bath"
     },
     {
      "name": "Staff bathroom",
@@ -878,20 +943,36 @@
      ],
      "roomNameKey": "room_staff_bathroom",
      "displayName": "Staff bathroom",
-     "floorPrefab": "stone"
+     "floorPrefab": "stone",
+     "decor": "bath"
+    },
+    {
+     "name": "Stairs landing east",
+     "kind": "corridor",
+     "rect": [
+      31,
+      19,
+      35,
+      23
+     ],
+     "roomNameKey": "room_hallway",
+     "displayName": "Hallway",
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Stairs east",
      "kind": "stairs",
      "rect": [
-      31,
+      35,
       19,
       39,
       23
      ],
      "roomNameKey": "",
      "displayName": "Stairs",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance balcony",
@@ -904,7 +985,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Balcony",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance landing west",
@@ -917,7 +999,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Balcony",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance landing east",
@@ -930,7 +1013,8 @@
      ],
      "roomNameKey": "room_hallway",
      "displayName": "Balcony",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance room (open)",
@@ -943,7 +1027,8 @@
      ],
      "roomNameKey": "room_entrance",
      "displayName": "Entrance room (open)",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance stairwell west",
@@ -956,7 +1041,8 @@
      ],
      "roomNameKey": "room_entrance",
      "displayName": "Entrance stairwell west",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Entrance stairwell east",
@@ -969,7 +1055,8 @@
      ],
      "roomNameKey": "room_entrance",
      "displayName": "Entrance stairwell east",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
     },
     {
      "name": "Library",
@@ -982,7 +1069,8 @@
      ],
      "roomNameKey": "room_library",
      "displayName": "Library",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "library"
     },
     {
      "name": "Library room",
@@ -995,20 +1083,44 @@
      ],
      "roomNameKey": "",
      "displayName": "Library room",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": "study"
     },
     {
      "name": "Tower shaft",
      "kind": "void",
      "rect": [
       12,
-      -8,
+      -11,
       16,
-      -2
+      -6
      ],
      "roomNameKey": "room_parlor",
      "displayName": "Parlor",
-     "floorPrefab": ""
+     "floorPrefab": "",
+     "decor": ""
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "label": "F3 Throne room top",
+   "level": 2,
+   "floorPrefab": "stone",
+   "rooms": [
+    {
+     "name": "Throne room (upper)",
+     "kind": "void",
+     "rect": [
+      3,
+      0,
+      17,
+      29
+     ],
+     "roomNameKey": "room_throne_room",
+     "displayName": "Throne room",
+     "floorPrefab": "",
+     "decor": ""
     }
    ]
   }
@@ -1208,9 +1320,9 @@
   },
   {
    "floor": "F1",
-   "axis": "v",
-   "line": 10,
-   "center": -2,
+   "axis": "h",
+   "line": -4,
+   "center": 14,
    "width": 1,
    "marker": "assumed"
   },
@@ -1400,9 +1512,9 @@
   },
   {
    "floor": "F2",
-   "axis": "v",
-   "line": 10,
-   "center": -2,
+   "axis": "h",
+   "line": -4,
+   "center": 14,
    "width": 1,
    "marker": "assumed"
   },
@@ -1455,7 +1567,7 @@
   {
    "floor": "F2",
    "axis": "v",
-   "line": 2,
+   "line": 6,
    "start": -8,
    "end": -6,
    "mode": "open",
@@ -1464,7 +1576,7 @@
   {
    "floor": "F2",
    "axis": "v",
-   "line": -12,
+   "line": -16,
    "start": 18,
    "end": 20,
    "mode": "open",
@@ -1473,7 +1585,7 @@
   {
    "floor": "F2",
    "axis": "v",
-   "line": 31,
+   "line": 35,
    "start": 19,
    "end": 21,
    "mode": "open",
@@ -1505,6 +1617,67 @@
    "end": 36,
    "mode": "wall",
    "note": "Closes the gap next to the double door south corridor -> entrance balcony"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 0,
+   "start": 3,
+   "end": 17,
+   "mode": "barrier",
+   "note": "Balcony ring: north corridor looks into the throne room over a railing (arches removed until art makes a detail asset)"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 3,
+   "start": 0,
+   "end": 29,
+   "mode": "barrier",
+   "note": "Balcony ring: west balcony looks into the throne room over a railing (arches removed until art makes a detail asset)"
+  },
+  {
+   "floor": "F2",
+   "axis": "v",
+   "line": 17,
+   "start": 0,
+   "end": 29,
+   "mode": "barrier",
+   "note": "Balcony ring: east balcony looks into the throne room over a railing (arches removed until art makes a detail asset)"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 29,
+   "start": 3,
+   "end": 17,
+   "mode": "barrier",
+   "note": "Balcony ring: south balcony looks into the throne room over a railing (arches removed until art makes a detail asset)"
+  },
+  {
+   "floor": "F2",
+   "axis": "h",
+   "line": 32,
+   "start": 3,
+   "end": 17,
+   "mode": "wall",
+   "note": "Wall between the throne balcony and the entrance balcony"
+  }
+ ],
+ "features": [
+  {
+   "floor": "F1",
+   "axis": "v",
+   "line": 41,
+   "center": 51.5,
+   "type": "fireplace"
+  },
+  {
+   "floor": "F1",
+   "axis": "h",
+   "line": -13,
+   "center": 14,
+   "type": "fireplace"
   }
  ],
  "stairs": [
@@ -1513,9 +1686,9 @@
    "flights": [
     {
      "rect": [
-      2,
-      -6,
       6,
+      -6,
+      10,
       -4
      ],
      "up": "E",
@@ -1523,35 +1696,25 @@
     },
     {
      "rect": [
-      2,
-      -8,
       6,
+      -8,
+      10,
       -6
      ],
      "up": "W",
      "baseHeight": 2
     }
    ],
-   "landings": [
-    {
-     "rect": [
-      6,
-      -8,
-      10,
-      -4
-     ],
-     "height": 2
-    }
-   ]
+   "landings": []
   },
   {
    "name": "Stairs west",
    "flights": [
     {
      "rect": [
-      -16,
+      -20,
       20,
-      -12,
+      -16,
       22
      ],
      "up": "W",
@@ -1559,35 +1722,25 @@
     },
     {
      "rect": [
-      -16,
+      -20,
       18,
-      -12,
+      -16,
       20
      ],
      "up": "E",
      "baseHeight": 2
     }
    ],
-   "landings": [
-    {
-     "rect": [
-      -20,
-      18,
-      -16,
-      22
-     ],
-     "height": 2
-    }
-   ]
+   "landings": []
   },
   {
    "name": "Stairs east",
    "flights": [
     {
      "rect": [
-      31,
-      21,
       35,
+      21,
+      39,
       23
      ],
      "up": "E",
@@ -1595,59 +1748,96 @@
     },
     {
      "rect": [
-      31,
-      19,
       35,
+      19,
+      39,
       21
      ],
      "up": "W",
      "baseHeight": 2
     }
    ],
-   "landings": [
-    {
-     "rect": [
-      35,
-      19,
-      39,
-      23
-     ],
-     "height": 2
-    }
-   ]
+   "landings": []
   },
   {
    "name": "Entrance stairs west",
    "flights": [
     {
      "rect": [
+      4,
+      42,
+      6,
+      44
+     ],
+     "up": "S",
+     "baseHeight": 0
+    },
+    {
+     "rect": [
       2,
       38,
       4,
-      46
+      44
      ],
      "up": "N",
-     "baseHeight": 0
+     "baseHeight": 1
     }
    ],
-   "landings": []
+   "landings": [
+    {
+     "rect": [
+      2,
+      44,
+      6,
+      46
+     ],
+     "height": 1
+    }
+   ]
   },
   {
    "name": "Entrance stairs east",
    "flights": [
     {
      "rect": [
+      14,
+      42,
+      16,
+      44
+     ],
+     "up": "S",
+     "baseHeight": 0
+    },
+    {
+     "rect": [
       16,
       38,
       18,
-      46
+      44
      ],
      "up": "N",
-     "baseHeight": 0
+     "baseHeight": 1
     }
    ],
-   "landings": []
+   "landings": [
+    {
+     "rect": [
+      14,
+      44,
+      18,
+      46
+     ],
+     "height": 1
+    }
+   ]
   }
+ ],
+ "pillars": [],
+ "groundMargin": [
+  6,
+  12,
+  12,
+  24
  ],
  "torchSpacingRoom": 8,
  "torchSpacingCorridor": 11,
