@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// One row in the evidence list. Click to select or unselect the clue.
+// One row in the accuse screen's evidence list: a clue chosen in the journal,
+// or the "{ Select evidence }" placeholder. Clicking it opens the journal.
 public class EvidenceEntryUI : MonoBehaviour
 {
     public TMP_Text label;
@@ -15,22 +16,33 @@ public class EvidenceEntryUI : MonoBehaviour
     public Color selectedColor = new Color(0.55f, 0.40f, 0.20f, 0.25f);  // light brown
 
     private ClueData clue;
-    private EvidencePicker picker;
 
+    // Null for the placeholder row
     public ClueData Clue => clue;
 
-    public void Setup(ClueData clueData, EvidencePicker evidencePicker)
+    public void Setup(ClueData clueData, System.Action onClick)
     {
         clue = clueData;
-        picker = evidencePicker;
 
         label.text = string.IsNullOrEmpty(clue.description)
             ? clue.clueName
             : clue.clueName + ": " + clue.description;
 
-        button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => SetSelected(picker.ToggleClue(clue)));
+        SetClick(onClick);
+    }
 
+    // The row shown while no evidence is chosen yet
+    public void SetupPlaceholder(string text, System.Action onClick)
+    {
+        clue = null;
+        label.text = text;
+        SetClick(onClick);
+    }
+
+    private void SetClick(System.Action onClick)
+    {
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() => onClick?.Invoke());
         SetSelected(false);
     }
 

@@ -136,37 +136,22 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5363378297763517095}
+      addedObject: {fileID: 1618133334905865117}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1618133334905865117}
+      addedObject: {fileID: 5420964584386714417}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4550670995140079404}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5206989413386167586}
   m_SourcePrefab: {fileID: 100100000, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}
 --- !u!1 &7238402735213539888 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}
   m_PrefabInstance: {fileID: 7544252022238957409}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &5363378297763517095
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7238402735213539888}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &1618133334905865117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,6 +184,76 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 0
+--- !u!95 &5420964584386714417
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7238402735213539888}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
+  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!143 &4550670995140079404
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7238402735213539888}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.4
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &5206989413386167586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7238402735213539888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089b8518149740dca6f4de23d4ec1a3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Set_Wander
+  dialog: {fileID: 0}
+  animator: {fileID: 0}
+  waypoints: []
+  randomOrder: 0
+  moveSpeed: 1.5
+  turnSpeed: 6
+  minWait: 1
+  maxWait: 3
+  blockedTime: 0.15
+  stuckTime: 0.5
+  walkSpeedThreshold: 0.1
 --- !u!4 &8014199806327924874 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de13dcefbf5e99d45bc4777f4595a88c, type: 3}

@@ -1,13 +1,14 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// The "Supporting Evidence" box on the accuse screen.
+// The evidence itself is chosen in the journal (clue page and conversation lines);
+// this box only lists what was chosen. Clicking it opens the journal.
 public class EvidencePicker : MonoBehaviour
 {
-    public ClueManager clueManager;
-    [Tooltip("Optional: found automatically if left empty. Its conversation lines are listed as evidence too.")]
-    public ConversationListUI conversationListUI;
     public Transform listParent;
     public EvidenceEntryUI entryPrefab;
     public TMP_Text selectedText;
@@ -16,6 +17,10 @@ public class EvidencePicker : MonoBehaviour
     public int maxSelected = 5;
     [Tooltip("Counter text. {0} = how many are selected, {1} = the maximum.")]
     public string counterFormat = "[{0}/{1}]";
+    [Tooltip("The only row while nothing is chosen yet.")]
+    public string emptyText = "{ Select evidence in the journal }";
+    [Tooltip("Optional: the box around the list. Clicking it opens the journal, like clicking a row.")]
+    public Button openJournalButton;
 
     [Header("Review (after signing)")]
     [Tooltip("Replaces the [x/5] counter after signing.")]
@@ -31,13 +36,31 @@ public class EvidencePicker : MonoBehaviour
 
     public List<ClueData> Selected { get; } = new List<ClueData>();
 
-    public bool HasSelected(string clueID) => Selected.Exists(c => c.clueID == clueID);
+    // Clicking the box or a row. AccuseManager opens the journal on top of the accuse screen.
+    public event Action OpenJournalRequested;
+
+    public bool IsSelected(ClueData clue) => clue != null && Selected.Contains(clue);
+
+    // No room for more: the journal then only lets the player remove evidence
+    public bool IsFull => Selected.Count >= maxSelected;
+
+    public string CounterText => string.Format(counterFormat, Selected.Count, maxSelected);
+
+    // Just "[2/5]", for the journal's evidence button and hint
+    public string ShortCounterText => $"[{Selected.Count}/{maxSelected}]";
 
     // True if the clue is one of the case's 5 pieces of evidence. Used for both the score and the colours.
     // Items and fixed dialogue lines have no generator clue, so they never count.
     public static bool IsRealEvidence(ClueData clue) =>
         clue.generatorClue != null && clue.generatorClue.IsEvidence;
 
+    void Awake()
+    {
+        if (openJournalButton != null)
+            openJournalButton.onClick.AddListener(RequestJournal);
+    }
+
+    // Only redraws the rows: the selection stays when the accuse screen is closed and opened again
     void OnEnable() => Rebuild();
 
     public void Rebuild()
@@ -45,61 +68,56 @@ public class EvidencePicker : MonoBehaviour
         foreach (Transform child in listParent)
             Destroy(child.gameObject);
 
-        Selected.Clear();
-
-        // Clues from the journal's clue page (items)
-        if (clueManager != null)
+        if (Selected.Count == 0)
         {
-            foreach (ClueData clue in clueManager.clues)
-                AddEntry(clue);
+            Instantiate(entryPrefab, listParent).SetupPlaceholder(emptyText, RequestJournal);
         }
-
-        // Every line from the journal's conversations tab (the journal can be inactive, so include inactive)
-        if (conversationListUI == null)
-            conversationListUI = FindFirstObjectByType<ConversationListUI>(FindObjectsInactive.Include);
-
-        if (conversationListUI != null)
+        else
         {
-            foreach (ClueData clue in conversationListUI.ConversationClues)
-                AddEntry(clue);
+            foreach (ClueData clue in Selected)
+                Instantiate(entryPrefab, listParent).Setup(clue, RequestJournal);
         }
 
         RefreshText();
     }
 
-    private void AddEntry(ClueData clue)
-    {
-        EvidenceEntryUI entry = Instantiate(entryPrefab, listParent);
-        entry.Setup(clue, this);
-    }
-
-    // Called by a row when it's clicked. Returns true if the clue is now selected.
+    // Called from the journal. Returns true if the clue is chosen afterwards.
+    // When full, nothing new is added (the journal says so on its button and hint).
     public bool ToggleClue(ClueData clue)
     {
-        if (Selected.Contains(clue))
-        {
-            Selected.Remove(clue);
-        }
-        else if (Selected.Count < maxSelected)
-        {
-            Selected.Add(clue);
-        }
+        if (clue == null) return false;
 
-        RefreshText();
+        if (Selected.Contains(clue))
+            Selected.Remove(clue);
+        else if (!IsFull)
+            Selected.Add(clue);
+
+        // The accuse screen is only hidden (not switched off) while the journal is open, so keep its list current
+        if (isActiveAndEnabled)
+            Rebuild();
+        else
+            RefreshText();
+
         return Selected.Contains(clue);
     }
 
+    private void RequestJournal() => OpenJournalRequested?.Invoke();
+
     // Review mode after signing: hide every row that wasn't picked, lock the rest,
     // and mark each picked row as real evidence (correctColor) or not (wrongColor, struck through).
-    // Only the rows change, never this GameObject: OnEnable -> Rebuild() would clear Selected.
+    // Only the rows change, never this GameObject: OnEnable -> Rebuild() would redraw them.
     public void ShowSelectedOnly(Color correctColor, Color wrongColor)
     {
+        if (openJournalButton != null)
+            openJournalButton.interactable = false;
+
         foreach (Transform child in listParent)
         {
             EvidenceEntryUI entry = child.GetComponent<EvidenceEntryUI>();
             if (entry == null) continue;
 
-            bool keep = Selected.Contains(entry.Clue);
+            // The "{ Select evidence }" row has no clue, so it disappears here
+            bool keep = IsSelected(entry.Clue);
             child.gameObject.SetActive(keep);
             if (!keep) continue;
 
@@ -138,6 +156,6 @@ public class EvidencePicker : MonoBehaviour
     void RefreshText()
     {
         if (selectedText != null)
-            selectedText.text = string.Format(counterFormat, Selected.Count, maxSelected);
+            selectedText.text = CounterText;
     }
 }

@@ -93,6 +93,13 @@ public class PauseMenuManager : MonoBehaviour
 			    return;
 		    }
 
+		    // Journal open on top of the accuse screen: close it (and cancel a pick), back to the accuse screen
+		    if (journalUI != null && journalUI.IsOnTop)
+		    {
+			    journalUI.Close();
+			    return;
+		    }
+
 		    if (accuseDoor != null && accuseDoor.IsOpen)
 		    {
 			    accuseDoor.CloseAccuseScreen(); 

@@ -19,10 +19,14 @@ public class AccuseDoor : MonoBehaviour
         OpenAccuseScreen();
     }
 
+    // Raised every time the accuse screen opens (AccuseManager fills in the journal's marks)
+    public event System.Action Opened;
+
     public void OpenAccuseScreen()
     {
         IsOpen = true;
         accuseCanvas.SetActive(true);
+        Opened?.Invoke();
 
         SetPlayerControl(false);
         PlayerHud.Hide(this);

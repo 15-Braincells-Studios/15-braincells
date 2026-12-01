@@ -68,6 +68,8 @@ public class SettingsMenuManager : MonoBehaviour
     public float minFOV = 60f;
     public float maxFOV = 110f;
     
+
+    
     private Resolution[] resolutions;
     
     private CameraSettings cameraSettings;
@@ -100,7 +102,7 @@ public class SettingsMenuManager : MonoBehaviour
         
         fovSlider.minValue = minFOV;
         fovSlider.maxValue = maxFOV;
-        fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 40f));
+        fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 70f));
 
         fovSlider.onValueChanged.RemoveListener(UpdateFOV);
         fovSlider.onValueChanged.AddListener(UpdateFOV);

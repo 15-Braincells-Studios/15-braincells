@@ -13,10 +13,52 @@ public class BookmarkConversationListUI : MonoBehaviour
     public GameObject conversationsCategoryButton;
     public TMP_Text conversationText;
     private string selectedPersonID;
-    
+
+    private JournalUI journalUI;
+
+    private void Awake()
+    {
+        journalUI = GetComponentInParent<JournalUI>(true);
+
+        // While the accuse screen is open, clicking a line adds or removes it as evidence (same as the Conversations page)
+        ConversationLineClicker.Attach(conversationText, lineIndex =>
+        {
+            if (conversationListUI == null) return;
+            conversationListUI.ToggleLineAsEvidence(selectedPersonID, lineIndex);
+            RedrawConversation();
+        });
+    }
+
     private void Start()
     {
         RefreshBookmarkList();
+    }
+
+    // Evidence may have been chosen on another page meanwhile
+    private void OnEnable()
+    {
+        if (journalUI != null)
+            journalUI.EvidenceModeChanged += RedrawConversation;
+
+        RedrawConversation();
+    }
+
+    private void OnDisable()
+    {
+        if (journalUI != null)
+            journalUI.EvidenceModeChanged -= RedrawConversation;
+    }
+
+    // Writes the selected conversation, with clickable lines while the accuse screen is open
+    private void RedrawConversation()
+    {
+        if (selectedPersonID == null || conversationListUI == null) return;
+
+        conversationText.text = conversationListUI.BuildConversationText(selectedPersonID);
+
+        ConversationLineClicker clicker = conversationText.GetComponent<ConversationLineClicker>();
+        if (clicker != null)
+            clicker.FitClickAreaToText();
     }
 
     public void ToggleConversationsCategory()
@@ -66,17 +108,7 @@ public class BookmarkConversationListUI : MonoBehaviour
         
         conversationListUI.OpenConversation(personID);
 
-        if (conversationListUI.conversations.ContainsKey(personID))
-        {
-            conversationText.text = string.Join(
-                "\n\n",
-                conversationListUI.conversations[personID]
-            );
-        }
-        else
-        {
-            conversationText.text = "";
-        }
+        RedrawConversation();
     }
     public void CheckSelectedConversation()
     {
