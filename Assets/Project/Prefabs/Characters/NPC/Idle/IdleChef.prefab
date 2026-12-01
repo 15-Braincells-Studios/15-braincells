@@ -139,16 +139,13 @@ PrefabInstance:
       addedObject: {fileID: 6937255978040129946}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 311436f6c1dd38640af4dbf61017af10, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8971119307871069103}
+      addedObject: {fileID: 7799410543869270156}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 311436f6c1dd38640af4dbf61017af10, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8274966223802984800}
+      addedObject: {fileID: 2526459567650673691}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 311436f6c1dd38640af4dbf61017af10, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8516943063881867154}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 311436f6c1dd38640af4dbf61017af10, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4636635772641290281}
+      addedObject: {fileID: 5267433339535378657}
   m_SourcePrefab: {fileID: 100100000, guid: 311436f6c1dd38640af4dbf61017af10, type: 3}
 --- !u!4 &1222227315941995664 stripped
 Transform:
@@ -192,30 +189,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 0
---- !u!114 &8971119307871069103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999010993122848298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  blockedTime: 0.15
-  stuckTime: 0.5
-  walkSpeedThreshold: 0.1
---- !u!95 &8274966223802984800
+--- !u!95 &7799410543869270156
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -237,30 +211,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8516943063881867154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999010993122848298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
-  dialog: {fileID: 0}
-  animator: {fileID: 0}
-  wanderWidth: 5
-  wanderDepth: 5
-  moveSpeed: 1.5
-  turnSpeed: 6
-  minWait: 1
-  maxWait: 3
-  blockedTime: 0.15
-  stuckTime: 1
-  walkSpeedThreshold: 0.1
---- !u!143 &4636635772641290281
+--- !u!143 &2526459567650673691
 CharacterController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -285,3 +236,26 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &5267433339535378657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999010993122848298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 089b8518149740dca6f4de23d4ec1a3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Set_Wander
+  dialog: {fileID: 0}
+  animator: {fileID: 0}
+  waypoints: []
+  randomOrder: 0
+  moveSpeed: 1.5
+  turnSpeed: 6
+  minWait: 1
+  maxWait: 3
+  blockedTime: 0.15
+  stuckTime: 0.5
+  walkSpeedThreshold: 0.1

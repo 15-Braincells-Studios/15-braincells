@@ -142,13 +142,16 @@ PrefabInstance:
       addedObject: {fileID: 5548528425284896410}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03f81fb85435b5c4894d5b9136f483c3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4155200625507125558}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03f81fb85435b5c4894d5b9136f483c3, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 5880428697925651610}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03f81fb85435b5c4894d5b9136f483c3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6555776135742469433}
+      addedObject: {fileID: 426116678557129361}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03f81fb85435b5c4894d5b9136f483c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1792273892045125858}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03f81fb85435b5c4894d5b9136f483c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2943741658088477225}
   m_SourcePrefab: {fileID: 100100000, guid: 03f81fb85435b5c4894d5b9136f483c3, type: 3}
 --- !u!4 &1411648806601109399 stripped
 Transform:
@@ -215,28 +218,6 @@ MonoBehaviour:
   blockedTime: 0.15
   stuckTime: 0.5
   walkSpeedThreshold: 0.1
---- !u!95 &4155200625507125558
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1791587886850667821}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
-  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &5880428697925651610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,7 +241,52 @@ MonoBehaviour:
   blockedTime: 0.15
   stuckTime: 1
   walkSpeedThreshold: 0.1
---- !u!143 &6555776135742469433
+--- !u!95 &426116678557129361
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791587886850667821}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
+  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1792273892045125858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791587886850667821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
+  dialog: {fileID: 0}
+  animator: {fileID: 0}
+  wanderWidth: 5
+  wanderDepth: 5
+  moveSpeed: 1.5
+  turnSpeed: 6
+  minWait: 1
+  maxWait: 3
+  blockedTime: 0.15
+  stuckTime: 1
+  walkSpeedThreshold: 0.1
+--- !u!143 &2943741658088477225
 CharacterController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
