@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 224165774388556015}
   - component: {fileID: 6255825036132503925}
   - component: {fileID: 8672950583515210887}
+  - component: {fileID: 9135918207028432543}
   m_Layer: 5
   m_Name: PerpetratorCycle
   m_TagString: Untagged
@@ -68,7 +69,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -139,6 +140,21 @@ MonoBehaviour:
   unknownSprite: {fileID: -5794217376590152435, guid: 6392541057808854a8fa4ea19f67727b, type: 3}
   victimSprite: {fileID: -3092352334065337645, guid: 4bd4bc3314236534c8cadb9d06c4a51e, type: 3}
   perpetratorSprite: {fileID: -2246650992860625620, guid: 0e94be01eb5b8d54d9376443e82d056f, type: 3}
+--- !u!114 &9135918207028432543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879629617658594090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1221621545870026503
 GameObject:
   m_ObjectHideFlags: 0
@@ -173,8 +189,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9086169891056674521}
-  - {fileID: 2015855139408757312}
   - {fileID: 2110993891532886908}
+  - {fileID: 2015855139408757312}
   - {fileID: 1441275733354298351}
   - {fileID: 3299259692770929354}
   m_Father: {fileID: 0}
@@ -791,8 +807,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
