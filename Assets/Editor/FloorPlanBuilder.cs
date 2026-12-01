@@ -83,7 +83,7 @@ public static class FloorPlanBuilder
     // upper floors sit 3 cm higher so the tops of the walls below don't flicker through them
     const float UpperFloorLift = 0.03f;
     // corridor junctions up to this wide get an arch
-    const float MaxArchWidth = 4.5f, MinArchWidth = 1.5f;
+    const float MaxArchWidth = 4.5f, MinArchWidth = 4f;   // never squeeze an arch: narrower openings get no arch (widen the opening in the JSON instead)
 
     // ---------- layout file ----------
     [Serializable] public class Layout
