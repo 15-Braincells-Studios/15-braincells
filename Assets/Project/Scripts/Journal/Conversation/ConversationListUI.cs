@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using TMPro;
 using GenClue = FifteenBraincells.MurderGenerator.Output.Clue;
@@ -8,13 +9,47 @@ public class ConversationListUI : MonoBehaviour
     public Dictionary<string, List<string>> conversations =
         new Dictionary<string, List<string>>();
 
-    // Every line heard, as a clue, so the accuse screen can offer it as evidence.
+    // Every line heard, as a clue, so it can be handed in as evidence on the accuse screen.
     // Not shown on the clue page. Not saved by Unity.
     public List<ClueData> ConversationClues { get; } = new List<ClueData>();
 
     public TMP_Text conversationText;
     public GameObject conversationEntryPrefab;
     public Transform content;
+
+    [Header("Evidence (journal opened from the accuse screen)")]
+    [Tooltip("First line of the conversation while lines can be chosen as evidence. {0} = the evidence counter, e.g. [2/5]")]
+    public string evidenceHint = "Click a line to add it as evidence {0}";
+    [Tooltip("First line instead of evidenceHint when no more evidence fits. {0} = the counter.")]
+    public string evidenceFullHint = "Evidence is full {0}: click a highlighted line to remove it";
+    [Tooltip("Highlight behind the lines chosen as evidence.")]
+    public Color evidenceHighlight = new Color(0.55f, 0.40f, 0.20f, 0.30f);
+
+    // The clue for each line, per person, in the same order as conversations[personID]
+    private readonly Dictionary<string, List<ClueData>> lineClues = new Dictionary<string, List<ClueData>>();
+
+    private string shownPersonID;
+    private JournalUI journalUI;
+
+    // Where chosen evidence goes; null when the journal is opened the normal way
+    private EvidencePicker Evidence => journalUI != null ? journalUI.Evidence : null;
+
+    private void Start()
+    {
+        journalUI = GetComponentInParent<JournalUI>(true);
+        if (journalUI != null)
+            journalUI.EvidenceModeChanged += Redraw;
+
+        // Clicks on the conversation text pick the line under the mouse
+        if (conversationText != null && conversationText.GetComponent<ConversationLineClicker>() == null)
+            conversationText.gameObject.AddComponent<ConversationLineClicker>().Setup(this, conversationText);
+    }
+
+    private void OnDestroy()
+    {
+        if (journalUI != null)
+            journalUI.EvidenceModeChanged -= Redraw;
+    }
 
     public void AddConversation(string personID, string displayName)
     {
@@ -43,7 +78,7 @@ public class ConversationListUI : MonoBehaviour
         );
         Debug.Log("New conversation added: " + displayName);
     }
-    // speakerName and generatorClue are for the evidence picker. generatorClue is null for fixed lines from the JSON.
+    // speakerName and generatorClue are for the evidence. generatorClue is null for fixed lines from the JSON.
     public void AddConversationLine(string personID, string dialogueLine, string speakerName = null, GenClue generatorClue = null)
     {
         if (!conversations.ContainsKey(personID))
@@ -56,7 +91,7 @@ public class ConversationListUI : MonoBehaviour
 
         conversations[personID].Add(dialogueLine);
 
-        ConversationClues.Add(new ClueData
+        ClueData clue = new ClueData
         {
             clueID = $"{personID}_conversation_{conversations[personID].Count}",
             clueName = string.IsNullOrEmpty(speakerName) ? personID : speakerName,
@@ -64,7 +99,16 @@ public class ConversationListUI : MonoBehaviour
             clueImage = null,
             clueType = "Dialogue",
             generatorClue = generatorClue
-        });
+        };
+
+        ConversationClues.Add(clue);
+
+        if (!lineClues.ContainsKey(personID))
+            lineClues[personID] = new List<ClueData>();
+        lineClues[personID].Add(clue);
+
+        if (personID == shownPersonID)
+            Redraw();
     }
 
     public void OpenConversation(string personID)
@@ -76,9 +120,61 @@ public class ConversationListUI : MonoBehaviour
         if (!conversations.ContainsKey(personID))
             return;
 
-        conversationText.text = string.Join(
-            "\n\n",
-            conversations[personID]
-        );
+        shownPersonID = personID;
+        Redraw();
+    }
+
+    // Called by ConversationLineClicker with the index of the clicked line
+    public void ClickLine(int lineIndex)
+    {
+        EvidencePicker evidence = Evidence;
+        if (evidence == null || shownPersonID == null) return;
+
+        if (!lineClues.TryGetValue(shownPersonID, out List<ClueData> clues)) return;
+        if (lineIndex < 0 || lineIndex >= clues.Count) return;
+
+        evidence.ToggleClue(clues[lineIndex]);
+        Redraw();
+    }
+
+    // Writes the shown conversation. While the accuse screen is open every line is a link
+    // (so it can be clicked) and the chosen lines are highlighted.
+    private void Redraw()
+    {
+        if (shownPersonID == null || !conversations.TryGetValue(shownPersonID, out List<string> lines))
+            return;
+
+        EvidencePicker evidence = Evidence;
+
+        if (evidence == null)
+        {
+            conversationText.text = string.Join("\n\n", lines);
+        }
+        else
+        {
+            lineClues.TryGetValue(shownPersonID, out List<ClueData> clues);
+            string highlight = ColorUtility.ToHtmlStringRGBA(evidenceHighlight);
+
+            StringBuilder text = new StringBuilder();
+            string hint = evidence.IsFull ? evidenceFullHint : evidenceHint;
+            text.Append("<i>").Append(string.Format(hint, evidence.ShortCounterText)).Append("</i>");
+
+            for (int i = 0; i < lines.Count; i++)
+            {
+                bool chosen = clues != null && i < clues.Count && evidence.IsSelected(clues[i]);
+
+                text.Append("\n\n<link=\"").Append(i).Append("\">");
+                if (chosen) text.Append("<mark=#").Append(highlight).Append('>');
+                text.Append(lines[i]);
+                if (chosen) text.Append("</mark>");
+                text.Append("</link>");
+            }
+
+            conversationText.text = text.ToString();
+        }
+
+        ConversationLineClicker clicker = conversationText.GetComponent<ConversationLineClicker>();
+        if (clicker != null)
+            clicker.FitClickAreaToText();
     }
 }

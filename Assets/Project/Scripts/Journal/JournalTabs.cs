@@ -27,7 +27,9 @@ public class JournalTabs : MonoBehaviour
 
     private void Start()
     {
-        OpenObjective();
+        // The accuse screen may already have opened the suspects page before this first Start
+        if (selectedTab == null)
+            OpenObjective();
     }
 
     public void OpenObjective()

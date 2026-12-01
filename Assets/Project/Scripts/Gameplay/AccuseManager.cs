@@ -3,6 +3,7 @@ using Project.Scripts.Core;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using UnityEngine.UI;
 using FifteenBraincells.MurderGenerator.Output;
 
 public class AccuseManager : MonoBehaviour
@@ -15,9 +16,19 @@ public class AccuseManager : MonoBehaviour
     public Timer timer;
     public AccuseDoor accuseDoor;
     
-    [Header("Dropdowns")]
-    public TMP_Dropdown targetDropdown;
-    public TMP_Dropdown culpritDropdown;
+    [Header("Target / culprit (picked in the journal)")]
+    [Tooltip("Clicking it opens the journal on the suspects page to choose the target. Hooked up in code, leave its OnClick empty.")]
+    public Button targetButton;
+    [Tooltip("Shows the chosen target on the button.")]
+    public TMP_Text targetLabel;
+    [Tooltip("Clicking it opens the journal on the suspects page to choose the culprit. Hooked up in code, leave its OnClick empty.")]
+    public Button culpritButton;
+    [Tooltip("Shows the chosen culprit on the button.")]
+    public TMP_Text culpritLabel;
+    [Tooltip("Found in the scene if left empty.")]
+    public JournalUI journalUI;
+    public string pickTargetText = "Select as target";
+    public string pickCulpritText = "Select as culprit";
     
     [Header("Evidence")]
     public EvidencePicker evidencePicker;
@@ -25,9 +36,9 @@ public class AccuseManager : MonoBehaviour
     public int pointsPerEvidence = 500;
 
     [Header("Review (shown after signing)")]
-    [Tooltip("Shown in place of the target dropdown after signing. If empty, the dropdown is just locked.")]
+    [Tooltip("Shown in place of the target button after signing. If empty, the button is just locked.")]
     public TMP_Text targetAnswerText;
-    [Tooltip("Shown in place of the culprit dropdown after signing. If empty, the dropdown is just locked.")]
+    [Tooltip("Shown in place of the culprit button after signing. If empty, the button is just locked.")]
     public TMP_Text culpritAnswerText;
     [Tooltip("Hidden after signing.")]
     public GameObject signButton;
@@ -46,7 +57,20 @@ public class AccuseManager : MonoBehaviour
 
     private const int PointsPerAnswer = 1000;
     private const string PlaceholderText = "{ Select Character }";
-    private readonly List<string> optionIds = new List<string>();
+
+    private string selectedTargetId;
+    private string selectedCulpritId;
+
+    // True while the field holds what was checked in the journal, not something the player chose here.
+    // Those follow the journal each time the screen opens; a choice made here is never overwritten.
+    private bool targetFromJournal;
+    private bool culpritFromJournal;
+
+    private SuspectListUI suspectList;
+
+    // Hides the accuse canvas while the journal is open. A CanvasGroup instead of SetActive(false),
+    // because re-enabling the canvas would make the EvidencePicker rebuild and forget the chosen evidence.
+    private CanvasGroup accuseCanvasGroup;
 
     // Filled in when the player signs, shown when they press Continue
     private bool hasSigned;
@@ -58,35 +82,171 @@ public class AccuseManager : MonoBehaviour
     
     private void Start()
     {
-        BuildCharacterList();
-        PopulateDropdown(targetDropdown);
-        PopulateDropdown(culpritDropdown);
+        if (journalUI == null)
+            journalUI = FindFirstObjectByType<JournalUI>(FindObjectsInactive.Include);
+
+        if (targetButton != null)
+            targetButton.onClick.AddListener(PickTarget);
+        if (culpritButton != null)
+            culpritButton.onClick.AddListener(PickCulprit);
+
+        SetLabel(targetLabel, null);
+        SetLabel(culpritLabel, null);
+
+        if (accuseDoor != null)
+            accuseDoor.Opened += FillFromJournalMarks;
+
+        if (evidencePicker != null)
+            evidencePicker.OpenJournalRequested += OpenJournalForEvidence;
     }
-    
-    private void PopulateDropdown(TMP_Dropdown dropdown)
+
+    private void OnDestroy()
     {
-        if (dropdown == null) return;
+        if (accuseDoor != null)
+            accuseDoor.Opened -= FillFromJournalMarks;
 
-        dropdown.ClearOptions();
+        if (evidencePicker != null)
+            evidencePicker.OpenJournalRequested -= OpenJournalForEvidence;
+    }
 
-        var options = new List<TMP_Dropdown.OptionData>
+    // Fills in the target and culprit the player checked in the journal's suspect list
+    private void FillFromJournalMarks()
+    {
+        if (hasSigned) return;
+
+        if (suspectList == null)
+            suspectList = FindFirstObjectByType<SuspectListUI>(FindObjectsInactive.Include);
+        if (suspectList == null) return;
+
+        if (selectedTargetId == null || targetFromJournal)
         {
-            new TMP_Dropdown.OptionData(PlaceholderText)
-        };
+            selectedTargetId = suspectList.GetMarkedSuspect(SuspectStatusButton.Role.Target);
+            targetFromJournal = selectedTargetId != null;
+            SetLabel(targetLabel, selectedTargetId);
+        }
 
-        foreach (string id in optionIds)
-            options.Add(new TMP_Dropdown.OptionData(CaseManager.Instance.GetDisplayName(id)));
-
-        dropdown.AddOptions(options);
-        dropdown.value = 0;
-        dropdown.RefreshShownValue();
+        if (selectedCulpritId == null || culpritFromJournal)
+        {
+            selectedCulpritId = suspectList.GetMarkedSuspect(SuspectStatusButton.Role.Culprit);
+            culpritFromJournal = selectedCulpritId != null;
+            SetLabel(culpritLabel, selectedCulpritId);
+        }
     }
-    
-    private string GetSelectedID(TMP_Dropdown dropdown)
+
+    // Target button: choose the target on the journal's suspects page
+    public void PickTarget()
     {
-        if (dropdown == null || dropdown.value == 0) return null;
-        int index = dropdown.value - 1;
-        return index < optionIds.Count ? optionIds[index] : null;
+        OpenJournalToPick(pickTargetText, selectedTargetId, id =>
+        {
+            selectedTargetId = id;
+            targetFromJournal = false;
+            SetLabel(targetLabel, id);
+        });
+    }
+
+    // Culprit button: choose the culprit on the journal's suspects page
+    public void PickCulprit()
+    {
+        OpenJournalToPick(pickCulpritText, selectedCulpritId, id =>
+        {
+            selectedCulpritId = id;
+            culpritFromJournal = false;
+            SetLabel(culpritLabel, id);
+        });
+    }
+
+    // True while the accuse screen is up (the journal key then opens the journal on top of it)
+    public bool IsAccuseScreenOpen => accuseDoor != null && accuseDoor.IsOpen;
+
+    // Journal key while the accuse screen is open: read the journal on top of it.
+    // Closing it (journal key or Escape) brings the accuse screen back as it was.
+    public void OpenJournal()
+    {
+        if (!CanOpenJournal()) return;
+
+        SetAccuseCanvasVisible(false);
+        journalUI.OpenOnTop(ReturnFromJournal, evidencePicker);
+    }
+
+    // Clicking the evidence box: open the journal on its clue page to choose evidence
+    public void OpenJournalForEvidence()
+    {
+        if (!CanOpenJournal()) return;
+
+        SetAccuseCanvasVisible(false);
+        journalUI.OpenOnTop(ReturnFromJournal, evidencePicker);
+        journalUI.ShowCluesPage();
+    }
+
+    private void OpenJournalToPick(string confirmText, string currentId, System.Action<string> onPicked)
+    {
+        if (!CanOpenJournal()) return;
+
+        SetAccuseCanvasVisible(false);
+
+        journalUI.OpenToPickSuspect(confirmText, currentId, id =>
+        {
+            // null means the player closed the journal without choosing: keep the old choice
+            if (id != null)
+                onPicked(id);
+
+            ReturnFromJournal();
+        }, evidencePicker);
+    }
+
+    private bool CanOpenJournal()
+    {
+        // Signed: the report is final, the journal stays shut
+        if (hasSigned) return false;
+
+        // Without an active journal nothing would open and the accuse screen would stay hidden
+        if (journalUI == null || !journalUI.isActiveAndEnabled)
+        {
+            Debug.LogError("AccuseManager: no active JournalUI in the scene, can't open the journal.");
+            return false;
+        }
+
+        return true;
+    }
+
+    private void ReturnFromJournal()
+    {
+        // The player may have changed their check marks in the journal
+        FillFromJournalMarks();
+        SetAccuseCanvasVisible(true);
+    }
+
+    private void SetAccuseCanvasVisible(bool visible)
+    {
+        if (accuseCanvasGroup == null)
+        {
+            GameObject canvas = accuseDoor != null ? accuseDoor.accuseCanvas : null;
+            if (canvas == null) return;
+
+            accuseCanvasGroup = canvas.GetComponent<CanvasGroup>();
+            if (accuseCanvasGroup == null)
+                accuseCanvasGroup = canvas.AddComponent<CanvasGroup>();
+        }
+
+        accuseCanvasGroup.alpha = visible ? 1f : 0f;
+        accuseCanvasGroup.interactable = visible;
+        accuseCanvasGroup.blocksRaycasts = visible;
+
+        // The journal may have touched the cursor; the accuse screen always needs it
+        if (visible)
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+    }
+
+    private void SetLabel(TMP_Text label, string characterId)
+    {
+        if (label == null) return;
+
+        label.text = characterId == null
+            ? PlaceholderText
+            : CaseManager.Instance.GetDisplayName(characterId);
     }
 
     // Sign button. Checks the answers and switches the canvas to review mode;
@@ -95,8 +255,8 @@ public class AccuseManager : MonoBehaviour
     {
         if (hasSigned) return;
 
-        string selectedTarget = GetSelectedID(targetDropdown);
-        string selectedCulprit = GetSelectedID(culpritDropdown);
+        string selectedTarget = selectedTargetId;
+        string selectedCulprit = selectedCulpritId;
         
         if (selectedTarget == null || selectedCulprit == null)
         {
@@ -151,8 +311,8 @@ public class AccuseManager : MonoBehaviour
     // Turns the filled-in form into a read-only, marked report
     private void EnterReviewMode(string correctTargetID, string correctCulpritID)
     {
-        ShowAnswer(targetDropdown, targetAnswerText, targetCorrect, correctTargetID);
-        ShowAnswer(culpritDropdown, culpritAnswerText, culpritCorrect, correctCulpritID);
+        ShowAnswer(targetButton, targetAnswerText, targetCorrect, selectedTargetId, correctTargetID);
+        ShowAnswer(culpritButton, culpritAnswerText, culpritCorrect, selectedCulpritId, correctCulpritID);
 
         if (evidencePicker != null)
             evidencePicker.ShowSelectedOnly(correctColor, wrongColor);
@@ -162,19 +322,19 @@ public class AccuseManager : MonoBehaviour
         if (continueButton != null) continueButton.SetActive(true);
     }
 
-    // Swap a dropdown for a plain text with the chosen name, marked right (green) or wrong (red).
+    // Swap a pick button for a plain text with the chosen name, marked right (green) or wrong (red).
     // A wrong answer is struck through, with the right name after it: "Chef → Prince"
-    private void ShowAnswer(TMP_Dropdown dropdown, TMP_Text answerText, bool correct, string correctID)
+    private void ShowAnswer(Button button, TMP_Text answerText, bool correct, string chosenID, string correctID)
     {
-        if (dropdown == null) return;
+        if (button == null) return;
 
         if (answerText == null)
         {
-            dropdown.interactable = false;
+            button.interactable = false;
             return;
         }
 
-        string chosen = dropdown.options[dropdown.value].text;
+        string chosen = CaseManager.Instance.GetDisplayName(chosenID);
 
         if (correct)
         {
@@ -189,12 +349,12 @@ public class AccuseManager : MonoBehaviour
             answerText.color = wrongColor;
             answerText.text = $"<s>{chosen}</s>  <color=#{green}>→ {rightName}</color>";
 
-            // "wrong → right" can be wider than the dropdown was; let it run on instead of being cut off
+            // "wrong → right" can be wider than the button was; let it run on instead of being cut off
             answerText.overflowMode = TextOverflowModes.Overflow;
         }
 
         answerText.gameObject.SetActive(true);
-        dropdown.gameObject.SetActive(false);
+        button.gameObject.SetActive(false);
     }
     
     // How many of the selected clues are one of the case's 5 pieces of evidence.
@@ -232,20 +392,5 @@ public class AccuseManager : MonoBehaviour
         }
 
         return true;
-    }
-    
-    private void BuildCharacterList()
-    {
-        optionIds.Clear();
-
-        CaseManager cases = CaseManager.Instance;
-        if (cases == null || cases.Database == null)
-        {
-            Debug.LogError("AccuseManager: no CaseManager or generator data, dropdowns will be empty.");
-            return;
-        }
-
-        foreach (var character in cases.Database.Characters)
-            optionIds.Add(character.Id);
     }
 }
