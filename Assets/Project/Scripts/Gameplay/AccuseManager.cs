@@ -32,8 +32,17 @@ public class AccuseManager : MonoBehaviour
     
     [Header("Evidence")]
     public EvidencePicker evidencePicker;
-    [Tooltip("Points for each correct piece of evidence the player hands in (there are 5 per case).")]
+    [Tooltip("Points for each correct piece of evidence the player hands in (there are 5 per case). Also given for a failed case.")]
     public int pointsPerEvidence = 500;
+
+    [Header("Scoring")]
+    [Tooltip("For a weak or strong case (target and culprit both right).")]
+    public int caseSolvedPoints = 2000;
+    [Tooltip("Correct evidence needed, with the right target and culprit, for a strong case. Less is a weak case.")]
+    public int strongCaseEvidence = 4;
+    [Tooltip("Strong case bonus = base + perStreak * streak (strong cases in a row, this one included).")]
+    public int strongBonusBase = 500;
+    public int strongBonusPerStreak = 500;
 
     [Header("Review (shown after signing)")]
     [Tooltip("Shown in place of the target button after signing. If empty, the button is just locked.")]
@@ -55,7 +64,6 @@ public class AccuseManager : MonoBehaviour
     [Tooltip("Keep your old rule: also require all clue items to be collected. Turn off until supporting evidence is implemented.")]
     public bool requireAllClues = false;
 
-    private const int PointsPerAnswer = 1000;
     private const string PlaceholderText = "{ Select Character }";
 
     private string selectedTargetId;
@@ -74,11 +82,9 @@ public class AccuseManager : MonoBehaviour
 
     // Filled in when the player signs, shown when they press Continue
     private bool hasSigned;
-    private bool won;
     private bool targetCorrect;
     private bool culpritCorrect;
-    private int evidencePoints;
-    private int score;
+    private CaseResult result;
     
     private void Start()
     {
@@ -279,16 +285,13 @@ public class AccuseManager : MonoBehaviour
         targetCorrect = selectedTarget == correctTargetID;
         culpritCorrect = selectedCulprit == correctCulpritID;
 
-        int evidenceCorrect = CountCorrectEvidence();
-        evidencePoints = evidenceCorrect * pointsPerEvidence;
-
-        score = (targetCorrect ? PointsPerAnswer : 0) + (culpritCorrect ? PointsPerAnswer : 0) + evidencePoints;
-        won = targetCorrect && culpritCorrect;
         hasSigned = true;
 
         // The case is closed: no backing out, and the clock stops while the player reads
         accuseDoor.LockAccusation();
         timer.StopTimer();
+
+        result = ScoreCase(targetCorrect && culpritCorrect, CountCorrectEvidence(), timer.time);
 
         EnterReviewMode(correctTargetID, correctCulpritID);
     }
@@ -299,12 +302,48 @@ public class AccuseManager : MonoBehaviour
         if (!hasSigned) return;
 
         accuseDoor.FinishAccusation();
-        resultScreen.Show(won, targetCorrect, culpritCorrect, PointsPerAnswer, evidencePoints, score);
+        resultScreen.Show(result);
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
         Time.timeScale = 0f;
+    }
+
+    // Failed: target or culprit wrong. Weak: both right with less than strongCaseEvidence correct evidence.
+    // Strong: both right with enough evidence. Evidence points are given in every case, also a failed one.
+    private CaseResult ScoreCase(bool solved, int correctEvidence, float time)
+    {
+        CaseResult r = new CaseResult
+        {
+            time = time,
+            correctEvidence = correctEvidence,
+            pointsPerEvidence = pointsPerEvidence,
+            evidencePoints = correctEvidence * pointsPerEvidence
+        };
+
+        if (!solved)
+            r.outcome = CaseOutcome.Failed;
+        else if (correctEvidence >= strongCaseEvidence)
+            r.outcome = CaseOutcome.Strong;
+        else
+            r.outcome = CaseOutcome.Weak;
+
+        r.caseSolvedPoints = solved ? caseSolvedPoints : 0;
+
+        if (r.outcome == CaseOutcome.Strong)
+        {
+            // The streak isn't kept between cases yet, so a strong case is always the first in a row
+            r.streak = 1;
+            r.strongBonus = strongBonusBase + strongBonusPerStreak * r.streak;
+        }
+
+        r.casePoints = r.caseSolvedPoints + r.evidencePoints + r.strongBonus;
+
+        // The total isn't kept between cases yet either
+        r.totalPoints = r.casePoints;
+
+        return r;
     }
 
     // Turns the filled-in form into a read-only, marked report
