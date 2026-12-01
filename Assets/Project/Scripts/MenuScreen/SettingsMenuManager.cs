@@ -68,6 +68,8 @@ public class SettingsMenuManager : MonoBehaviour
     public float minFOV = 60f;
     public float maxFOV = 110f;
     
+
+    
     private Resolution[] resolutions;
     
     private CameraSettings cameraSettings;

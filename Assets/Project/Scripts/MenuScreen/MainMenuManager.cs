@@ -51,6 +51,17 @@ public class MainMenuManager : MonoBehaviour
     [Header("Testing Levels")]
     [Tooltip("Fixed cases from MurderGenerator/Data/FixedCases.")]
     [SerializeField] private TextAsset[] testLevelCases;
+    
+    [Header ("Menu Navigation")]
+    [SerializeField] private MenuNavigation menuNavigation;
+    
+    [SerializeField] private GameObject playButton;
+    [SerializeField] private GameObject audioButton;
+    [SerializeField] private GameObject creditsButton;
+    [SerializeField] private GameObject quitGameButton;
+    [SerializeField] private GameObject mainMenuButton;
+    
+
 
     private string selectedLanguage;
 
@@ -79,6 +90,8 @@ public class MainMenuManager : MonoBehaviour
         languageSelectPanel.SetActive(false);
         quitConfirmationPanel.SetActive(false);
         testingLevelsPanel.SetActive(false);
+        
+        menuNavigation.SelectButton(playButton);    
     }
 
     // PLAY MENU
@@ -131,6 +144,8 @@ public class MainMenuManager : MonoBehaviour
     {
         mainMenuPanel.SetActive(false);
         testingLevelsPanel.SetActive(true);
+        
+        menuNavigation.SelectButton(audioButton); 
     }
     
     // Hook this up on the level buttons with the int set to 0 for Level 1, 1 for Level 2.
@@ -154,6 +169,8 @@ public class MainMenuManager : MonoBehaviour
     {
         mainMenuPanel.SetActive(false);
         settingsPanel.SetActive(true);
+        
+        menuNavigation.SelectButton(audioButton);  
     }
 
     // CREDITS MENU
@@ -162,6 +179,8 @@ public class MainMenuManager : MonoBehaviour
     {
         mainMenuPanel.SetActive(false);
         creditsPanel.SetActive(true);
+        
+        menuNavigation.SelectButton(creditsButton);  
     }
 
     // LANGUAGE SELECTION
@@ -224,6 +243,8 @@ public class MainMenuManager : MonoBehaviour
     {
         mainMenuPanel.SetActive(false);
         quitConfirmationPanel.SetActive(true);
+        
+        menuNavigation.SelectButton(quitGameButton);  
     }
 
     public void ConfirmQuit()
@@ -241,6 +262,8 @@ public class MainMenuManager : MonoBehaviour
     public void BackToMainMenu()
     {
         ShowMainMenu();
+        
+        menuNavigation.SelectButton(mainMenuButton); 
     }
 
     public void BackToSettings()
