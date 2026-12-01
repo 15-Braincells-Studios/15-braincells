@@ -24,6 +24,22 @@ public class AccuseManager : MonoBehaviour
     [Tooltip("Points for each correct piece of evidence the player hands in (there are 5 per case).")]
     public int pointsPerEvidence = 500;
 
+    [Header("Review (shown after signing)")]
+    [Tooltip("Shown in place of the target dropdown after signing. If empty, the dropdown is just locked.")]
+    public TMP_Text targetAnswerText;
+    [Tooltip("Shown in place of the culprit dropdown after signing. If empty, the dropdown is just locked.")]
+    public TMP_Text culpritAnswerText;
+    [Tooltip("Hidden after signing.")]
+    public GameObject signButton;
+    [Tooltip("Hidden after signing, so the player can't back out.")]
+    public GameObject closeButton;
+    [Tooltip("Shown after signing. Its OnClick should call AccuseManager.ContinueToResults.")]
+    public GameObject continueButton;
+    [Tooltip("Colour of a correct answer or correct evidence after signing.")]
+    public Color correctColor = new Color32(0x2E, 0x6B, 0x2F, 0xFF); // dark green, same as the result screen
+    [Tooltip("Colour of a wrong answer or wrong evidence after signing.")]
+    public Color wrongColor = new Color32(0x8B, 0x1E, 0x1E, 0xFF);   // dark red, same as the result screen
+
     [Header("Optional")]
     [Tooltip("Keep your old rule: also require all clue items to be collected. Turn off until supporting evidence is implemented.")]
     public bool requireAllClues = false;
@@ -31,8 +47,14 @@ public class AccuseManager : MonoBehaviour
     private const int PointsPerAnswer = 1000;
     private const string PlaceholderText = "{ Select Character }";
     private readonly List<string> optionIds = new List<string>();
-    
-    private bool IsOpen;
+
+    // Filled in when the player signs, shown when they press Continue
+    private bool hasSigned;
+    private bool won;
+    private bool targetCorrect;
+    private bool culpritCorrect;
+    private int evidencePoints;
+    private int score;
     
     private void Start()
     {
@@ -67,8 +89,12 @@ public class AccuseManager : MonoBehaviour
         return index < optionIds.Count ? optionIds[index] : null;
     }
 
+    // Sign button. Checks the answers and switches the canvas to review mode;
+    // the result screen only comes after Continue.
     public void Accuse()
     {
+        if (hasSigned) return;
+
         string selectedTarget = GetSelectedID(targetDropdown);
         string selectedCulprit = GetSelectedID(culpritDropdown);
         
@@ -91,23 +117,84 @@ public class AccuseManager : MonoBehaviour
         string correctTargetID  = solution.Victim.Id;
         string correctCulpritID = solution.Suspect.Id;
 
-        bool targetCorrect = selectedTarget == correctTargetID;
-        bool culpritCorrect = selectedCulprit == correctCulpritID;
-        
-        int evidenceCorrect = CountCorrectEvidence();
-        int evidencePoints = evidenceCorrect * pointsPerEvidence;
+        targetCorrect = selectedTarget == correctTargetID;
+        culpritCorrect = selectedCulprit == correctCulpritID;
 
-        int score = (targetCorrect ? PointsPerAnswer : 0) + (culpritCorrect ? PointsPerAnswer : 0) + evidencePoints;
-        bool won = targetCorrect && culpritCorrect;
+        int evidenceCorrect = CountCorrectEvidence();
+        evidencePoints = evidenceCorrect * pointsPerEvidence;
+
+        score = (targetCorrect ? PointsPerAnswer : 0) + (culpritCorrect ? PointsPerAnswer : 0) + evidencePoints;
+        won = targetCorrect && culpritCorrect;
+        hasSigned = true;
+
+        // The case is closed: no backing out, and the clock stops while the player reads
+        accuseDoor.LockAccusation();
+        timer.StopTimer();
+
+        EnterReviewMode(correctTargetID, correctCulpritID);
+    }
+
+    // Continue button (only visible after signing). Closes the canvas and shows the result.
+    public void ContinueToResults()
+    {
+        if (!hasSigned) return;
 
         accuseDoor.FinishAccusation();
         resultScreen.Show(won, targetCorrect, culpritCorrect, PointsPerAnswer, evidencePoints, score);
-        
+
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        timer.StopTimer();
         Time.timeScale = 0f;
+    }
+
+    // Turns the filled-in form into a read-only, marked report
+    private void EnterReviewMode(string correctTargetID, string correctCulpritID)
+    {
+        ShowAnswer(targetDropdown, targetAnswerText, targetCorrect, correctTargetID);
+        ShowAnswer(culpritDropdown, culpritAnswerText, culpritCorrect, correctCulpritID);
+
+        if (evidencePicker != null)
+            evidencePicker.ShowSelectedOnly(correctColor, wrongColor);
+
+        if (signButton != null) signButton.SetActive(false);
+        if (closeButton != null) closeButton.SetActive(false);
+        if (continueButton != null) continueButton.SetActive(true);
+    }
+
+    // Swap a dropdown for a plain text with the chosen name, marked right (green) or wrong (red).
+    // A wrong answer is struck through, with the right name after it: "Chef → Prince"
+    private void ShowAnswer(TMP_Dropdown dropdown, TMP_Text answerText, bool correct, string correctID)
+    {
+        if (dropdown == null) return;
+
+        if (answerText == null)
+        {
+            dropdown.interactable = false;
+            return;
+        }
+
+        string chosen = dropdown.options[dropdown.value].text;
+
+        if (correct)
+        {
+            answerText.color = correctColor;
+            answerText.text = chosen;
+        }
+        else
+        {
+            string rightName = CaseManager.Instance.GetDisplayName(correctID);
+            string green = ColorUtility.ToHtmlStringRGBA(correctColor);
+
+            answerText.color = wrongColor;
+            answerText.text = $"<s>{chosen}</s>  <color=#{green}>→ {rightName}</color>";
+
+            // "wrong → right" can be wider than the dropdown was; let it run on instead of being cut off
+            answerText.overflowMode = TextOverflowModes.Overflow;
+        }
+
+        answerText.gameObject.SetActive(true);
+        dropdown.gameObject.SetActive(false);
     }
     
     // How many of the selected clues are one of the case's 5 pieces of evidence.
@@ -118,7 +205,7 @@ public class AccuseManager : MonoBehaviour
             return 0;
 
         return evidencePicker.Selected
-            .Where(clue => clue.generatorClue != null && clue.generatorClue.IsEvidence)
+            .Where(EvidencePicker.IsRealEvidence)
             .Select(clue => clue.generatorClue)
             .Distinct()
             .Count();

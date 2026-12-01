@@ -39,6 +39,10 @@ public class GeneratedNote : MonoBehaviour
              "the way a TextMeshPro text with the same rotation reads correctly. A paper lying flat with its text up: -90, 0, 0.")]
     public Vector3 inspectRotation;
 
+    [Tooltip("Optional: the View Id of a DocumentView, like RoyalDecree. Then that full-screen layout is shown " +
+             "instead of the 3D view. Empty: the normal inspect view.")]
+    public string documentView = "";
+
     // The generator clue behind this object, or null when this case doesn't have it
     public GenClue Clue { get; private set; }
 
