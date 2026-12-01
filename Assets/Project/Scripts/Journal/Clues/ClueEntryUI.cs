@@ -82,6 +82,6 @@ public class ClueEntryUI : MonoBehaviour
         bool isBookmarked = bookmarkManager.bookmarkedClues.Contains(clueData);
 
         Image buttonImage = bookmarkButton.GetComponent<Image>();
-        buttonImage.color = isBookmarked ? Color.yellow : Color.black;
+        buttonImage.color = isBookmarked ? Color.yellow : Color.white;
     }
 }

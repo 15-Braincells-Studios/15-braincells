@@ -140,6 +140,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 23518a81f0c17624fbb1f7c64144e9a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2672085275290026102}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 23518a81f0c17624fbb1f7c64144e9a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 535087506898192755}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 23518a81f0c17624fbb1f7c64144e9a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3311402138373498537}
   m_SourcePrefab: {fileID: 100100000, guid: 23518a81f0c17624fbb1f7c64144e9a6, type: 3}
 --- !u!4 &2694517175687441400 stripped
 Transform:
@@ -204,3 +210,45 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 0
+--- !u!95 &535087506898192755
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3327889321582244162}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 721c4f5db2f8c984d8ce2cfe6e8691c7, type: 3}
+  m_Controller: {fileID: 9100000, guid: 836736c21748b2b47ab3a390db710ccb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3311402138373498537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3327889321582244162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 208a4180554655b42809780eae71475e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Wander
+  dialog: {fileID: 0}
+  animator: {fileID: 0}
+  wanderWidth: 5
+  wanderDepth: 5
+  moveSpeed: 1.5
+  turnSpeed: 6
+  minWait: 1
+  maxWait: 3

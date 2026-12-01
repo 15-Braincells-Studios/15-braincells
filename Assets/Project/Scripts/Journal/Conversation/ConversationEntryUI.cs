@@ -49,6 +49,6 @@ public class ConversationEntryUI : MonoBehaviour
             bookmarkManager.bookmarkedConversations.Contains(personID);
 
         Image buttonImage = bookmarkButton.GetComponent<Image>();
-        buttonImage.color = isBookmarked ? Color.yellow : Color.black;
+        buttonImage.color = isBookmarked ? Color.yellow : Color.white;
     }
 }

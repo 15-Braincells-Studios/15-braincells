@@ -83,6 +83,12 @@ public class ClueListUI : MonoBehaviour
     {
         shownClue = clue;
 
+        clueImage.color = new Color(
+            clueImage.color.r,
+            clueImage.color.g,
+            clueImage.color.b,
+            1f
+        );
         clueImage.sprite = clue.clueImage;
         clueImage.enabled = clue.clueImage != null;
 
