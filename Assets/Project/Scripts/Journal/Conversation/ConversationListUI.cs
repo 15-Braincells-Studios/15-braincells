@@ -34,15 +34,14 @@ public class ConversationListUI : MonoBehaviour
     // Where chosen evidence goes; null when the journal is opened the normal way
     private EvidencePicker Evidence => journalUI != null ? journalUI.Evidence : null;
 
-    private void Start()
+    private void Awake()
     {
         journalUI = GetComponentInParent<JournalUI>(true);
         if (journalUI != null)
             journalUI.EvidenceModeChanged += Redraw;
 
         // Clicks on the conversation text pick the line under the mouse
-        if (conversationText != null && conversationText.GetComponent<ConversationLineClicker>() == null)
-            conversationText.gameObject.AddComponent<ConversationLineClicker>().Setup(this, conversationText);
+        ConversationLineClicker.Attach(conversationText, lineIndex => ToggleLineAsEvidence(shownPersonID, lineIndex));
     }
 
     private void OnDestroy()
@@ -124,54 +123,57 @@ public class ConversationListUI : MonoBehaviour
         Redraw();
     }
 
-    // Called by ConversationLineClicker with the index of the clicked line
-    public void ClickLine(int lineIndex)
+    // Adds or removes one of the person's lines as evidence. Also used by the Bookmarks page.
+    public void ToggleLineAsEvidence(string personID, int lineIndex)
     {
         EvidencePicker evidence = Evidence;
-        if (evidence == null || shownPersonID == null) return;
+        if (evidence == null || personID == null) return;
 
-        if (!lineClues.TryGetValue(shownPersonID, out List<ClueData> clues)) return;
+        if (!lineClues.TryGetValue(personID, out List<ClueData> clues)) return;
         if (lineIndex < 0 || lineIndex >= clues.Count) return;
 
         evidence.ToggleClue(clues[lineIndex]);
         Redraw();
     }
 
-    // Writes the shown conversation. While the accuse screen is open every line is a link
-    // (so it can be clicked) and the chosen lines are highlighted.
-    private void Redraw()
+    // The text of a person's conversation. While the accuse screen is open every line is a link
+    // (so it can be clicked), the chosen lines are highlighted and a hint line goes on top.
+    // Also used by the Bookmarks page, so both pages look and work the same.
+    public string BuildConversationText(string personID)
     {
-        if (shownPersonID == null || !conversations.TryGetValue(shownPersonID, out List<string> lines))
-            return;
+        if (personID == null || !conversations.TryGetValue(personID, out List<string> lines))
+            return "";
 
         EvidencePicker evidence = Evidence;
-
         if (evidence == null)
+            return string.Join("\n\n", lines);
+
+        lineClues.TryGetValue(personID, out List<ClueData> clues);
+        string highlight = ColorUtility.ToHtmlStringRGBA(evidenceHighlight);
+
+        StringBuilder text = new StringBuilder();
+        string hint = evidence.IsFull ? evidenceFullHint : evidenceHint;
+        text.Append("<i>").Append(string.Format(hint, evidence.ShortCounterText)).Append("</i>");
+
+        for (int i = 0; i < lines.Count; i++)
         {
-            conversationText.text = string.Join("\n\n", lines);
+            bool chosen = clues != null && i < clues.Count && evidence.IsSelected(clues[i]);
+
+            text.Append("\n\n<link=\"").Append(i).Append("\">");
+            if (chosen) text.Append("<mark=#").Append(highlight).Append('>');
+            text.Append(lines[i]);
+            if (chosen) text.Append("</mark>");
+            text.Append("</link>");
         }
-        else
-        {
-            lineClues.TryGetValue(shownPersonID, out List<ClueData> clues);
-            string highlight = ColorUtility.ToHtmlStringRGBA(evidenceHighlight);
 
-            StringBuilder text = new StringBuilder();
-            string hint = evidence.IsFull ? evidenceFullHint : evidenceHint;
-            text.Append("<i>").Append(string.Format(hint, evidence.ShortCounterText)).Append("</i>");
+        return text.ToString();
+    }
 
-            for (int i = 0; i < lines.Count; i++)
-            {
-                bool chosen = clues != null && i < clues.Count && evidence.IsSelected(clues[i]);
+    private void Redraw()
+    {
+        if (shownPersonID == null) return;
 
-                text.Append("\n\n<link=\"").Append(i).Append("\">");
-                if (chosen) text.Append("<mark=#").Append(highlight).Append('>');
-                text.Append(lines[i]);
-                if (chosen) text.Append("</mark>");
-                text.Append("</link>");
-            }
-
-            conversationText.text = text.ToString();
-        }
+        conversationText.text = BuildConversationText(shownPersonID);
 
         ConversationLineClicker clicker = conversationText.GetComponent<ConversationLineClicker>();
         if (clicker != null)

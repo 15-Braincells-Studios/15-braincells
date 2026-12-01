@@ -174,8 +174,7 @@ public class AccuseManager : MonoBehaviour
         if (!CanOpenJournal()) return;
 
         SetAccuseCanvasVisible(false);
-        journalUI.OpenOnTop(ReturnFromJournal, evidencePicker);
-        journalUI.ShowCluesPage();
+        journalUI.OpenToPickEvidence(ReturnFromJournal, evidencePicker);
     }
 
     private void OpenJournalToPick(string confirmText, string currentId, System.Action<string> onPicked)

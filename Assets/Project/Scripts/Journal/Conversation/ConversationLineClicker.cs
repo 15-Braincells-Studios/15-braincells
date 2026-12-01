@@ -1,18 +1,27 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Sits on the journal's conversation text (added by ConversationListUI).
-// While the accuse screen is open each line is a <link>; clicking one tells the list which line it was.
+// Sits on a conversation text in the journal (the Conversations page and the Bookmarks page).
+// While the accuse screen is open each line is a <link>; clicking one reports which line it was.
 public class ConversationLineClicker : MonoBehaviour, IPointerClickHandler
 {
-    private ConversationListUI list;
     private TMP_Text text;
+    private Action<int> onLineClicked;
 
-    public void Setup(ConversationListUI conversationList, TMP_Text conversationText)
+    // Adds the clicker to the text (once) and tells it what to do with a clicked line
+    public static ConversationLineClicker Attach(TMP_Text conversationText, Action<int> lineClicked)
     {
-        list = conversationList;
-        text = conversationText;
+        if (conversationText == null) return null;
+
+        ConversationLineClicker clicker = conversationText.GetComponent<ConversationLineClicker>();
+        if (clicker == null)
+            clicker = conversationText.gameObject.AddComponent<ConversationLineClicker>();
+
+        clicker.text = conversationText;
+        clicker.onLineClicked = lineClicked;
+        return clicker;
     }
 
     // The text may have changed while the page was hidden
@@ -20,13 +29,13 @@ public class ConversationLineClicker : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (list == null || text == null) return;
+        if (text == null || onLineClicked == null) return;
 
         int linkIndex = TMP_TextUtilities.FindIntersectingLink(text, eventData.position, eventData.pressEventCamera);
         if (linkIndex < 0) return;
 
         if (int.TryParse(text.textInfo.linkInfo[linkIndex].GetLinkID(), out int lineIndex))
-            list.ClickLine(lineIndex);
+            onLineClicked(lineIndex);
     }
 
     // The text box is smaller than the text that overflows it, and only the box catches clicks.

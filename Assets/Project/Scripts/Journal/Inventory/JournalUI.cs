@@ -98,11 +98,17 @@ public class JournalUI : MonoBehaviour
         BeginOnTop(_ => onClosed?.Invoke(), evidence);
     }
 
-    // Switches to the clue page (the Evidence tab)
-    public void ShowCluesPage()
+    // Opens the journal on the clue page (the Evidence tab) to choose evidence for the accuse screen.
+    // Only the evidence, conversation and bookmark tabs can be used until it closes again.
+    public void OpenToPickEvidence(Action onClosed, EvidencePicker evidence)
     {
+        BeginOnTop(_ => onClosed?.Invoke(), evidence);
+
         if (tabs != null)
+        {
+            tabs.SetEvidenceOnly(true);
             tabs.OpenClues();
+        }
     }
 
     // Opens the journal on the suspects page so the player can choose someone for the accuse screen.
@@ -149,6 +155,10 @@ public class JournalUI : MonoBehaviour
         if (IsPicking && suspectList != null)
             suspectList.EndPick();
         IsPicking = false;
+
+        // Every tab usable again for the next time the journal opens
+        if (tabs != null)
+            tabs.SetEvidenceOnly(false);
 
         // Still on top here, so SetOpen leaves the cursor and player alone (the accuse screen owns them)
         SetOpen(false);

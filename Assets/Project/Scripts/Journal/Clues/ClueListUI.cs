@@ -111,23 +111,8 @@ public class ClueListUI : MonoBehaviour
     {
         EvidencePicker evidence = Evidence;
 
-        if (evidenceButton != null)
-            evidenceButton.gameObject.SetActive(evidence != null && shownClue != null);
-
-        if (evidence != null && shownClue != null && evidenceButton != null)
-        {
-            bool chosen = evidence.IsSelected(shownClue);
-            bool full = !chosen && evidence.IsFull;
-
-            // The notifications are on the HUD, which is hidden behind the accuse screen, so say it on the button
-            evidenceButton.interactable = !full;
-
-            if (evidenceButtonLabel != null)
-            {
-                string format = chosen ? removeEvidenceText : full ? fullEvidenceText : addEvidenceText;
-                evidenceButtonLabel.text = string.Format(format, evidence.ShortCounterText);
-            }
-        }
+        JournalEvidenceUI.RefreshButton(evidenceButton, evidenceButtonLabel, evidence, shownClue,
+            addEvidenceText, removeEvidenceText, fullEvidenceText);
 
         foreach (Transform child in clueList)
         {
