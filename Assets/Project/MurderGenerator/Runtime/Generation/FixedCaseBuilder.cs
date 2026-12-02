@@ -494,6 +494,10 @@ namespace FifteenBraincells.MurderGenerator.Generation
                     {
                         _errors.Add($"{where}: '{speaker.Id}' cannot say this line about themselves.");
                     }
+                    else if (speaker != null && spec.NotCharacters.Contains(speaker))
+                    {
+                        _errors.Add($"{where}: '{speaker.Id}' is named in this line, so cannot say it.");
+                    }
 
                     return speaker;
             }
