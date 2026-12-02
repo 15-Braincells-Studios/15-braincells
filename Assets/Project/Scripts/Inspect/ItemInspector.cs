@@ -332,10 +332,10 @@ public class ItemInspector : MonoBehaviour
         if (foundText.text != "" && Time.time >= foundTextHideTime)
             foundText.text = "";
 
-        // zoom one step per scroll notch
+        // zoom one step per scroll notch (not for notes and letters: they're fitted to be read as they are)
         float scroll = scrollAction.ReadValue<Vector2>().y;
 
-        if (scroll != 0f)
+        if (canRotate && scroll != 0f)
         {
             zoom = Mathf.Clamp(zoom - Mathf.Sign(scroll) * zoomStep, minZoom, maxZoom);
             UpdateCameraDistance();
