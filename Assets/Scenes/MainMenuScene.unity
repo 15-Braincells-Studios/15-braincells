@@ -355,7 +355,7 @@ MonoBehaviour:
   - {fileID: 4900000, guid: f15a7f2a332c44141bfcb4a1112f4751, type: 3}
   - {fileID: 4900000, guid: 327c0f0e748d05d468f75572f807a4de, type: 3}
   menuNavigation: {fileID: 1938082986}
-  playButton: {fileID: 7992283930823752356}
+  playButton: {fileID: 7992283930823752352}
   audioButton: {fileID: 7992283930823752355}
   creditsButton: {fileID: 7992283930823752354}
   quitGameButton: {fileID: 7992283930823752353}
@@ -2153,6 +2153,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9161493511660333539, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
+      propertyPath: m_Transition
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9161493511660333539, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
+      propertyPath: m_SpriteState.m_HighlightedSprite
+      value: 
+      objectReference: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
     - target: {fileID: 9195031813102094922, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -2198,11 +2206,6 @@ GameObject:
 --- !u!1 &7992283930823752355 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8068581369933731364, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
-  m_PrefabInstance: {fileID: 7992283930823752351}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7992283930823752356 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 926549731635660425, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
   m_PrefabInstance: {fileID: 7992283930823752351}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
