@@ -3,7 +3,8 @@ using UnityEngine;
 // Makes a torch light and its flame flicker together.
 // Uses smooth Perlin noise (not Random) so it looks like real fire, and every torch
 // gets its own random offset so they never flicker in sync.
-// Shadows are handed out by TorchShadowManager, only the torches closest to the camera get them.
+// This script has no Update of its own: TorchShadowManager calls Tick() on the torches near the camera,
+// switches far away torches off (light, smoke, embers) and hands out shadows to the closest few.
 // The flame only gets its height changed here (a transform change). Its colour flicker and random seed
 // live in the StylizedFlame shader, so we never touch the material: a MaterialPropertyBlock would
 // break the SRP Batcher for every flame.
@@ -34,17 +35,36 @@ public class TorchFlicker : MonoBehaviour
     [Tooltip("1 = walls block all light. Lower lets light through walls.")]
     [Range(0f, 1f)] public float shadowStrength = 1f;
 
+    [Header("Culling")]
+    [Tooltip("Normally a torch turns off when the player is on another floor. Tick this for torches in halls you can see from both floors, like a balcony.")]
+    public bool lightsOtherFloors = false;
+
     // other systems (wind, the player walking past, ...) can push this up or down later
     public float IntensityMultiplier { get; set; } = 1f;
+
+    // 1 = full brightness, 0 = faded out. Set by TorchShadowManager so torches that are far away
+    // or on another floor fade instead of popping off
+    public float Fade { get; set; } = 1f;
+
+    // false when the camera is far away or on another floor: light, smoke and embers are off and Tick() isn't called
+    public bool InRange { get; private set; } = true;
+
+    // torches don't move, so the manager uses this instead of reading the transform every frame
+    public Vector3 Position { get; private set; }
+
+    public float ShadowWeight => shadowWeight;
 
     private float seed;
     private Vector3 lightBasePosition;
     private Vector3 flameBaseScale;
     private float shadowWeight;
+    private ParticleSystem[] particles;
 
     void Awake()
     {
         seed = Random.Range(0f, 1000f);
+        Position = transform.position;
+        particles = GetComponentsInChildren<ParticleSystem>(true);
 
         if (torchLight != null)
             lightBasePosition = torchLight.transform.localPosition;
@@ -66,7 +86,8 @@ public class TorchFlicker : MonoBehaviour
         TorchShadowManager.Unregister(this);
     }
 
-    void Update()
+    // Called every frame by TorchShadowManager, only while the torch is in range
+    public void Tick()
     {
         float t = Time.time * flickerSpeed;
 
@@ -79,7 +100,7 @@ public class TorchFlicker : MonoBehaviour
 
         if (torchLight != null)
         {
-            torchLight.intensity = baseIntensity * IntensityMultiplier * (1f + strength * intensityVariation);
+            torchLight.intensity = baseIntensity * IntensityMultiplier * Fade * (1f + strength * intensityVariation);
             torchLight.range = baseRange * (1f + strength * rangeVariation);
             torchLight.color = Color.Lerp(coolColor, hotColor, flicker);
 
@@ -100,6 +121,33 @@ public class TorchFlicker : MonoBehaviour
         }
     }
 
+    // Far away torches (or ones on another floor) turn their light off (so the GPU skips it) and stop making smoke and embers.
+    // The flame mesh stays visible, so you still see the torch burning down a long corridor.
+    public void SetInRange(bool inRange)
+    {
+        if (InRange == inRange)
+            return;
+        InRange = inRange;
+
+        if (torchLight != null)
+            torchLight.enabled = inRange;
+
+        if (!inRange)
+            SetShadowWeight(0f);
+
+        // empty after scripts recompile during play mode, Awake doesn't run again then
+        if (particles == null)
+            return;
+
+        foreach (ParticleSystem system in particles)
+        {
+            if (inRange)
+                system.Play(false);
+            else
+                system.Stop(false, ParticleSystemStopBehavior.StopEmitting); // let the last smoke drift away
+        }
+    }
+
     // 0 = no shadows, 1 = full shadows. Called by TorchShadowManager, fades in and out
     public void SetShadowWeight(float weight)
     {
@@ -110,6 +158,4 @@ public class TorchFlicker : MonoBehaviour
         torchLight.shadows = shadowWeight > 0.01f ? LightShadows.Soft : LightShadows.None;
         torchLight.shadowStrength = shadowStrength * shadowWeight;
     }
-
-    public float ShadowWeight => shadowWeight;
 }

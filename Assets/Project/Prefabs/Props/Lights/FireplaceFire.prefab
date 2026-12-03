@@ -43,14 +43,14 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 2
-  m_Color: {r: 1, g: 0.55, b: 0.22, a: 1}
-  m_Intensity: 6
+  m_Color: {r: 1, g: 0.65, b: 0.35, a: 1}
+  m_Intensity: 7.2
   m_Range: 9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 0.85
@@ -5103,16 +5103,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TorchFlicker
   torchLight: {fileID: 1413127571232872934}
   flameRenderer: {fileID: 2262544327910159112}
-  baseIntensity: 6
+  baseIntensity: 7.2
   baseRange: 9
-  coolColor: {r: 1, g: 0.45, b: 0.15, a: 1}
-  hotColor: {r: 1, g: 0.65, b: 0.3, a: 1}
-  flickerSpeed: 3
-  intensityVariation: 0.25
-  rangeVariation: 0.08
+  coolColor: {r: 1, g: 0.56, b: 0.26, a: 1}
+  hotColor: {r: 1, g: 0.74, b: 0.44, a: 1}
+  flickerSpeed: 3.5
+  intensityVariation: 0.5
+  rangeVariation: 0.12
   positionJitter: 0.03
-  flameScaleVariation: 0.15
+  flameScaleVariation: 0.22
   shadowStrength: 1
+  lightsOtherFloors: 0
 --- !u!1 &6997934138088953715
 GameObject:
   m_ObjectHideFlags: 0
