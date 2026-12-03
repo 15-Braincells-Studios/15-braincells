@@ -70,6 +70,9 @@ namespace FifteenBraincells.MurderGenerator.Data.Dto
     {
         public string kind = "None";
         public string character = "";
+
+        /// <summary>Character ids named in the line's own text. An unnamed witness or explainer is never one of them.</summary>
+        public List<string> notCharacters = new List<string>();
     }
 
     [Serializable]
