@@ -378,7 +378,8 @@ namespace FifteenBraincells.MurderGenerator.Data
                 return SpeakerSpec.Nobody;
             }
 
-            return new SpeakerSpec(kind, kind == SpeakerKind.Fixed ? CharacterRef(dto.character, context) : null);
+            var notCharacters = Characters(dto.notCharacters ?? new List<string>(), context);
+            return new SpeakerSpec(kind, kind == SpeakerKind.Fixed ? CharacterRef(dto.character, context) : null, notCharacters);
         }
 
         private RoomRef Room(RoomRefDto dto, string context)

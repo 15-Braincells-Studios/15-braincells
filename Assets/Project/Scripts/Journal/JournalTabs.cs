@@ -23,11 +23,44 @@ public class JournalTabs : MonoBehaviour
     public float normalX = -790;
     public float activeX = -920;
 
+    [Header("Choosing evidence")]
+    [Tooltip("How visible the tabs that can't be used are while evidence is chosen (0 = hidden, 1 = normal).")]
+    [Range(0f, 1f)] public float lockedTabAlpha = 0.35f;
+
     private Image selectedTab;
+
+    // While evidence is chosen for the accuse screen only the evidence, conversation and bookmark pages are useful.
+    // The other tabs are greyed out and can't be clicked or hovered.
+    public void SetEvidenceOnly(bool evidenceOnly)
+    {
+        SetTabLocked(objectiveTabImage, evidenceOnly);
+        SetTabLocked(inventoryTabImage, evidenceOnly);
+        SetTabLocked(suspectsTabImage, evidenceOnly);
+    }
+
+    void SetTabLocked(Image tab, bool locked)
+    {
+        if (tab == null) return;
+
+        CanvasGroup group = tab.GetComponent<CanvasGroup>();
+        if (group == null)
+            group = tab.gameObject.AddComponent<CanvasGroup>();
+
+        group.alpha = locked ? lockedTabAlpha : 1f;
+        group.interactable = !locked;
+        // Also stops the hover slide-out (EventTrigger), not just the click
+        group.blocksRaycasts = !locked;
+
+        // A tab that was hovered when it got locked would otherwise stay slid out
+        if (locked && tab != selectedTab)
+            SetTabPosition(tab, normalX);
+    }
 
     private void Start()
     {
-        OpenObjective();
+        // The accuse screen may already have opened the suspects page before this first Start
+        if (selectedTab == null)
+            OpenObjective();
     }
 
     public void OpenObjective()

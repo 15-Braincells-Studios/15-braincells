@@ -62,13 +62,18 @@ public class PickupObject : MonoBehaviour
         string itemName = Localization.Get(itemData.itemID);
         string itemDescription = Localization.GetDescription(itemData.itemID);
         bool isClue = Localization.IsClue(itemData.itemID);
-        
+
+        // No picture set by hand: take one of the model that was picked up
+        Sprite image = itemData.itemImage != null
+            ? itemData.itemImage
+            : ItemSnapshot.TakeSprite(target.gameObject);
+
 
         InventoryItem item = new InventoryItem
         {
             itemID = itemData.itemID,
             itemName = itemName,
-            itemImage = itemData.itemImage,
+            itemImage = image,
             description = itemDescription
         };
 
@@ -80,7 +85,7 @@ public class PickupObject : MonoBehaviour
                 {
                     clueID = itemData.itemID,
                     clueName = itemName,
-                    clueImage = itemData.itemImage,
+                    clueImage = image,
                     description = itemDescription,
                     clueType = "Item"
                 };

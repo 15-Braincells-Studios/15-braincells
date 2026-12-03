@@ -45,6 +45,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AccuseManager
   clueManager: {fileID: 0}
-  victoryScreen: {fileID: 0}
-  gameoverScreen: {fileID: 0}
+  resultScreen: {fileID: 0}
   timer: {fileID: 0}
+  accuseDoor: {fileID: 0}
+  targetButton: {fileID: 0}
+  targetLabel: {fileID: 0}
+  culpritButton: {fileID: 0}
+  culpritLabel: {fileID: 0}
+  journalUI: {fileID: 0}
+  pickTargetText: Select as target
+  pickCulpritText: Select as culprit
+  evidencePicker: {fileID: 0}
+  pointsPerEvidence: 500
+  caseSolvedPoints: 2000
+  strongCaseEvidence: 4
+  strongBonusBase: 500
+  strongBonusPerStreak: 500
+  targetAnswerText: {fileID: 0}
+  culpritAnswerText: {fileID: 0}
+  signButton: {fileID: 0}
+  closeButton: {fileID: 0}
+  continueButton: {fileID: 0}
+  correctColor: {r: 0.18039216, g: 0.41960785, b: 0.18431373, a: 1}
+  wrongColor: {r: 0.54509807, g: 0.11764706, b: 0.11764706, a: 1}
+  requireAllClues: 0

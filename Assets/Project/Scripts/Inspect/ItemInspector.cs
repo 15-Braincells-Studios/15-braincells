@@ -45,6 +45,7 @@ public class ItemInspector : MonoBehaviour
 
     private GameObject inspectCopy;
     private bool canRotate = true;
+    private DocumentView openDocument;
     private float fitDistance;
     private float zoom = 1f;
 
@@ -75,6 +76,10 @@ public class ItemInspector : MonoBehaviour
         foundText.text = "";
         if (noteText != null)
             noteText.gameObject.SetActive(false);
+
+        // document layouts only show while a document is inspected
+        foreach (DocumentView view in FindObjectsByType<DocumentView>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            view.Hide();
 
         // the stage is part of the scene, not the player prefab, so look it up
         InspectStage stage = FindFirstObjectByType<InspectStage>();
@@ -213,6 +218,14 @@ public class ItemInspector : MonoBehaviour
             noteText.gameObject.SetActive(hasText);
         }
 
+        // a document with its own layout (like a royal decree) replaces the 3D view
+        openDocument = FindDocumentView(note);
+        if (openDocument != null)
+        {
+            openDocument.Show(note);
+            SetNormalViewVisible(false);
+        }
+
         // same order on both, so copyClues[i] belongs to originalClues[i]
         originalClues = target.GetComponentsInChildren<Clue>(true);
         copyClues = inspectCopy.GetComponentsInChildren<Clue>(true);
@@ -319,10 +332,10 @@ public class ItemInspector : MonoBehaviour
         if (foundText.text != "" && Time.time >= foundTextHideTime)
             foundText.text = "";
 
-        // zoom one step per scroll notch
+        // zoom one step per scroll notch (not for notes and letters: they're fitted to be read as they are)
         float scroll = scrollAction.ReadValue<Vector2>().y;
 
-        if (scroll != 0f)
+        if (canRotate && scroll != 0f)
         {
             zoom = Mathf.Clamp(zoom - Mathf.Sign(scroll) * zoomStep, minZoom, maxZoom);
             UpdateCameraDistance();
@@ -388,7 +401,8 @@ public class ItemInspector : MonoBehaviour
             InventoryItem inventoryItem = new InventoryItem
             {
                 itemName = clue.itemSO.itemName,
-                itemImage = clue.itemSO.icon
+                // no picture set on the Item SO: take one of the model that was found
+                itemImage = clue.itemSO.icon != null ? clue.itemSO.icon : ItemSnapshot.TakeSprite(clue.gameObject)
             };
 
             if (!inventory.AddItem(inventoryItem))
@@ -420,6 +434,29 @@ public class ItemInspector : MonoBehaviour
             originalHatches[index].Open();
     }
 
+    // The DocumentView a note asks for, or null for the normal inspect view
+    DocumentView FindDocumentView(GeneratedNote note)
+    {
+        if (note == null || string.IsNullOrEmpty(note.documentView))
+            return null;
+
+        foreach (DocumentView view in FindObjectsByType<DocumentView>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (view.viewId == note.documentView)
+                return view;
+
+        Debug.LogWarning($"ItemInspector: {note.name} wants Document View '{note.documentView}', but there is no DocumentView with that View Id.");
+        return null;
+    }
+
+    // The 3D view, its title and the note text; hidden while a DocumentView is shown
+    void SetNormalViewVisible(bool visible)
+    {
+        itemView.gameObject.SetActive(visible);
+        itemNameText.gameObject.SetActive(visible);
+        if (noteText != null && !visible)
+            noteText.gameObject.SetActive(false);
+    }
+
     // Called by Interact here, or by PauseMenuManager when Escape is pressed
     public void CloseInspect()
     {
@@ -432,6 +469,13 @@ public class ItemInspector : MonoBehaviour
         {
             noteText.text = "";
             noteText.gameObject.SetActive(false);
+        }
+
+        if (openDocument != null)
+        {
+            openDocument.Hide();
+            openDocument = null;
+            SetNormalViewVisible(true);
         }
 
         Destroy(inspectCopy);
