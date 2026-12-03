@@ -163,9 +163,9 @@ public class SuspectListUI : MonoBehaviour
         selectedSuspect = suspect;
 
         detailNameText.text = suspect.has_been_met ? suspect.name : "????";
-        detailOccupationText.text = suspect.has_been_met ? suspect.occupation : "";
+        detailOccupationText.text = suspect.has_been_met ? suspect.occupation : "????";
         detailDescriptionText.text = suspect.has_been_met ? suspect.description : "";
-        detailBioText.text = suspect.has_been_met ? suspect.bio : "";
+        detailBioText.text = suspect.has_been_met ? suspect.bio : "????";
     }
 
     // Only people the player has met can be picked, so the accuse screen never reveals a "????" name

@@ -4,7 +4,7 @@ using UnityEngine;
 public class ClueManager : MonoBehaviour
 {
     public List<ClueData> clues = new List<ClueData>();
-
+    public GameObject bookmarkIcon;
     public ClueListUI clueListUI;
 
     // Adds a newly discovered clue to the journal
@@ -14,6 +14,7 @@ public class ClueManager : MonoBehaviour
             return;
         
         clues.Add(clue);
+        bookmarkIcon.SetActive(true);
         clueListUI.RefreshClueList();
         JournalNotificationManager.Instance.ShowNotification(
             "Clue is added to journal"
