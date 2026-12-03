@@ -8,9 +8,30 @@ public class BookmarkClueEntryUI : MonoBehaviour
     public Button button;
     public Button bookmarkButton;
 
+    [Tooltip("Colour of the row while it is chosen as evidence for the accuse screen.")]
+    public Color evidenceColor = new Color(0.85f, 0.72f, 0.52f, 1f);
+
     private ClueData clueData;
     private BookmarkClueListUI bookmarkListUI;
     private BookmarkManager bookmarkManager;
+
+    private Image rowImage;
+    private Color normalColor;
+
+    public ClueData Clue => clueData;
+
+    // Tints the row while this clue is chosen as evidence
+    public void SetEvidenceMark(bool marked)
+    {
+        if (rowImage == null)
+        {
+            rowImage = GetComponent<Image>();
+            if (rowImage == null) return;
+            normalColor = rowImage.color;
+        }
+
+        rowImage.color = marked ? evidenceColor : normalColor;
+    }
 
     public void Setup(ClueData clue, BookmarkClueListUI listUI)
     {

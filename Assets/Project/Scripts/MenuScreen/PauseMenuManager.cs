@@ -32,11 +32,14 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private TMP_Text quitQuestionText;
     [SerializeField] private TMP_Text yesButtonText;
     [SerializeField] private TMP_Text noButtonText;
+    
+    [Header("Game Settings")]
+    [SerializeField] private string menuSceneName = "MainMenuScene";
 
     private string mainMenuScene;
     private bool isPaused = false;
     private InputAction _escapeAction;
-    public PlayerMovement player;
+	public PlayerMovement player;
 
     private void Start()
     {
@@ -78,7 +81,7 @@ public class PauseMenuManager : MonoBehaviour
     {
 	    if (!_escapeAction.WasPressedThisFrame()) return;
 
-	    // The game is over and the result screen is showing: don't pause on top of it
+	    // The player has signed (review or result screen is showing): don't pause or close on top of it
 	    if (accuseDoor != null && accuseDoor.HasAccused) return;
 
 	    if (!isPaused)
@@ -87,6 +90,13 @@ public class PauseMenuManager : MonoBehaviour
 		    if (itemInspector != null && itemInspector.IsOpen)
 		    {
 			    itemInspector.CloseInspect();
+			    return;
+		    }
+
+		    // Journal open on top of the accuse screen: close it (and cancel a pick), back to the accuse screen
+		    if (journalUI != null && journalUI.IsOnTop)
+		    {
+			    journalUI.Close();
 			    return;
 		    }
 
@@ -222,7 +232,7 @@ public class PauseMenuManager : MonoBehaviour
 
         if (quitButtonText != null)
             quitButtonText.text = Localization.Get("pause_quit");
-
+	
         if (quitQuestionText != null)
             quitQuestionText.text = Localization.Get("pause_quit_question");
 

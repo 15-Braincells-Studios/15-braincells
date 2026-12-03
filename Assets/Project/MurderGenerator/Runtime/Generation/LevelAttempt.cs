@@ -128,7 +128,15 @@ namespace FifteenBraincells.MurderGenerator.Generation
             var kind = line.Speaker.Kind;
             if (kind == SpeakerKind.Witness || kind == SpeakerKind.Explainer)
             {
-                clue.Slot = new SpeakerSlot(kind == SpeakerKind.Witness, mayNotSpeak ?? new Character[0]);
+                // Nobody says a line about themselves as if about someone else: the characters the text
+                // names, fills in, or names as "(excluded)" never speak it.
+                var named = (args ?? new Dictionary<string, TextArg>())
+                    .Where(a => a.Value is CharacterArg || (a.Key == "excluded" && a.Value is CharacterListArg))
+                    .SelectMany(a => a.Value is CharacterArg one
+                        ? (IEnumerable<Character>)new[] { one.Character }
+                        : ((CharacterListArg)a.Value).Characters);
+                var forbidden = (mayNotSpeak ?? new Character[0]).Concat(line.Speaker.NotCharacters).Concat(named);
+                clue.Slot = new SpeakerSlot(kind == SpeakerKind.Witness, forbidden);
                 _slots.Add(clue.Slot);
             }
 

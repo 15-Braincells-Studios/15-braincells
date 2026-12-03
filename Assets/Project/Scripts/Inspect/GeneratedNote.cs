@@ -25,7 +25,7 @@ public class GeneratedNote : MonoBehaviour
     [Tooltip("Name in the inspect view and the journal, like Note, Letter or Dagger. The room is added in the journal.")]
     public string title = "Note";
 
-    [Tooltip("Picture in the journal. Optional.")]
+    [Tooltip("Picture in the journal. Optional: left empty, the game takes a picture of this object's model when it's found.")]
     public Sprite icon;
 
     [Tooltip("Only when placed by hand: hide this object when the current case doesn't have this clue.")]
@@ -38,6 +38,10 @@ public class GeneratedNote : MonoBehaviour
     [Tooltip("Only when it can't be turned: how it faces the camera. At 0,0,0 the camera looks along its blue (forward) axis, " +
              "the way a TextMeshPro text with the same rotation reads correctly. A paper lying flat with its text up: -90, 0, 0.")]
     public Vector3 inspectRotation;
+
+    [Tooltip("Optional: the View Id of a DocumentView, like RoyalDecree. Then that full-screen layout is shown " +
+             "instead of the 3D view. Empty: the normal inspect view.")]
+    public string documentView = "";
 
     // The generator clue behind this object, or null when this case doesn't have it
     public GenClue Clue { get; private set; }
@@ -145,6 +149,23 @@ public class GeneratedNote : MonoBehaviour
             copy.text.text = ReadText;
     }
 
+    // Picture for the journal: the icon set on the prefab, or else a picture of this object's own model,
+    // taken the first time it's asked for and kept (so inspecting it again doesn't take a new one)
+    private Sprite snapshot;
+    public Sprite JournalImage
+    {
+        get
+        {
+            if (icon != null)
+                return icon;
+
+            if (snapshot == null)
+                snapshot = ItemSnapshot.TakeSprite(gameObject);
+
+            return snapshot;
+        }
+    }
+
     // The journal entry for this object. Null when this case doesn't have it.
     public ClueData ToClueData()
     {
@@ -159,7 +180,7 @@ public class GeneratedNote : MonoBehaviour
             clueID = $"object_{Clue.Category}_{Clue.SourceId}_{Clue.Room}",
             clueName = $"{title} ({room})",
             description = NoteText,
-            clueImage = icon,
+            clueImage = JournalImage,
             clueType = Clue.Form.ToString(),
             generatorClue = Clue
         };
