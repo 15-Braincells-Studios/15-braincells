@@ -51,8 +51,8 @@ public class JournalUI : MonoBehaviour
             accuseManager = FindFirstObjectByType<AccuseManager>(FindObjectsInactive.Include);
         
 
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
 
         if (playerMovement != null)
             playerMovement.enabled = true;
