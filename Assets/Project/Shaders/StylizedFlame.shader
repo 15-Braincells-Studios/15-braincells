@@ -1,7 +1,9 @@
 // Stylised cartoon flame for torches, candles and fireplaces.
 // Put it on a Unity Quad: the quad always turns towards the camera (only around the Y axis),
 // so the flame stays upright. The shape and the colour bands are made with noise in the shader,
-// so no texture is needed. _FlameIntensity and _Seed are set per torch by TorchFlicker.cs.
+// so no texture is needed. Every flame picks its own random seed from its world position and
+// flickers by itself, so all torches can share one material and no script has to touch it per frame
+// (this keeps the flames compatible with the SRP Batcher). TorchFlicker.cs only scales the flame.
 Shader "15Braincells/StylizedFlame"
 {
     Properties
@@ -24,9 +26,10 @@ Shader "15Braincells/StylizedFlame"
         _Distortion ("Sideways Wobble", Range(0, 1)) = 0.4
         _Erosion ("Top Break-up", Range(0, 1)) = 0.5
 
-        [Header(Set by TorchFlicker)]
+        [Header(Flicker)]
         _FlameIntensity ("Intensity", Float) = 1
-        _Seed ("Seed", Float) = 0
+        _FlickerSpeed ("Flicker Speed", Float) = 3
+        _FlickerAmount ("Flicker Amount", Range(0, 0.5)) = 0.1
     }
 
     SubShader
@@ -72,7 +75,8 @@ Shader "15Braincells/StylizedFlame"
                 half _Distortion;
                 half _Erosion;
                 half _FlameIntensity;
-                float _Seed;
+                float _FlickerSpeed;
+                half _FlickerAmount;
             CBUFFER_END
 
             struct Attributes
@@ -86,6 +90,7 @@ Shader "15Braincells/StylizedFlame"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
+                float2 flame : TEXCOORD1; // x = seed, y = flicker intensity (same for the whole flame)
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -143,6 +148,18 @@ Shader "15Braincells/StylizedFlame"
 
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.uv = input.uv;
+
+                // random seed per flame, taken from where the flame stands in the world
+                float seed = Hash21(center.xz + center.y * 0.37) * 100.0;
+
+                // same two-layer flicker TorchFlicker used to send: slow breathing + faster crackle
+                float ft = _Time.y * _FlickerSpeed;
+                float slow = ValueNoise(float2(seed, ft * 0.35));
+                float fast = ValueNoise(float2(seed + 37.1, ft * 1.7));
+                float flicker = slow * 0.65 + fast * 0.35; // 0..1
+                float intensity = _FlameIntensity * (1.0 + (flicker - 0.5) * 2.0 * _FlickerAmount);
+
+                output.flame = float2(seed, intensity);
                 return output;
             }
 
@@ -152,8 +169,9 @@ Shader "15Braincells/StylizedFlame"
                 float h = uv.y;
 
                 // noise that scrolls upwards, different per torch
+                float seed = input.flame.x;
                 float t = _Time.y * _ScrollSpeed;
-                float n = Fbm(float2(uv.x * _NoiseScale * 0.6 + _Seed, uv.y * _NoiseScale - t + _Seed * 1.7));
+                float n = Fbm(float2(uv.x * _NoiseScale * 0.6 + seed, uv.y * _NoiseScale - t + seed * 1.7));
 
                 // -1..1 across the quad, wobbling more towards the top
                 float x = (uv.x - 0.5) * 2.0;
@@ -165,7 +183,7 @@ Shader "15Braincells/StylizedFlame"
 
                 // break the top up with noise, keep the base solid
                 float v = shape - n * _Erosion * h + (1.0 - h) * 0.15;
-                v *= _FlameIntensity;
+                v *= input.flame.y;
 
                 float s = _BandSoftness;
                 float edge = smoothstep(_EdgeThreshold - s, _EdgeThreshold + s, v);
