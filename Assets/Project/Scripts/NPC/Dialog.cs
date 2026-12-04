@@ -266,6 +266,9 @@ namespace Project.Scripts.NPC
             NextLinePrompt.SetActive(false);
             DialogBox.SetActive(false);
             if (SpeakerNameText != null) SpeakerNameText.text = "";
+
+            // first conversation ever: explain where conversations end up
+            TutorialManager.ShowAfterConversation();
         }
 
         // write line in typewriter way for each character in the sentence
