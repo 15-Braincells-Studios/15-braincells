@@ -36,7 +36,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float mouseSensitivity = 0.1f;
     private InputAction lookAction;
     private float xRotation;
-    
+
+    [Header("Crouching (visual only)")]
+    [SerializeField] private float standingCameraY = 0.8f;
+    [SerializeField] private float crouchCameraOffset = 0.6f;
+    [SerializeField] private float crouchSpeed = 2f;
+    [SerializeField] private float crouchTransitionSpeed = 10f;
+    private InputAction crouchAction;
+    private bool isCrouching;
+
     void Awake() => rb = GetComponent<Rigidbody>();
 
     void Start()
@@ -50,7 +58,16 @@ public class PlayerMovement : MonoBehaviour
         sprintAction = InputSystem.actions.FindAction("Sprint");
         jumpAction = InputSystem.actions.FindAction("Jump");
         lookAction = InputSystem.actions.FindAction("Look");
-        
+        crouchAction = InputSystem.actions.FindAction("Crouch");
+
+        // Put the camera at the standing height right away
+        if (playerCamera != null)
+        {
+            Vector3 startPos = playerCamera.localPosition;
+            startPos.y = standingCameraY;
+            playerCamera.localPosition = startPos;
+        }
+
         // Make sure the player does not speed up from 0
         currentSpeed = baseSpeed;
         
@@ -71,7 +88,10 @@ public class PlayerMovement : MonoBehaviour
         Vector3 move = transform.right * currentDirection.x + transform.forward * currentDirection.y;
         
         // Sprinting
-        float targetSpeed = sprintAction.IsPressed() ? sprintSpeed : baseSpeed;
+        // Crouching walks slower and can't sprint
+        float targetSpeed;
+        if (isCrouching) targetSpeed = crouchSpeed;
+        else targetSpeed = sprintAction.IsPressed() ? sprintSpeed : baseSpeed;
         currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref smoothSpeedVelocity, smoothSprintSpeed);
         
         // Gravity and jump
@@ -82,6 +102,7 @@ public class PlayerMovement : MonoBehaviour
             if (jumpAction.WasPressedThisFrame())
             {
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                isCrouching = false; // jumping stands the player back up
                 if (animator != null) animator.SetTrigger("Jump");
                 
             }
@@ -110,6 +131,14 @@ public class PlayerMovement : MonoBehaviour
         
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * (lookDelta.x * mouseSensitivity));
+
+        // Crouch toggle (only moves the camera, hitbox stays the same)
+        if (crouchAction != null && crouchAction.WasPressedThisFrame()) isCrouching = !isCrouching;
+
+        float targetCameraY = isCrouching ? standingCameraY - crouchCameraOffset : standingCameraY;
+        Vector3 camPos = playerCamera.localPosition;
+        camPos.y = Mathf.Lerp(camPos.y, targetCameraY, crouchTransitionSpeed * Time.deltaTime);
+        playerCamera.localPosition = camPos;
     }
     
     public void SetCanMove(bool value)

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace FifteenBraincells.MurderGenerator.Data
 {
     /// <summary>Who speaks a line. <see cref="Character"/> is only set for <see cref="SpeakerKind.Fixed"/>.</summary>
@@ -5,15 +7,22 @@ namespace FifteenBraincells.MurderGenerator.Data
     {
         public static readonly SpeakerSpec Nobody = new SpeakerSpec(SpeakerKind.None, null);
 
-        internal SpeakerSpec(SpeakerKind kind, Character character)
+        internal SpeakerSpec(SpeakerKind kind, Character character, IReadOnlyList<Character> notCharacters = null)
         {
             Kind = kind;
             Character = character;
+            NotCharacters = notCharacters ?? new Character[0];
         }
 
         public SpeakerKind Kind { get; }
 
         public Character Character { get; }
+
+        /// <summary>
+        /// Characters the line itself names ("... and wants to tell the King"). An unnamed witness or
+        /// explainer is never one of them, so nobody talks about themselves as if about someone else.
+        /// </summary>
+        public IReadOnlyList<Character> NotCharacters { get; }
 
         public bool IsSpoken => Kind != SpeakerKind.None;
     }

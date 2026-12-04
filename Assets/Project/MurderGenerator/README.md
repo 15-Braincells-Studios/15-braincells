@@ -154,7 +154,8 @@ Rules that hold in every level. Each one is checked by a test.
   never gets an alibi or red herring that **Needs** the same thing, and that includes partners. Lifting
   also requires the tag in `liftingRequiresTag`.
 - Someone blocked for Sight or Afternoon is never an unnamed witness. A witness is never the person the
-  line is about.
+  line is about, nor anyone the line names ("... and wants to tell the King" is never said by the King).
+  The names come from the filled-in characters, the `(excluded)` list and the speaker's `notCharacters`.
 - **Presence lists** (`listedGetNoOtherAlibi`) say who will be at the murder place, so nobody on them gets
   an alibi elsewhere. The same goes for `excludedGetNoOtherAlibi`.
 - Every condition from the Excel is enforced. The contradiction's conditions are checked again whenever a
@@ -190,7 +191,8 @@ Every free-text rule from the Excel is now a field. The main building blocks:
   so `{"anyOf": ["king", "queen"]}` means "the King or the Queen". An empty filter means anyone.
 - **Speaker** `kind` is one of the following:
   - `Fixed`: a named character.
-  - `Witness` or `Explainer`: chosen by the generator.
+  - `Witness` or `Explainer`: chosen by the generator. `notCharacters` lists the character ids that the
+    line's own text names; none of them is chosen as its speaker.
   - `Self`: the alibi holder.
   - `Partner`: the alibi's second character.
   - `None`: an object in a room.

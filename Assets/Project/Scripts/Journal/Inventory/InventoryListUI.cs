@@ -23,6 +23,12 @@ public class InventoryListUI : MonoBehaviour
     // Displays the selected item
     public void ShowItem(InventoryItem item)
     {
+        itemImage.color = new Color(
+            itemImage.color.r,
+            itemImage.color.g,
+            itemImage.color.b,
+            1f
+        );
         itemImage.sprite = item.itemImage;
         itemImage.enabled = item.itemImage != null;
 
