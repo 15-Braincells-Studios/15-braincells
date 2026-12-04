@@ -49,14 +49,14 @@ public class JournalUI : MonoBehaviour
 
         if (accuseManager == null)
             accuseManager = FindFirstObjectByType<AccuseManager>(FindObjectsInactive.Include);
-
-        journal.SetActive(false);
+        
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
 
         if (playerMovement != null)
             playerMovement.enabled = true;
+        SetOpen(true);
     }
 
     void Update()
