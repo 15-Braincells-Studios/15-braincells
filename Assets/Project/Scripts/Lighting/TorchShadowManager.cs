@@ -1,12 +1,30 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Point light shadows are expensive (6 shadow maps per torch) and URP only has room for a few.
-// This gives shadows only to the torches closest to the camera and fades them in and out,
-// all other torches still light the room, just without shadows.
+// Runs every torch in the scene from one place:
+// - Distance: torches far from the camera switch off their light, smoke and embers and stop flickering.
+//   Between fadeStartDistance and cullDistance the light fades out, so you never see one pop off.
+// - Floors: torches on another floor than the camera fade out too. Their light still reaches through
+//   the floor into the rooms below, so the GPU would otherwise keep working on lights you can't see.
+// - Shadows: point light shadows are expensive (6 shadow maps per torch) and URP only has room for a few.
+//   Only the torches closest to the camera get them, faded in and out. The rest still light the room.
+// One Update here instead of one per torch also saves the cost of ~190 separate Update calls.
 // You don't have to place this anywhere: the first torch that turns on creates it.
 public class TorchShadowManager : MonoBehaviour
 {
+    [Header("Distance")]
+    [Tooltip("Torches start fading out from this distance")]
+    public float fadeStartDistance = 22f;
+    [Tooltip("Torches further away than this are fully off (light, smoke and embers)")]
+    public float cullDistance = 30f;
+    [Tooltip("How fast torches fade in and out when they switch, per second (2 = half a second)")]
+    public float switchFadeSpeed = 2f;
+
+    [Header("Floors")]
+    [Tooltip("Height of one castle floor. Ground floor is 0 up to this height, first floor above it, ...")]
+    public float floorHeight = 4f;
+
+    [Header("Shadows")]
     [Tooltip("How many torches may cast shadows at the same time")]
     public int maxShadowedTorches = 4;
     [Tooltip("Torches further away than this never get shadows")]
@@ -15,6 +33,10 @@ public class TorchShadowManager : MonoBehaviour
     public float refreshInterval = 0.25f;
     [Tooltip("How fast shadows fade in and out")]
     public float fadeSpeed = 3f;
+
+    // A torch switches back on a little closer than where it switched off,
+    // so standing right on the edge doesn't toggle it every frame
+    private const float RangeMargin = 1f;
 
     private static TorchShadowManager instance;
     private static readonly List<TorchFlicker> torches = new List<TorchFlicker>();
@@ -46,22 +68,41 @@ public class TorchShadowManager : MonoBehaviour
         if (cam == null)
             return;
 
+        cameraPosition = cam.transform.position;
+
         refreshTimer -= Time.deltaTime;
         if (refreshTimer <= 0f)
         {
             refreshTimer = refreshInterval;
-            cameraPosition = cam.transform.position;
             PickClosestTorches();
         }
 
-        // fade every torch towards its target
+        int cameraFloor = FloorOf(cameraPosition.y);
         float step = fadeSpeed * Time.deltaTime;
+        float switchStep = switchFadeSpeed * Time.deltaTime;
         for (int i = 0; i < torches.Count; i++)
         {
             TorchFlicker torch = torches[i];
-            float target = shadowed.Contains(torch) ? 1f : 0f;
-            if (!Mathf.Approximately(torch.ShadowWeight, target))
-                torch.SetShadowWeight(Mathf.MoveTowards(torch.ShadowWeight, target, step));
+            float distance = Vector3.Distance(torch.Position, cameraPosition);
+
+            // how bright this torch should be: 0 when too far or on another floor
+            float cullEdge = torch.InRange ? cullDistance : cullDistance - RangeMargin;
+            float fadeTarget = 0f;
+            if (distance < cullEdge && IsOnVisibleFloor(torch, cameraFloor))
+                fadeTarget = 1f - Mathf.InverseLerp(fadeStartDistance, cullDistance, distance);
+
+            // ease towards it, so walking up the stairs fades the floors over instead of switching
+            torch.Fade = Mathf.MoveTowards(torch.Fade, fadeTarget, switchStep);
+            torch.SetInRange(torch.Fade > 0f || fadeTarget > 0f);
+            if (!torch.InRange)
+                continue;
+
+            // fade shadows towards their target
+            float shadowTarget = shadowed.Contains(torch) ? 1f : 0f;
+            if (!Mathf.Approximately(torch.ShadowWeight, shadowTarget))
+                torch.SetShadowWeight(Mathf.MoveTowards(torch.ShadowWeight, shadowTarget, step));
+
+            torch.Tick();
         }
     }
 
@@ -70,19 +111,31 @@ public class TorchShadowManager : MonoBehaviour
         torches.Sort(CompareDistance);
 
         shadowed.Clear();
+        int cameraFloor = FloorOf(cameraPosition.y);
         float maxSqr = maxShadowDistance * maxShadowDistance;
         for (int i = 0; i < torches.Count && shadowed.Count < maxShadowedTorches; i++)
         {
-            if ((torches[i].transform.position - cameraPosition).sqrMagnitude > maxSqr)
+            if ((torches[i].Position - cameraPosition).sqrMagnitude > maxSqr)
                 break;
-            shadowed.Add(torches[i]);
+            if (IsOnVisibleFloor(torches[i], cameraFloor))
+                shadowed.Add(torches[i]);
         }
+    }
+
+    private int FloorOf(float height)
+    {
+        return Mathf.FloorToInt(height / floorHeight);
+    }
+
+    private bool IsOnVisibleFloor(TorchFlicker torch, int cameraFloor)
+    {
+        return torch.lightsOtherFloors || FloorOf(torch.Position.y) == cameraFloor;
     }
 
     private int CompareDistance(TorchFlicker a, TorchFlicker b)
     {
-        float da = (a.transform.position - cameraPosition).sqrMagnitude;
-        float db = (b.transform.position - cameraPosition).sqrMagnitude;
+        float da = (a.Position - cameraPosition).sqrMagnitude;
+        float db = (b.Position - cameraPosition).sqrMagnitude;
         return da.CompareTo(db);
     }
 
