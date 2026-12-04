@@ -93532,6 +93532,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4749164646612577302, guid: 3c63db35677e29045803998c12d798c3, type: 3}
+      propertyPath: menuNavigation
+      value: 
+      objectReference: {fileID: 1960174803}
     - target: {fileID: 6864079639006952293, guid: 3c63db35677e29045803998c12d798c3, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -313913,6 +313917,50 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.55, y: 4, z: 0.6}
   m_Center: {x: -1.225, y: 0, z: -0.025}
+--- !u!1 &1960174802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1960174804}
+  - component: {fileID: 1960174803}
+  m_Layer: 0
+  m_Name: MainMenuNavigation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1960174803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960174802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87fae5e05b8be745ad0ba6389fc6908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuNavigation
+--- !u!4 &1960174804
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960174802}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 245.38608, y: 0.00001, z: 504.28714}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1960208321 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 416847055245592560, guid: 80c24b671c647f044b6b79654c7bbd4c, type: 3}
@@ -344558,3 +344606,4 @@ SceneRoots:
   - {fileID: 284690333}
   - {fileID: 2116561877}
   - {fileID: 773488203}
+  - {fileID: 1960174804}
