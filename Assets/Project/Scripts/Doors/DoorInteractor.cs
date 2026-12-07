@@ -21,6 +21,10 @@ public class DoorInteractor : MonoBehaviour
     [Header("Accuse door")]
     public string accusePrompt = "[{0}] - Accuse";
 
+    [Header("Tutorial")]
+    [Tooltip("Shown the first time the player tries to open a locked door without the key.")]
+    public TutorialData lockedDoorTutorial;
+
     private InputAction interactAction;
     private float messageHideTime;
     private bool blockedLastFrame;
@@ -126,6 +130,7 @@ public class DoorInteractor : MonoBehaviour
             if (inventory == null || !inventory.HasItem(keyName))
             {
                 ShowMessage(Localization.Get("door_locked").Replace("{0}", keyName));
+                TutorialManager.Show(lockedDoorTutorial);
                 return;
             }
 

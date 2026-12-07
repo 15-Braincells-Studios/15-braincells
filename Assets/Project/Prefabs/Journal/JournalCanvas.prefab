@@ -2045,7 +2045,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -1, y: -0.000030517578}
-  m_SizeDelta: {x: -13, y: 130}
+  m_SizeDelta: {x: -13, y: 154}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6573639094550675135
 MonoBehaviour:
@@ -4309,7 +4309,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8390318955179640352}
   m_HandleRect: {fileID: 810243462667060232}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -8683,6 +8683,7 @@ GameObject:
   - component: {fileID: 2248030025557939312}
   - component: {fileID: 8012084778768865018}
   - component: {fileID: 7729188195041593445}
+  - component: {fileID: 1271938685740094666}
   m_Layer: 5
   m_Name: JournalCanvas
   m_TagString: Untagged
@@ -8853,6 +8854,19 @@ MonoBehaviour:
   detailBioText: {fileID: 3928976148337842654}
   pickButton: {fileID: 6631948815776185937}
   pickButtonLabel: {fileID: 3434257269307949639}
+--- !u!114 &1271938685740094666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4252102150074446077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 038f840c3e563734bba3c1210cf854c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialOnEnable
+  tutorial: {fileID: 11400000, guid: d4b5cffdaf6c9df4f8416b712092a058, type: 2}
 --- !u!1 &4336557586389046621
 GameObject:
   m_ObjectHideFlags: 0
@@ -10216,7 +10230,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 310, y: -40}
+  m_AnchoredPosition: {x: 316.5, y: -40}
   m_SizeDelta: {x: 620, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8721565294659294604
@@ -11675,7 +11689,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2877540422109671316}
   m_HandleRect: {fileID: 1908612242097388271}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -12974,7 +12988,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 310, y: -130}
+  m_AnchoredPosition: {x: 316.5, y: -154}
   m_SizeDelta: {x: 620, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6317655167305784373
@@ -14526,7 +14540,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2517262909902991994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.00000011920929, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -14607,7 +14621,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 310, y: -100}
+  m_AnchoredPosition: {x: 316.5, y: -116}
   m_SizeDelta: {x: 620, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3260130363538486508
@@ -14754,7 +14768,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 310, y: -70}
+  m_AnchoredPosition: {x: 316.5, y: -78}
   m_SizeDelta: {x: 620, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1483833986379602255
@@ -14785,7 +14799,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BookmarkClueListUI
   bookmarkCluePrefab: {fileID: 3273219336108392139, guid: 01ce1acde1b0ca64c9e6c7dc03975de0, type: 3}
   bookmarkClueList: {fileID: 862053322024678530}
-  bookmarkManager: {fileID: 3837204128022052743}
+  bookmarkManager: {fileID: 0}
   rightPageClue: {fileID: 5271394258901648268}
   rightPageConversation: {fileID: 1363654347293598815}
   cluesCategoryButton: {fileID: 5218627452506484848}
