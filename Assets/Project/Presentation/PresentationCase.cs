@@ -39,8 +39,23 @@ public class PresentationCase : MonoBehaviour
         public List<Entry> items = new List<Entry>();
     }
 
+    [Serializable]
+    public class EvidenceImage
+    {
+        [Tooltip("The id of a startEvidence entry in the JSON.")]
+        public string id = "";
+        [Tooltip("Picture in the journal. Make one with right-click on a model > Create Item Icon.")]
+        public Sprite image;
+    }
+
     [Tooltip("presentation_case.json in the Presentation folder.")]
     [SerializeField] private TextAsset caseJson;
+
+    [Tooltip("Pictures for the start evidence (a JSON file can't hold a sprite). Evidence without one has no picture.")]
+    [SerializeField] private List<EvidenceImage> evidenceImages = new List<EvidenceImage>
+    {
+        new EvidenceImage { id = "presentation_suspicious_wine_bottle" }
+    };
 
     [Tooltip("Optional: the journal's ClueManager. Empty: found in the scene.")]
     [SerializeField] private ClueManager clueManager;
@@ -96,6 +111,7 @@ public class PresentationCase : MonoBehaviour
                 clueID = evidence.id,
                 clueName = evidence.name,
                 description = evidence.description,
+                clueImage = evidenceImages.FirstOrDefault(i => i.id == evidence.id)?.image,
                 clueType = "Item"
             });
         }
