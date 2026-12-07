@@ -32,7 +32,7 @@ public class CandleWallDimmer : MonoBehaviour
                 out RaycastHit hit, checkDistance, wallMask, QueryTriggerInteraction.Ignore))
         {
             float t = hit.distance / checkDistance;
-            multiplier = Mathf.Lerp(minMultiplier, 1f, t * t * t);
+            multiplier = Mathf.Lerp(minMultiplier, 1f, t * t);
         }
 
         candleLight.intensity = Mathf.Lerp(
