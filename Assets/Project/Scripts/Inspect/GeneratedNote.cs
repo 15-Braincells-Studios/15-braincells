@@ -118,6 +118,13 @@ public class GeneratedNote : MonoBehaviour
     {
         CaseManager cases = CaseManager.Instance;
 
+        // DEMO ONLY: the presentation case has no generated clue objects
+        if (PresentationCase.Active != null)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         // only objects: an alibi id can also have a spoken line
         GenClue clue = cases.HasCase
             ? cases.Level.Clues.FirstOrDefault(c => !c.IsSpoken && c.SourceId == clueId)
