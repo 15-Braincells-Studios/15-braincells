@@ -68,9 +68,12 @@ public class ItemInspector : MonoBehaviour
     private InputAction scrollAction;
     private InputAction pointAction;
     private InputAction clickAction;
+    private int raycastMask;
 
     void Start()
     {
+        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
+
         promptText.SetActive(false);
         inspectPanel.SetActive(false);
         foundText.text = "";
@@ -143,12 +146,42 @@ public class ItemInspector : MonoBehaviour
 
         // reading a generated note, letter or object puts it in the journal
         if (note != null)
-            AddToJournal(note);
+            AddToJournal(note.ToClueData());
+
+        // DEMO ONLY: an item of the presentation case (like the toxin vial) becomes evidence when inspected
+        AddPresentationItem(target);
     }
 
-    void AddToJournal(GeneratedNote note)
+    // The object's InventoryItemData id is looked up in the presentation case's "items"
+    void AddPresentationItem(GameObject target)
     {
-        ClueData clue = note.ToClueData();
+        if (PresentationCase.Active == null)
+            return;
+
+        InventoryItemData itemData = target.GetComponentInChildren<InventoryItemData>();
+        if (itemData == null || string.IsNullOrEmpty(itemData.itemID))
+            return;
+
+        if (!PresentationCase.Active.TryGetItem(itemData.itemID, out PresentationCase.Entry entry))
+            return;
+
+        // already in the journal: don't take a new picture every time it's inspected
+        if (clueManager != null && clueManager.clues.Exists(c => c.clueID == entry.id))
+            return;
+
+        AddToJournal(new ClueData
+        {
+            clueID = entry.id,
+            clueName = entry.name,
+            description = entry.description,
+            // no picture set by hand: take one of the model that was inspected
+            clueImage = itemData.itemImage != null ? itemData.itemImage : ItemSnapshot.TakeSprite(target),
+            clueType = "Item"
+        });
+    }
+
+    void AddToJournal(ClueData clue)
+    {
         if (clue == null)
             return;
 
@@ -178,7 +211,8 @@ public class ItemInspector : MonoBehaviour
                 fpsCam.transform.position,
                 fpsCam.transform.forward,
                 out RaycastHit hit,
-                range))
+                range,
+                raycastMask))
             return null;
 
         Transform target = hit.transform;

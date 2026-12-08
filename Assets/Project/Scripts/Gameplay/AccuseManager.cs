@@ -14,6 +14,7 @@ public class AccuseManager : MonoBehaviour
     public ClueManager clueManager;
     public ResultScreen resultScreen;
     public Timer timer;
+    [Tooltip("Optional. Any AccuseDoor in the scene works: the one the player opened is used.")]
     public AccuseDoor accuseDoor;
     
     [Header("Target / culprit (picked in the journal)")]
@@ -99,8 +100,11 @@ public class AccuseManager : MonoBehaviour
         SetLabel(targetLabel, null);
         SetLabel(culpritLabel, null);
 
-        if (accuseDoor != null)
-            accuseDoor.Opened += FillFromJournalMarks;
+        AccuseDoor.AnyOpened += FillFromJournalMarks;
+
+        // Start may only run once the accuse screen is already open (when this lives on its canvas)
+        if (IsAccuseScreenOpen)
+            FillFromJournalMarks();
 
         if (evidencePicker != null)
             evidencePicker.OpenJournalRequested += OpenJournalForEvidence;
@@ -108,8 +112,7 @@ public class AccuseManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (accuseDoor != null)
-            accuseDoor.Opened -= FillFromJournalMarks;
+        AccuseDoor.AnyOpened -= FillFromJournalMarks;
 
         if (evidencePicker != null)
             evidencePicker.OpenJournalRequested -= OpenJournalForEvidence;
@@ -162,7 +165,10 @@ public class AccuseManager : MonoBehaviour
     }
 
     // True while the accuse screen is up (the journal key then opens the journal on top of it)
-    public bool IsAccuseScreenOpen => accuseDoor != null && accuseDoor.IsOpen;
+    public bool IsAccuseScreenOpen => AccuseDoor.Current != null;
+
+    // The door the player opened the accuse screen at, or the assigned one as a fallback
+    private AccuseDoor ActiveDoor => AccuseDoor.Current != null ? AccuseDoor.Current : accuseDoor;
 
     // Journal key while the accuse screen is open: read the journal on top of it.
     // Closing it (journal key or Escape) brings the accuse screen back as it was.
@@ -225,7 +231,8 @@ public class AccuseManager : MonoBehaviour
     {
         if (accuseCanvasGroup == null)
         {
-            GameObject canvas = accuseDoor != null ? accuseDoor.accuseCanvas : null;
+            AccuseDoor door = ActiveDoor;
+            GameObject canvas = door != null ? door.accuseCanvas : null;
             if (canvas == null) return;
 
             accuseCanvasGroup = canvas.GetComponent<CanvasGroup>();
@@ -288,7 +295,8 @@ public class AccuseManager : MonoBehaviour
         hasSigned = true;
 
         // The case is closed: no backing out, and the clock stops while the player reads
-        accuseDoor.LockAccusation();
+        AccuseDoor door = ActiveDoor;
+        if (door != null) door.LockAccusation();
         timer.StopTimer();
 
         result = ScoreCase(targetCorrect && culpritCorrect, CountCorrectEvidence(), timer.time);
@@ -301,7 +309,8 @@ public class AccuseManager : MonoBehaviour
     {
         if (!hasSigned) return;
 
-        accuseDoor.FinishAccusation();
+        AccuseDoor door = ActiveDoor;
+        if (door != null) door.FinishAccusation();
         resultScreen.Show(result);
 
         Cursor.visible = true;

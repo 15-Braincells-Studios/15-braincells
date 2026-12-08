@@ -14,7 +14,6 @@ public class PauseMenuManager : MonoBehaviour
 	[Header("Menus closed by Escape")]
 	[SerializeField] private ItemInspector itemInspector;
 	[SerializeField] private JournalUI journalUI;
-	[SerializeField] private AccuseDoor accuseDoor;
     [Header("Pause Menu Panels")]
     [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private GameObject howToPlayPanel;
@@ -56,7 +55,7 @@ public class PauseMenuManager : MonoBehaviour
         // If a field is left empty in the Inspector, look the menu up in the scene.
         if (itemInspector == null) itemInspector = FindFirstObjectByType<ItemInspector>();
         if (journalUI == null) journalUI = FindFirstObjectByType<JournalUI>();
-        if (accuseDoor == null) accuseDoor = FindFirstObjectByType<AccuseDoor>();
+        // Accuse doors need no reference: AccuseDoor.Current is whichever one is open
 
         // Hide all pause panels when the game starts.
         pauseMenuPanel.SetActive(false);
@@ -84,7 +83,7 @@ public class PauseMenuManager : MonoBehaviour
 	    if (!_escapeAction.WasPressedThisFrame()) return;
 
 	    // The player has signed (review or result screen is showing): don't pause or close on top of it
-	    if (accuseDoor != null && accuseDoor.HasAccused) return;
+	    if (AccuseDoor.AnyAccused) return;
 
 	    if (!IsPaused)
 	    {
@@ -102,9 +101,9 @@ public class PauseMenuManager : MonoBehaviour
 			    return;
 		    }
 
-		    if (accuseDoor != null && accuseDoor.IsOpen)
+		    if (AccuseDoor.Current != null)
 		    {
-			    accuseDoor.CloseAccuseScreen(); 
+			    AccuseDoor.Current.CloseAccuseScreen();
 			    return;
 		    }
 
