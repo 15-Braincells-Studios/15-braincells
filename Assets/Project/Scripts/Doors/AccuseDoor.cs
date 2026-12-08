@@ -1,32 +1,70 @@
 using UnityEngine;
 
+// Any number of these can be in a scene; they all share one accuse screen.
+// Other scripts don't need a reference to a specific door: they use AccuseDoor.Current,
+// AccuseDoor.AnyOpened and AccuseDoor.AnyAccused instead.
 public class AccuseDoor : MonoBehaviour
 {
     [Header("UI")]
     public GameObject accuseCanvas;
 
     [Header("Player control")]
-    [Tooltip("Scripts to disable while the popup is open (player movement, camera look, interaction...)")]
+    [Tooltip("Scripts to disable while the popup is open (player movement, camera look, interaction...). " +
+             "If left empty, the PlayerMovement in the scene is used.")]
     public MonoBehaviour[] disableWhileOpen;
-    public bool IsOpen { get; private set; }
-    
+
+    // The door whose accuse screen is open right now, or null when none is
+    public static AccuseDoor Current { get; private set; }
+
+    // True once the player has accused at any door: none of them can be used again
+    public static bool AnyAccused { get; private set; }
+
+    // Raised every time an accuse screen opens, at any door (AccuseManager fills in the journal's marks)
+    public static event System.Action AnyOpened;
+
+    public bool IsOpen => Current == this;
+
     // True once the player has accused, so the door can't be used again
-    public bool HasAccused { get; private set; }
+    public bool HasAccused => AnyAccused;
+
+    // Statics survive between play sessions when domain reload is turned off
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Current = null;
+        AnyAccused = false;
+        AnyOpened = null;
+    }
+
+    private void Awake()
+    {
+        // Without this the player could walk and look around behind the accuse screen
+        if (disableWhileOpen == null || disableWhileOpen.Length == 0)
+        {
+            PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
+            if (player != null)
+                disableWhileOpen = new MonoBehaviour[] { player };
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Current == this)
+            Current = null;
+    }
 
     public void Interact()
     {
-        if (IsOpen || HasAccused) return;
+        // Only one accuse screen at a time, and never after accusing
+        if (Current != null || AnyAccused) return;
         OpenAccuseScreen();
     }
 
-    // Raised every time the accuse screen opens (AccuseManager fills in the journal's marks)
-    public event System.Action Opened;
-
     public void OpenAccuseScreen()
     {
-        IsOpen = true;
+        Current = this;
         accuseCanvas.SetActive(true);
-        Opened?.Invoke();
+        AnyOpened?.Invoke();
 
         SetPlayerControl(false);
         PlayerHud.Hide(this);
@@ -35,12 +73,17 @@ public class AccuseDoor : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
     }
 
-    // Back to the game (Cancel button or Escape via PauseMenuManager)
+    // Back to the game (Cancel button or Escape via PauseMenuManager).
+    // The Cancel button is wired to one door, but closes the screen of whichever door opened it.
     public void CloseAccuseScreen()
     {
-        if (!IsOpen) return;
+        if (!IsOpen)
+        {
+            if (Current != null) Current.CloseAccuseScreen();
+            return;
+        }
 
-        IsOpen = false;
+        Current = null;
         accuseCanvas.SetActive(false);
 
         SetPlayerControl(true);
@@ -51,18 +94,19 @@ public class AccuseDoor : MonoBehaviour
     }
 
     // Called when the player signs. The canvas stays open so they can review their answers,
-    // but Cancel/Escape and the door itself can't be used anymore.
+    // but Cancel/Escape and the doors themselves can't be used anymore.
     public void LockAccusation()
     {
-        HasAccused = true;
+        AnyAccused = true;
     }
 
     // After an accusation hide the canvas, but leave the player frozen.
     // The HUD stays hidden too (no PlayerHud.Show), since the result screen comes next.
     public void FinishAccusation()
     {
-        IsOpen = false;
-        HasAccused = true;
+        if (Current == this)
+            Current = null;
+        AnyAccused = true;
         accuseCanvas.SetActive(false);
     }
 
