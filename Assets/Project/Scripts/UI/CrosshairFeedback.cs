@@ -62,11 +62,11 @@ public class CrosshairFeedback : MonoBehaviour
                              out RaycastHit hit, interactRange, raycastMask))
             return false;
 
-        bool isDrawer = hit.collider.GetComponentInParent<Drawer>() != null;
+        bool isOpenable = hit.collider.GetComponentInParent<Openable>() != null;
         bool isInspectOrPickup = HasInteractTag(hit.transform);
         bool isDoor = IsDoor(hit);
 
-        return isDrawer || isInspectOrPickup || isDoor;
+        return isOpenable || isInspectOrPickup || isDoor;
     }
 
     // Same rules as DoorInteractor, so the ring matches the "open door" prompt

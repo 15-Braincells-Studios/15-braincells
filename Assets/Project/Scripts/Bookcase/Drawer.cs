@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Drawer : MonoBehaviour
+public class Drawer : Openable
 {
     [SerializeField] private Vector3 openOffset = new Vector3(0f, 0f, 0.28f);
     [SerializeField] private float openSpeed = 1f;
@@ -13,7 +13,7 @@ public class Drawer : MonoBehaviour
         startPosition = transform.localPosition;
     }
 
-    public void Toggle()
+    public override void Toggle()
     {
         // Flip isOpen when opening/closing drawer
         isOpen = !isOpen;
