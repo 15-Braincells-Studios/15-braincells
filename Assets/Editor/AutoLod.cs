@@ -12,6 +12,7 @@ using UnityEngine.SceneManagement;
 // - Objects that already have an LODGroup are left alone, so removing one by hand keeps it removed.
 // - Tools > LOD > Add LODs In Open Scenes does the same for everything already in the scene.
 // - Tools > LOD > Edit Rules shows the list of models and their low versions (made with defaults if missing).
+// - Tools > LOD > Update Existing LODs From Rules puts a changed Switch At on every LOD this tool already made.
 // - Tools > LOD > Auto LOD For New Objects turns the automatic part on or off (per computer).
 [InitializeOnLoad]
 public static class AutoLod
@@ -66,6 +67,103 @@ public static class AutoLod
     static void EditRules()
     {
         Selection.activeObject = LoadOrCreateRules();
+    }
+
+    // After changing a rule's Switch At: gives every LOD this tool made (in prefabs and in the open scenes) the new value.
+    [MenuItem("Tools/LOD/Update Existing LODs From Rules")]
+    static void UpdateExisting()
+    {
+        AutoLodRules rules = LoadOrCreateRules();
+        if (rules == null || rules.rules == null)
+            return;
+
+        // prefabs first, so scene copies of them follow without needing an override
+        int prefabs = 0, inPrefabs = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (asset == null || CountOutdated(asset, rules, ownOnly: true) == 0)
+                continue;
+
+            GameObject contents = PrefabUtility.LoadPrefabContents(path);
+            int changed = UpdateUnder(contents, rules, ownOnly: true, undo: false);
+            if (changed > 0)
+            {
+                PrefabUtility.SaveAsPrefabAsset(contents, path);
+                prefabs++;
+                inPrefabs += changed;
+            }
+            PrefabUtility.UnloadPrefabContents(contents);
+        }
+
+        Undo.IncrementCurrentGroup();
+        Undo.SetCurrentGroupName("Update Existing LODs From Rules");
+        int group = Undo.GetCurrentGroup();
+        int inScenes = 0;
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (!scene.isLoaded)
+                continue;
+            int changed = 0;
+            foreach (GameObject root in scene.GetRootGameObjects())
+                changed += UpdateUnder(root, rules, ownOnly: false, undo: true);
+            if (changed > 0)
+                EditorSceneManager.MarkSceneDirty(scene);
+            inScenes += changed;
+        }
+        Undo.CollapseUndoOperations(group);
+
+        Debug.Log($"Auto LOD: updated {inScenes} LODs in the open scenes and {inPrefabs} in {prefabs} prefabs. Save the scene to keep it.");
+    }
+
+    static int CountOutdated(GameObject root, AutoLodRules rules, bool ownOnly)
+    {
+        int n = 0;
+        foreach (LODGroup group in root.GetComponentsInChildren<LODGroup>(true))
+            if (Outdated(group, rules, ownOnly, out _))
+                n++;
+        return n;
+    }
+
+    static int UpdateUnder(GameObject root, AutoLodRules rules, bool ownOnly, bool undo)
+    {
+        int n = 0;
+        foreach (LODGroup group in root.GetComponentsInChildren<LODGroup>(true))
+        {
+            if (!Outdated(group, rules, ownOnly, out AutoLodRules.Rule rule))
+                continue;
+            if (undo)
+                Undo.RecordObject(group, "Update LOD");
+            LOD[] lods = group.GetLODs();
+            lods[0].screenRelativeTransitionHeight = rule.switchAt;
+            group.SetLODs(lods);
+            if (PrefabUtility.IsPartOfPrefabInstance(group))
+                PrefabUtility.RecordPrefabInstancePropertyModifications(group);
+            n++;
+        }
+        return n;
+    }
+
+    // true for an LODGroup made by this tool (detailed mesh from a rule, then "<low model> (LOD1)")
+    // whose switch point differs from that rule. ownOnly skips ones that belong to a nested prefab.
+    static bool Outdated(LODGroup group, AutoLodRules rules, bool ownOnly, out AutoLodRules.Rule rule)
+    {
+        rule = null;
+        if (ownOnly && PrefabUtility.IsPartOfPrefabInstance(group))
+            return false;
+        LOD[] lods = group.GetLODs();
+        if (lods.Length != 2 || lods[0].renderers.Length != 1 || lods[1].renderers.Length != 1
+            || lods[0].renderers[0] == null || lods[1].renderers[0] == null)
+            return false;
+        var filter = lods[0].renderers[0].GetComponent<MeshFilter>();
+        if (filter == null || filter.sharedMesh == null)
+            return false;
+        rule = FindRule(rules, filter.sharedMesh);
+        if (rule == null || lods[1].renderers[0].name != rule.lowModel.name + " (LOD1)")
+            return false;
+        return !Mathf.Approximately(lods[0].screenRelativeTransitionHeight, rule.switchAt);
     }
 
     // ---- applying the rules ----
