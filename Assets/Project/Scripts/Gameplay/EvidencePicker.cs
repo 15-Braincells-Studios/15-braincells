@@ -1,23 +1,66 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
+// The "Supporting Evidence" box on the accuse screen.
+// The evidence itself is chosen in the journal (clue page and conversation lines);
+// this box only lists what was chosen. Clicking it opens the journal.
 public class EvidencePicker : MonoBehaviour
 {
-    public ClueManager clueManager;
-    [Tooltip("Optional: found automatically if left empty. Its conversation lines are listed as evidence too.")]
-    public ConversationListUI conversationListUI;
     public Transform listParent;
     public EvidenceEntryUI entryPrefab;
     public TMP_Text selectedText;
 
     [Tooltip("Every case has exactly 5 pieces of evidence: when/where, method, fake alibi, contradiction, motive.")]
     public int maxSelected = 5;
+    [Tooltip("Counter text. {0} = how many are selected, {1} = the maximum.")]
+    public string counterFormat = "[{0}/{1}]";
+    [Tooltip("The only row while nothing is chosen yet.")]
+    public string emptyText = "{ Select evidence in the journal }";
+    [Tooltip("Optional: the box around the list. Clicking it opens the journal, like clicking a row.")]
+    public Button openJournalButton;
+
+    [Header("Review (after signing)")]
+    [Tooltip("Replaces the [x/5] counter after signing.")]
+    public string reviewHeading = "Submitted evidence:";
+    [Tooltip("The evidence lines copy font, style and colour from this text so they look written, like the answers (use TargetAnswer).")]
+    public TMP_Text reviewStyle;
+    [Tooltip("Font size of the evidence lines after signing. 0 keeps the row's own size.")]
+    public float reviewFontSize = 14f;
+    [Tooltip("Evidence lines longer than this end with \"...\" after signing. 0 shows the whole line.")]
+    public int reviewMaxLines = 2;
+    [Tooltip("The box behind the list; hidden after signing. Found on the ScrollRect if left empty.")]
+    public Image listBackground;
 
     public List<ClueData> Selected { get; } = new List<ClueData>();
 
-    public bool HasSelected(string clueID) => Selected.Exists(c => c.clueID == clueID);
+    // Clicking the box or a row. AccuseManager opens the journal on top of the accuse screen.
+    public event Action OpenJournalRequested;
 
+    public bool IsSelected(ClueData clue) => clue != null && Selected.Contains(clue);
+
+    // No room for more: the journal then only lets the player remove evidence
+    public bool IsFull => Selected.Count >= maxSelected;
+
+    public string CounterText => string.Format(counterFormat, Selected.Count, maxSelected);
+
+    // Just "[2/5]", for the journal's evidence button and hint
+    public string ShortCounterText => $"[{Selected.Count}/{maxSelected}]";
+
+    // True if the clue is one of the case's 5 pieces of evidence. Used for both the score and the colours.
+    // Items and fixed dialogue lines have no generator clue, so they never count.
+    public static bool IsRealEvidence(ClueData clue) =>
+        clue.generatorClue != null && clue.generatorClue.IsEvidence;
+
+    void Awake()
+    {
+        if (openJournalButton != null)
+            openJournalButton.onClick.AddListener(RequestJournal);
+    }
+
+    // Only redraws the rows: the selection stays when the accuse screen is closed and opened again
     void OnEnable() => Rebuild();
 
     public void Rebuild()
@@ -25,53 +68,94 @@ public class EvidencePicker : MonoBehaviour
         foreach (Transform child in listParent)
             Destroy(child.gameObject);
 
-        Selected.Clear();
-
-        // Clues from the journal's clue page (items)
-        if (clueManager != null)
+        if (Selected.Count == 0)
         {
-            foreach (ClueData clue in clueManager.clues)
-                AddEntry(clue);
+            Instantiate(entryPrefab, listParent).SetupPlaceholder(emptyText, RequestJournal);
         }
-
-        // Every line from the journal's conversations tab (the journal can be inactive, so include inactive)
-        if (conversationListUI == null)
-            conversationListUI = FindFirstObjectByType<ConversationListUI>(FindObjectsInactive.Include);
-
-        if (conversationListUI != null)
+        else
         {
-            foreach (ClueData clue in conversationListUI.ConversationClues)
-                AddEntry(clue);
+            foreach (ClueData clue in Selected)
+                Instantiate(entryPrefab, listParent).Setup(clue, RequestJournal);
         }
 
         RefreshText();
     }
 
-    private void AddEntry(ClueData clue)
-    {
-        EvidenceEntryUI entry = Instantiate(entryPrefab, listParent);
-        entry.Setup(clue, this);
-    }
-
-    // Called by a row when it's clicked. Returns true if the clue is now selected.
+    // Called from the journal. Returns true if the clue is chosen afterwards.
+    // When full, nothing new is added (the journal says so on its button and hint).
     public bool ToggleClue(ClueData clue)
     {
+        if (clue == null) return false;
+
         if (Selected.Contains(clue))
-        {
             Selected.Remove(clue);
-        }
-        else if (Selected.Count < maxSelected)
-        {
+        else if (!IsFull)
             Selected.Add(clue);
+
+        // The accuse screen is only hidden (not switched off) while the journal is open, so keep its list current
+        if (isActiveAndEnabled)
+            Rebuild();
+        else
+            RefreshText();
+
+        return Selected.Contains(clue);
+    }
+
+    private void RequestJournal() => OpenJournalRequested?.Invoke();
+
+    // Review mode after signing: hide every row that wasn't picked, lock the rest,
+    // and mark each picked row as real evidence (correctColor) or not (wrongColor, struck through).
+    // Only the rows change, never this GameObject: OnEnable -> Rebuild() would redraw them.
+    public void ShowSelectedOnly(Color correctColor, Color wrongColor)
+    {
+        if (openJournalButton != null)
+            openJournalButton.interactable = false;
+
+        foreach (Transform child in listParent)
+        {
+            EvidenceEntryUI entry = child.GetComponent<EvidenceEntryUI>();
+            if (entry == null) continue;
+
+            // The "{ Select evidence }" row has no clue, so it disappears here
+            bool keep = IsSelected(entry.Clue);
+            child.gameObject.SetActive(keep);
+            if (!keep) continue;
+
+            entry.Lock(reviewStyle, reviewFontSize);
+            bool correct = IsRealEvidence(entry.Clue);
+            entry.MarkResult(correct, correct ? correctColor : wrongColor);
         }
 
-        RefreshText();
-        return Selected.Contains(clue);
+        if (selectedText != null)
+            selectedText.text = reviewHeading;
+
+        ScrollRect scrollRect = listParent.GetComponentInParent<ScrollRect>();
+
+        // Hide the box so the lines sit straight on the paper.
+        // Only the image is turned off: the list can still scroll if the evidence is long.
+        if (listBackground == null && scrollRect != null)
+            listBackground = scrollRect.GetComponent<Image>();
+        if (listBackground != null)
+            listBackground.enabled = false;
+
+        // Lay the rows out first so each label knows its width, then cut long ones to reviewMaxLines
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)listParent);
+        foreach (Transform child in listParent)
+        {
+            EvidenceEntryUI entry = child.GetComponent<EvidenceEntryUI>();
+            if (entry != null && child.gameObject.activeSelf)
+                entry.LimitLines(reviewMaxLines);
+        }
+
+        // The list got shorter, so jump back to the top
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)listParent);
+        if (scrollRect != null)
+            scrollRect.verticalNormalizedPosition = 1f;
     }
 
     void RefreshText()
     {
         if (selectedText != null)
-            selectedText.text = $"[{Selected.Count}/{maxSelected}]";
+            selectedText.text = CounterText;
     }
 }

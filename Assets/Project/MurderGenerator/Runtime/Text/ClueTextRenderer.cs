@@ -52,6 +52,40 @@ namespace FifteenBraincells.MurderGenerator.Text
             return SentenceStart.Replace(text, m => m.Groups[1].Value + m.Groups[2].Value.ToUpperInvariant());
         }
 
+        /// <summary>
+        /// Fills a template with a clue's values, for layouts like a decree with separate fields:
+        /// <c>Issued by {victim}</c> gives "Issued by the King". The placeholders are the clue's own ({victim},
+        /// {suspect}, {murder_time}, ...), <c>{victim_name}</c> for a character's plain name ("King"), and any
+        /// <paramref name="extra"/> values. An unknown placeholder stays in the text as it is, so a typo is visible.
+        /// </summary>
+        public string RenderTemplate(string template, Clue clue, IReadOnlyDictionary<string, string> extra = null)
+        {
+            var text = Placeholder.Replace(template ?? "", match =>
+            {
+                var name = match.Groups[1].Value;
+                if (extra != null && extra.TryGetValue(name, out var value))
+                {
+                    return value;
+                }
+
+                if (clue.Args.TryGetValue(name, out var arg))
+                {
+                    return RenderArg(arg, clue.Speaker);
+                }
+
+                const string nameSuffix = "_name";
+                if (name.EndsWith(nameSuffix, StringComparison.Ordinal) &&
+                    clue.Args.TryGetValue(name.Substring(0, name.Length - nameSuffix.Length), out var named) &&
+                    named is CharacterArg character)
+                {
+                    return RenderName(character.Character);
+                }
+
+                return match.Value;
+            });
+            return SentenceStart.Replace(text, m => m.Groups[1].Value + m.Groups[2].Value.ToUpperInvariant());
+        }
+
         private string RenderArg(TextArg arg, Character speaker)
         {
             switch (arg)

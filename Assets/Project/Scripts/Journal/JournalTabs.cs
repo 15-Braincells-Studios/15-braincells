@@ -8,26 +8,68 @@ public class JournalTabs : MonoBehaviour
     public GameObject objective;
     public GameObject inventory;
     public GameObject clues;
-    public GameObject dialogue;
+    public GameObject conversation;
     public GameObject bookmarks;
     public GameObject suspects;
 
     public Image objectiveTabImage;
     public Image inventoryTabImage;
     public Image cluesTabImage;
-    public Image dialogueTabImage;
+    public Image conversationTabImage;
     public Image bookmarksTabImage;
     public Image suspectsTabImage;
     
+    [Header("Controller Navigation")]
+    [SerializeField] private MenuNavigation menuNavigation;
+
+    [SerializeField] private GameObject objectiveButton;
+    [SerializeField] private GameObject inventoryButton;
+    [SerializeField] private GameObject cluesButton;
+    [SerializeField] private GameObject conversationButton;
+    [SerializeField] private GameObject bookmarksButton;
+    [SerializeField] private GameObject suspectsButton;
     [Header("Tab Positions")]
     public float normalX = -790;
     public float activeX = -920;
 
+    [Header("Choosing evidence")]
+    [Tooltip("How visible the tabs that can't be used are while evidence is chosen (0 = hidden, 1 = normal).")]
+    [Range(0f, 1f)] public float lockedTabAlpha = 0.35f;
+
     private Image selectedTab;
+
+    // While evidence is chosen for the accuse screen only the evidence, conversation and bookmark pages are useful.
+    // The other tabs are greyed out and can't be clicked or hovered.
+    public void SetEvidenceOnly(bool evidenceOnly)
+    {
+        SetTabLocked(objectiveTabImage, evidenceOnly);
+        SetTabLocked(inventoryTabImage, evidenceOnly);
+        SetTabLocked(suspectsTabImage, evidenceOnly);
+    }
+
+    void SetTabLocked(Image tab, bool locked)
+    {
+        if (tab == null) return;
+
+        CanvasGroup group = tab.GetComponent<CanvasGroup>();
+        if (group == null)
+            group = tab.gameObject.AddComponent<CanvasGroup>();
+
+        group.alpha = locked ? lockedTabAlpha : 1f;
+        group.interactable = !locked;
+        // Also stops the hover slide-out (EventTrigger), not just the click
+        group.blocksRaycasts = !locked;
+
+        // A tab that was hovered when it got locked would otherwise stay slid out
+        if (locked && tab != selectedTab)
+            SetTabPosition(tab, normalX);
+    }
 
     private void Start()
     {
-        OpenObjective();
+        // The accuse screen may already have opened the suspects page before this first Start
+        if (selectedTab == null)
+            OpenObjective();
     }
 
     public void OpenObjective()
@@ -35,6 +77,7 @@ public class JournalTabs : MonoBehaviour
         CloseAllTabs();
         objective.SetActive(true);
         UpdateTabSprites(objectiveTabImage);
+        menuNavigation.SelectButton(objectiveButton);
     }
 
     public void OpenInventory()
@@ -42,6 +85,7 @@ public class JournalTabs : MonoBehaviour
         CloseAllTabs();
         inventory.SetActive(true);
         UpdateTabSprites(inventoryTabImage);
+        menuNavigation.SelectButton(inventoryButton);
     }
 
     public void OpenClues()
@@ -49,13 +93,15 @@ public class JournalTabs : MonoBehaviour
         CloseAllTabs();
         clues.SetActive(true);
         UpdateTabSprites(cluesTabImage);
+        menuNavigation.SelectButton(cluesButton);
     }
 
     public void OpenDialogue()
     {
         CloseAllTabs();
-        dialogue.SetActive(true);
-        UpdateTabSprites(dialogueTabImage);
+        conversation.SetActive(true);
+        UpdateTabSprites(conversationTabImage);
+        menuNavigation.SelectButton(conversationButton);
     }
 
     public void OpenBookmarks()
@@ -63,6 +109,7 @@ public class JournalTabs : MonoBehaviour
         CloseAllTabs();
         bookmarks.SetActive(true);
         UpdateTabSprites(bookmarksTabImage);
+        menuNavigation.SelectButton(bookmarksButton);
     }
 
     public void OpenSuspects()
@@ -70,6 +117,7 @@ public class JournalTabs : MonoBehaviour
         CloseAllTabs();
         suspects.SetActive(true);
         UpdateTabSprites(suspectsTabImage);
+        menuNavigation.SelectButton(suspectsButton);
     }
 
     void UpdateTabSprites(Image selected)
@@ -81,7 +129,7 @@ public class JournalTabs : MonoBehaviour
             objectiveTabImage,
             inventoryTabImage,
             cluesTabImage,
-            dialogueTabImage,
+            conversationTabImage,
             bookmarksTabImage,
             suspectsTabImage
         };
@@ -126,8 +174,8 @@ public class JournalTabs : MonoBehaviour
     public void CluesHoverEnter(BaseEventData data) => TabHoverEnter(cluesTabImage);
     public void CluesHoverExit(BaseEventData data) => TabHoverExit(cluesTabImage);
 
-    public void DialogueHoverEnter(BaseEventData data) => TabHoverEnter(dialogueTabImage);
-    public void DialogueHoverExit(BaseEventData data) => TabHoverExit(dialogueTabImage);
+    public void DialogueHoverEnter(BaseEventData data) => TabHoverEnter(conversationTabImage);
+    public void DialogueHoverExit(BaseEventData data) => TabHoverExit(conversationTabImage);
 
     public void BookmarksHoverEnter(BaseEventData data) => TabHoverEnter(bookmarksTabImage);
     public void BookmarksHoverExit(BaseEventData data) => TabHoverExit(bookmarksTabImage);
@@ -140,7 +188,7 @@ public class JournalTabs : MonoBehaviour
         objective.SetActive(false);
         inventory.SetActive(false);
         clues.SetActive(false);
-        dialogue.SetActive(false);
+        conversation.SetActive(false);
         bookmarks.SetActive(false);
         suspects.SetActive(false);
     }

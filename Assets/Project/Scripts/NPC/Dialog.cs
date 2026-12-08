@@ -220,7 +220,19 @@ namespace Project.Scripts.NPC
                 string speakerName = caseManager.GetDisplayName(characterId);
                 conversationListUI.AddConversation(characterId, speakerName);
             }
-            if (caseManager != null && !string.IsNullOrEmpty(characterId))
+            // DEMO ONLY: the presentation case replaces the generated lines with its own
+            if (PresentationCase.Active != null && !string.IsNullOrEmpty(characterId))
+            {
+                string speakerName = caseManager != null ? caseManager.GetDisplayName(characterId) : characterId;
+                foreach (string line in PresentationCase.Active.GetLines(characterId))
+                {
+                    _groups.Add(speakerName);
+                    _lineKeys.Add("");
+                    _lines.Add(line);
+                    clues.Add(null);
+                }
+            }
+            else if (caseManager != null && !string.IsNullOrEmpty(characterId))
             {
                 string speakerName = caseManager.GetDisplayName(characterId);
                 var generatedLines = caseManager.GetLinesFor(characterId);
@@ -266,6 +278,9 @@ namespace Project.Scripts.NPC
             NextLinePrompt.SetActive(false);
             DialogBox.SetActive(false);
             if (SpeakerNameText != null) SpeakerNameText.text = "";
+
+            // first conversation ever: explain where conversations end up
+            TutorialManager.ShowAfterConversation();
         }
 
         // write line in typewriter way for each character in the sentence

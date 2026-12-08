@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
@@ -45,6 +46,46 @@ namespace Project.Scripts.Core
 
             // no match for that device: fall back to the action's default binding name
             return action.GetBindingDisplayString();
+        }
+
+        // Like GetDisplayName, but also handles composite bindings: "W/A/S/D" for Move on keyboard
+        // instead of just "W". Single buttons still give the device's own name ("Cross", "A", "E").
+        public static string GetBindingText(string actionName)
+        {
+            var action = InputSystem.actions.FindAction(actionName);
+            if (action == null || LastDevice == null) return GetDisplayName(actionName);
+
+            var bindings = action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
+            {
+                if (!bindings[i].isComposite) continue;
+
+                // one key per part, on the last used device: a part can have several keys
+                // (W and Up Arrow both on "up"), and we only want the first one
+                var parts = new List<string>();
+                var keys = new List<string>();
+                for (int p = i + 1; p < bindings.Count && bindings[p].isPartOfComposite; p++)
+                {
+                    if (parts.Contains(bindings[p].name)) continue;
+                    if (InputControlPath.TryFindControl(LastDevice, bindings[p].effectivePath) == null) continue;
+                    parts.Add(bindings[p].name);
+                    keys.Add(action.GetBindingDisplayString(p));
+                }
+
+                if (keys.Count == 0) continue;
+
+                // read movement keys as W/A/S/D (up, left, down, right), whatever order they're bound in
+                var order = new List<string> { "up", "left", "down", "right" };
+                var sorted = new List<string>();
+                foreach (string part in order)
+                    if (parts.Contains(part)) sorted.Add(keys[parts.IndexOf(part)]);
+                for (int k = 0; k < parts.Count; k++)
+                    if (!order.Contains(parts[k])) sorted.Add(keys[k]);
+
+                return string.Join("/", sorted);
+            }
+
+            return GetDisplayName(actionName);
         }
     }
 }

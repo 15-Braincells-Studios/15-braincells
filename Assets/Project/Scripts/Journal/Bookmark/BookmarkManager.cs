@@ -4,7 +4,7 @@ using UnityEngine;
 public class BookmarkManager : MonoBehaviour
 {
     public List<ClueData> bookmarkedClues = new List<ClueData>();
-
+    public GameObject bookmarkIcon;
     public BookmarkClueListUI bookmarkClueListUI;
     public BookmarkConversationListUI bookmarkConversationListUI;
     public List<string> bookmarkedConversations = new List<string>();
@@ -24,12 +24,14 @@ public class BookmarkManager : MonoBehaviour
         else
         {
             bookmarkedClues.Add(clue);
+            bookmarkIcon.SetActive(true);
             JournalNotificationManager.Instance.ShowNotification(
                 "Bookmark is added"
             );
         }
         if (bookmarkClueListUI != null)
         {
+            bookmarkIcon.SetActive(bookmarkedClues.Count > 0 || bookmarkedConversations.Count > 0);
             bookmarkClueListUI.RefreshBookmarkList();
         }
         return existingClue == null;
@@ -46,6 +48,7 @@ public class BookmarkManager : MonoBehaviour
         else
         {
             bookmarkedConversations.Add(personID);
+            bookmarkIcon.SetActive(true);
             JournalNotificationManager.Instance.ShowNotification(
                 "Bookmark is added"
             );
@@ -53,6 +56,7 @@ public class BookmarkManager : MonoBehaviour
 
         if (bookmarkConversationListUI != null)
         {
+            bookmarkIcon.SetActive(bookmarkedClues.Count > 0 || bookmarkedConversations.Count > 0);
             bookmarkConversationListUI.RefreshBookmarkList();
         }
 

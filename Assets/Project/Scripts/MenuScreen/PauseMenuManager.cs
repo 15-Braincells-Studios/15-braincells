@@ -32,17 +32,21 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private TMP_Text quitQuestionText;
     [SerializeField] private TMP_Text yesButtonText;
     [SerializeField] private TMP_Text noButtonText;
+    
+    [Header("Game Settings")]
+    [SerializeField] private string menuSceneName = "MainMenuScene";
 
     private string mainMenuScene;
-    private bool isPaused = false;
+    // static so other systems (like tutorial popups) can check it without a reference
+    public static bool IsPaused { get; private set; }
     private InputAction _escapeAction;
-    public PlayerMovement player;
+	public PlayerMovement player;
 
     private void Start()
     {
         // Make sure the game starts unpaused.
         Time.timeScale = 1f;
-        isPaused = false;
+        IsPaused = false;
         
         // using the new input systems interact button esc for keyboard
         _escapeAction = InputSystem.actions.FindAction("Escape");
@@ -72,21 +76,29 @@ public class PauseMenuManager : MonoBehaviour
         // Prevent the game from remaining paused
         // if this object gets destroyed.
         Time.timeScale = 1f;
+        IsPaused = false;
     }
     
     private void Update()
     {
 	    if (!_escapeAction.WasPressedThisFrame()) return;
 
-	    // The game is over and the result screen is showing: don't pause on top of it
+	    // The player has signed (review or result screen is showing): don't pause or close on top of it
 	    if (accuseDoor != null && accuseDoor.HasAccused) return;
 
-	    if (!isPaused)
+	    if (!IsPaused)
 	    {
 		    // Close whatever menu is open first, and only pause if nothing was open
 		    if (itemInspector != null && itemInspector.IsOpen)
 		    {
 			    itemInspector.CloseInspect();
+			    return;
+		    }
+
+		    // Journal open on top of the accuse screen: close it (and cancel a pick), back to the accuse screen
+		    if (journalUI != null && journalUI.IsOnTop)
+		    {
+			    journalUI.Close();
 			    return;
 		    }
 
@@ -112,7 +124,7 @@ public class PauseMenuManager : MonoBehaviour
     // PAUSE GAME
     public void PauseGame()
     {
-        isPaused = true;
+        IsPaused = true;
 
         Time.timeScale = 0f;
 
@@ -131,7 +143,7 @@ public class PauseMenuManager : MonoBehaviour
     // RESUME GAME
     public void ResumeGame()
     {
-        isPaused = false;
+        IsPaused = false;
         Time.timeScale = 1f;
 
         // Give control back and hide the mouse again (also when Resume is clicked instead of Escape)
@@ -222,7 +234,7 @@ public class PauseMenuManager : MonoBehaviour
 
         if (quitButtonText != null)
             quitButtonText.text = Localization.Get("pause_quit");
-
+	
         if (quitQuestionText != null)
             quitQuestionText.text = Localization.Get("pause_quit_question");
 

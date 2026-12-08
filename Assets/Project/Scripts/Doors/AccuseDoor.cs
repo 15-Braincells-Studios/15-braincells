@@ -19,10 +19,14 @@ public class AccuseDoor : MonoBehaviour
         OpenAccuseScreen();
     }
 
+    // Raised every time the accuse screen opens (AccuseManager fills in the journal's marks)
+    public event System.Action Opened;
+
     public void OpenAccuseScreen()
     {
         IsOpen = true;
         accuseCanvas.SetActive(true);
+        Opened?.Invoke();
 
         SetPlayerControl(false);
         PlayerHud.Hide(this);
@@ -44,6 +48,13 @@ public class AccuseDoor : MonoBehaviour
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    // Called when the player signs. The canvas stays open so they can review their answers,
+    // but Cancel/Escape and the door itself can't be used anymore.
+    public void LockAccusation()
+    {
+        HasAccused = true;
     }
 
     // After an accusation hide the canvas, but leave the player frozen.
