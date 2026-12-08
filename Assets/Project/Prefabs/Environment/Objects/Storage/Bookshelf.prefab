@@ -317,7 +317,112 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7835106025969058091}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4406345481886671465}
+    - targetCorrespondingSourceObject: {fileID: 3341662171841758803, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3343318170395234393}
+    - targetCorrespondingSourceObject: {fileID: 3341662171841758803, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 284345512529840961}
+    - targetCorrespondingSourceObject: {fileID: -6316391136872256434, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3739530857909379901}
+    - targetCorrespondingSourceObject: {fileID: -6316391136872256434, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1060955990751153167}
+    - targetCorrespondingSourceObject: {fileID: -1391585701993788724, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3398748864889787334}
+    - targetCorrespondingSourceObject: {fileID: -1391585701993788724, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1213591566167774968}
   m_SourcePrefab: {fileID: 100100000, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+--- !u!1 &821581365443220797 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3341662171841758803, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+  m_PrefabInstance: {fileID: 2682227745725862766}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3343318170395234393
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821581365443220797}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 82.3252, y: 36.089684, z: 23.275097}
+  m_Center: {x: -0.0000038146973, y: 2.3644457, z: 0.000013828276}
+--- !u!114 &284345512529840961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821581365443220797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e77561a2e01f84c857e4baac84b634, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Drawer
+  openSound: {fileID: 0}
+  closeSound: {fileID: 0}
+  openOffset: {x: 0, y: 0, z: 0.28}
+  openSpeed: 1
+--- !u!1 &967856476962062112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6316391136872256434, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+  m_PrefabInstance: {fileID: 2682227745725862766}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3739530857909379901
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967856476962062112}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 37.9065, y: 36.089684, z: 23.275097}
+  m_Center: {x: 0, y: 2.3644457, z: 0.000017642973}
+--- !u!114 &1060955990751153167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967856476962062112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e77561a2e01f84c857e4baac84b634, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Drawer
+  openSound: {fileID: 8300000, guid: eb88f86c4b76fc04ba8f684d4db3f7f4, type: 3}
+  closeSound: {fileID: 8300000, guid: 7b303ad8d9cebf8449df047b041fed40, type: 3}
+  openOffset: {x: 0, y: 0, z: 0.28}
+  openSpeed: 1
 --- !u!4 &2500507767770625157 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
@@ -375,3 +480,142 @@ MonoBehaviour:
   - start: {fileID: 4176275368201281042}
     end: {fileID: 950090004632507178}
   gap: 0
+--- !u!82 &4406345481886671465
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3024244380046388799}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 2950895970568110253, guid: 28d9e71a84e71884582dde87b0346af9, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!1 &5298827739594889634 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -1391585701993788724, guid: 1848bc133c4f6154a95a51b6338c8c5d, type: 3}
+  m_PrefabInstance: {fileID: 2682227745725862766}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3398748864889787334
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5298827739594889634}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 37.906494, y: 36.089703, z: 23.275127}
+  m_Center: {x: -0.0000019073486, y: 2.3644276, z: 0.000017166136}
+--- !u!114 &1213591566167774968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5298827739594889634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e77561a2e01f84c857e4baac84b634, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Drawer
+  openSound: {fileID: 0}
+  closeSound: {fileID: 0}
+  openOffset: {x: 0, y: 0, z: 0.28}
+  openSpeed: 1
