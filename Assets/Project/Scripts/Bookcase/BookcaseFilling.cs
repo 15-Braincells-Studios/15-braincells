@@ -100,17 +100,22 @@ public class BookcaseFilling : MonoBehaviour
             Vector3 pos = row.start.position + direction * (x + width / 2f);
 
             GameObject book = Instantiate(prefab, pos, rotation, row.start);
-            AlignBook(book, row);
+            AlignBook(book, row, direction, pos);
 
             x += width + gap;
         }
     }
 
-    private void AlignBook(GameObject book, ShelfRow row)
+    private void AlignBook(GameObject book, ShelfRow row, Vector3 direction, Vector3 plannedCenter)
     {
         Renderer rend = book.GetComponentInChildren<Renderer>();
         if (rend == null) return;
         Bounds b = rend.bounds;
+
+        // middle of the book onto its planned spot along the row
+        // (the book models have their pivot on one side, not in the middle)
+        float along = Vector3.Dot(plannedCenter - b.center, direction);
+        Vector3 center = b.center + direction * along;
 
         // bottom of the book onto the shelf
         float up = row.start.position.y - b.min.y;
@@ -119,10 +124,10 @@ public class BookcaseFilling : MonoBehaviour
         Vector3 outward = -row.start.forward; // flip the sign if the wrong side lines up
         Vector3 absOut = new Vector3(Mathf.Abs(outward.x), Mathf.Abs(outward.y), Mathf.Abs(outward.z));
         float half = Vector3.Dot(b.extents, absOut);
-        float bookFront = Vector3.Dot(b.center, outward) + half;
+        float bookFront = Vector3.Dot(center, outward) + half;
         float lineFront = Vector3.Dot(row.start.position, outward);
 
-        book.transform.position += Vector3.up * up + outward * (lineFront - bookFront);
+        book.transform.position += direction * along + Vector3.up * up + outward * (lineFront - bookFront);
     }
 
     // Helpers

@@ -68,9 +68,12 @@ public class ItemInspector : MonoBehaviour
     private InputAction scrollAction;
     private InputAction pointAction;
     private InputAction clickAction;
+    private int raycastMask;
 
     void Start()
     {
+        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
+
         promptText.SetActive(false);
         inspectPanel.SetActive(false);
         foundText.text = "";
@@ -208,7 +211,8 @@ public class ItemInspector : MonoBehaviour
                 fpsCam.transform.position,
                 fpsCam.transform.forward,
                 out RaycastHit hit,
-                range))
+                range,
+                raycastMask))
             return null;
 
         Transform target = hit.transform;

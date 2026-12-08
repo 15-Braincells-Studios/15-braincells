@@ -28,6 +28,7 @@ public class DoorInteractor : MonoBehaviour
     private InputAction interactAction;
     private float messageHideTime;
     private bool blockedLastFrame;
+    private int raycastMask;
 
     void Start()
     {
@@ -35,6 +36,8 @@ public class DoorInteractor : MonoBehaviour
         messageText.text = "";
 
         interactAction = InputSystem.actions.FindAction("Player/Interact");
+
+        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
 
         if (inventory == null)
             Debug.LogWarning("Geen Inventory gekoppeld aan DoorInteractor!");
@@ -94,7 +97,8 @@ public class DoorInteractor : MonoBehaviour
                 fpsCam.transform.position,
                 fpsCam.transform.forward,
                 out RaycastHit hit,
-                range))
+                range,
+                raycastMask))
             return null;
 
         return hit.collider.GetComponentInParent<AccuseDoor>();
@@ -109,7 +113,8 @@ public class DoorInteractor : MonoBehaviour
                 fpsCam.transform.position,
                 fpsCam.transform.forward,
                 out RaycastHit hit,
-                range))
+                range,
+                raycastMask))
             return null;
 
         Door door = hit.collider.GetComponentInParent<Door>();

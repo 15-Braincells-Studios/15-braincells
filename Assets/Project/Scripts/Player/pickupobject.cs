@@ -11,6 +11,12 @@ public class PickupObject : MonoBehaviour
     public ClueManager clueManager;
 
     private InputAction pickupAction;
+    private int raycastMask;
+
+    void Start()
+    {
+        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
+    }
 
     void Update()
     {
@@ -34,7 +40,8 @@ public class PickupObject : MonoBehaviour
             fpsCam.transform.position,
             fpsCam.transform.forward,
             out RaycastHit hit,
-            range))
+            range,
+            raycastMask))
             return;
 
         Transform target = hit.transform;
