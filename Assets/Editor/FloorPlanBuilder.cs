@@ -49,6 +49,9 @@ public static class FloorPlanBuilder
     const string ArchPath = "Assets/Project/Prefabs/Environment/Walls/Wall_Arch_1.prefab";             // 4 x 4 open arch
     const string RailingPath = "Assets/Project/Prefabs/Environment/Walls/Railing_Wood_1.prefab";       // 4 m wooden balustrade (Fence_Wood_1), pivot bottom middle, with collider
     const string StoneFloorPath = "Assets/Project/Prefabs/Environment/Floors/Floor_Stone_1.prefab";    // 4 x 4 x 0.2
+    // same pivot and top as Floor_Stone_1, but no underside (1.3k instead of 4k tris) and a built-in low LOD.
+    // Only for tiles nobody sees from below: the ground floor and the ground outside
+    const string GroundFloorPath = "Assets/Project/Prefabs/Environment/Floors/Floor_Stone_1_TopOnly.prefab";
     const string WoodFloorPath = "Assets/Project/Prefabs/Environment/Floors/Floor_Wood_1.prefab";      // 4 x 4 x 0.2
     const string StairsPath = "Assets/Project/Prefabs/Environment/Stairs/Stairs_stone_2x2x1.prefab";   // 2 run, 1 rise, climbs towards -Z
     const string TorchPath = "Assets/Project/Prefabs/Props/Lights/TorchWall.prefab";                   // flame sticks out along -X
@@ -160,7 +163,7 @@ public static class FloorPlanBuilder
         }
         // optional pieces: the map still builds without them, those things are just left out
         foreach (string p in new[] { ArchPath, RailingPath, PillarPath, FireplacePath, FireplaceFirePath, BannerPath, TapestryPath, CrestPath, BookshelfPath, ShelfPath, TablePath,
-                                     DiningTablePath, KingChairPath, RoyalChairPath, BenchPath, CounterPath, SinkPath, PotPath, BarrelLPath, BarrelMPath, BarrelSPath, ApplesPath, StatuePath })
+                                     DiningTablePath, KingChairPath, RoyalChairPath, BenchPath, CounterPath, SinkPath, PotPath, BarrelLPath, BarrelMPath, BarrelSPath, ApplesPath, StatuePath, GroundFloorPath })
         {
             GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>(p);
             if (go == null) Debug.LogWarning("[FloorPlanBuilder] Missing prefab " + p + " (skipped)");
@@ -393,6 +396,9 @@ public static class FloorPlanBuilder
 
     // plan (x, y) + height -> local position under the map root
     static Vector3 P(float x, float h, float y) => new Vector3(x, h, -y);
+
+    // stone tile for the lowest level: the top-only one when it's there, otherwise the normal one
+    static string StoneGroundPath => prefabs.ContainsKey(GroundFloorPath) ? GroundFloorPath : StoneFloorPath;
 
     static GameObject Spawn(string path, Transform parent, string name, Vector3 localPos, float yaw, Vector3 scaleFactor)
     {
@@ -677,7 +683,7 @@ public static class FloorPlanBuilder
             if (!IsHole(fd, r) && room.kind != "solid")
             {
                 string kind = string.IsNullOrEmpty(room.floorPrefab) ? fd.def.floorPrefab : room.floorPrefab;
-                string path = kind == "wood" ? WoodFloorPath : StoneFloorPath;
+                string path = kind == "wood" ? WoodFloorPath : fd.def.level == 0 ? StoneGroundPath : StoneFloorPath;
                 Transform g = Group(roomT, "Floor");
                 foreach (RectInt rc in Rects(minX, minY, sizeX, sizeY, (x, y) => Owner(fd, x, y) == r))
                     Tile(g, path, "Floor tile", rc, fd.FloorTop);
@@ -737,7 +743,7 @@ public static class FloorPlanBuilder
         int gw = sizeX - 2 + m[0] + m[2], gh = sizeY - 2 + m[1] + m[3];
         Transform g = Group(root, "Ground (outside)");
         foreach (RectInt rc in Rects(gx, gy, gw, gh, (x, y) => Owner(f1, x, y) < 0))
-            Tile(g, StoneFloorPath, "Ground tile", rc, f1.baseY);
+            Tile(g, StoneGroundPath, "Ground tile", rc, f1.baseY);
     }
 
     // ---------- torches ----------
