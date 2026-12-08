@@ -129,7 +129,7 @@ namespace Project.Scripts.NPC
         private void SkipTyping()
         {
             StopAllCoroutines();
-            DialogueText.text = _lines[lineIndex];
+            DialogueText.maxVisibleCharacters = int.MaxValue;
             FinishLine();
         }
         
@@ -220,7 +220,19 @@ namespace Project.Scripts.NPC
                 string speakerName = caseManager.GetDisplayName(characterId);
                 conversationListUI.AddConversation(characterId, speakerName);
             }
-            if (caseManager != null && !string.IsNullOrEmpty(characterId))
+            // DEMO ONLY: the presentation case replaces the generated lines with its own
+            if (PresentationCase.Active != null && !string.IsNullOrEmpty(characterId))
+            {
+                string speakerName = caseManager != null ? caseManager.GetDisplayName(characterId) : characterId;
+                foreach (string line in PresentationCase.Active.GetLines(characterId))
+                {
+                    _groups.Add(speakerName);
+                    _lineKeys.Add("");
+                    _lines.Add(line);
+                    clues.Add(null);
+                }
+            }
+            else if (caseManager != null && !string.IsNullOrEmpty(characterId))
             {
                 string speakerName = caseManager.GetDisplayName(characterId);
                 var generatedLines = caseManager.GetLinesFor(characterId);
@@ -266,6 +278,9 @@ namespace Project.Scripts.NPC
             NextLinePrompt.SetActive(false);
             DialogBox.SetActive(false);
             if (SpeakerNameText != null) SpeakerNameText.text = "";
+
+            // first conversation ever: explain where conversations end up
+            TutorialManager.ShowAfterConversation();
         }
 
         // write line in typewriter way for each character in the sentence
@@ -280,48 +295,17 @@ namespace Project.Scripts.NPC
             }
 
             isTyping = true;
-            DialogueText.text = "";
+            DialogueText.text = _lines[lineIndex];
+            DialogueText.maxVisibleCharacters = 0;
+            DialogueText.ForceMeshUpdate();
+            int totalChars = DialogueText.textInfo.characterCount;
 
-            foreach (char c in _lines[lineIndex])
+            for (int i = 1; i <= totalChars; i++)
             {
-                DialogueText.text += c;
+                DialogueText.maxVisibleCharacters = i;
                 yield return new WaitForSeconds(TypeSpeed);
             }
-
             FinishLine();
-            NextLinePrompt.SetActive(true);
-
-            // // Is this line a clue?
-            // GenClue generated = clues[lineIndex];                                                   // null = fixed line from the JSON
-            // bool isGeneratedClue = generated != null && addedToJournal.Add(generated);              // generated, and not in the journal yet
-            // bool isFixedClue = generated == null && Localization.IsClue(_lineKeys[lineIndex]);      // fixed line marked isClue
-            //
-            // if (isGeneratedClue || isFixedClue)
-            // {
-            //     // Fixed lines use their localization key. Generated lines have no key, so they get their own id
-            //     // (like "chef_Alibi_sharpening_the_knives"), otherwise ClueManager sees them all as the same clue.
-            //     string clueID = generated != null
-            //         ? $"{characterId}_{generated.Category}_{generated.SourceId}"
-            //         : _lineKeys[lineIndex];
-            //
-            //     bool alreadyAdded = !string.IsNullOrEmpty(clueID) &&
-            //                         clueManager.clues.Exists(clue => clue.clueID == clueID);
-            //
-            //     if (!alreadyAdded)
-            //     {
-            //         ClueData clue = new ClueData
-            //         {
-            //             clueID = clueID,
-            //             clueName = _groups[lineIndex],
-            //             description = _lines[lineIndex],
-            //             clueImage = null,
-            //             clueType = "Dialogue",
-            //             generatorClue = generated
-            //         };
-            //
-            //         clueManager.AddClue(clue);
-            //     }
-            // }
         }
 
         // counts how many lines there are and ends dialogue when the end is reached

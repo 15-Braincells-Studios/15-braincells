@@ -50,6 +50,10 @@ public class SuspectListUI : MonoBehaviour
 
         foreach (SuspectData suspect in Localization.Suspects)
         {
+            // DEMO ONLY: the presentation case shows only its own characters
+            if (PresentationCase.Active != null && !PresentationCase.Active.IsInCase(suspect.character_id))
+                continue;
+
             GameObject entry = Instantiate(suspectEntryPrefab, content);
 
             SuspectEntryUI entryUI = entry.GetComponent<SuspectEntryUI>();

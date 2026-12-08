@@ -62,6 +62,10 @@ public class ClueSpawner : MonoBehaviour
         if (!cases.HasCase)
             return;
 
+        // DEMO ONLY: the presentation case has no generated clue objects
+        if (PresentationCase.Active != null)
+            return;
+
         ClueSpawnPoint[] points = FindObjectsByType<ClueSpawnPoint>(FindObjectsSortMode.None);
         CheckPoints(points, cases.Database);
 

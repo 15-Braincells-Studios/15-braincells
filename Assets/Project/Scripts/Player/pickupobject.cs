@@ -11,6 +11,12 @@ public class PickupObject : MonoBehaviour
     public ClueManager clueManager;
 
     private InputAction pickupAction;
+    private int raycastMask;
+
+    void Start()
+    {
+        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
+    }
 
     void Update()
     {
@@ -34,7 +40,8 @@ public class PickupObject : MonoBehaviour
             fpsCam.transform.position,
             fpsCam.transform.forward,
             out RaycastHit hit,
-            range))
+            range,
+            raycastMask))
             return;
 
         Transform target = hit.transform;
@@ -62,6 +69,14 @@ public class PickupObject : MonoBehaviour
         string itemName = Localization.Get(itemData.itemID);
         string itemDescription = Localization.GetDescription(itemData.itemID);
         bool isClue = Localization.IsClue(itemData.itemID);
+
+        // DEMO ONLY: items of the presentation case (like the toxin vial) come from its own JSON and are always evidence
+        if (PresentationCase.Active != null && PresentationCase.Active.TryGetItem(itemData.itemID, out var presentationItem))
+        {
+            itemName = presentationItem.name;
+            itemDescription = presentationItem.description;
+            isClue = true;
+        }
 
         // No picture set by hand: take one of the model that was picked up
         Sprite image = itemData.itemImage != null
