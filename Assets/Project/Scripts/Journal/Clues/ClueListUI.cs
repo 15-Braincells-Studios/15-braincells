@@ -12,6 +12,8 @@ public class ClueListUI : MonoBehaviour
     public TMP_Text clueName;
     public TMP_Text clueDescription;
 
+    public GameObject noEvidenceText;
+    
     [Header("Evidence (journal opened from the accuse screen)")]
     [Tooltip("Shown under the clue while the journal is open on top of the accuse screen. Adds or removes the shown clue as evidence.")]
     public Button evidenceButton;
@@ -65,6 +67,7 @@ public class ClueListUI : MonoBehaviour
     // Refreshes the visible clues using the active filter
     public void RefreshClueList()
     {
+        noEvidenceText.SetActive(clueManager.clues.Count == 0);
         foreach (Transform child in clueList)
         {
             Destroy(child.gameObject);

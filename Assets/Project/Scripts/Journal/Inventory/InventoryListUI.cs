@@ -6,7 +6,7 @@ public class InventoryListUI : MonoBehaviour
 {
     public GameObject itemEntryPrefab;
     public Transform itemList;
-
+    public GameObject noItemText;
     public Image itemImage;
     public TMP_Text itemName;
     public TMP_Text itemDescription;
@@ -14,6 +14,7 @@ public class InventoryListUI : MonoBehaviour
     // Creates a new button for an inventory item
     public void AddItemToList(InventoryItem item)
     {
+        noItemText.SetActive(false);
         GameObject newEntry = Instantiate(itemEntryPrefab, itemList);
 
         InventoryEntryUI entryUI = newEntry.GetComponent<InventoryEntryUI>();

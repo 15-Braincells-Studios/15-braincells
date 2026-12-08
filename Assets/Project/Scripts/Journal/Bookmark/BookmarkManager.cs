@@ -5,6 +5,7 @@ public class BookmarkManager : MonoBehaviour
 {
     public List<ClueData> bookmarkedClues = new List<ClueData>();
     public GameObject bookmarkIcon;
+    public GameObject noBookmarkText;
     public BookmarkClueListUI bookmarkClueListUI;
     public BookmarkConversationListUI bookmarkConversationListUI;
     public List<string> bookmarkedConversations = new List<string>();
@@ -29,6 +30,7 @@ public class BookmarkManager : MonoBehaviour
                 "Bookmark is added"
             );
         }
+        noBookmarkText.SetActive(bookmarkedClues.Count == 0 && bookmarkedConversations.Count == 0);
         if (bookmarkClueListUI != null)
         {
             bookmarkIcon.SetActive(bookmarkedClues.Count > 0 || bookmarkedConversations.Count > 0);
@@ -53,7 +55,7 @@ public class BookmarkManager : MonoBehaviour
                 "Bookmark is added"
             );
         }
-
+        noBookmarkText.SetActive(bookmarkedClues.Count == 0 && bookmarkedConversations.Count == 0);
         if (bookmarkConversationListUI != null)
         {
             bookmarkIcon.SetActive(bookmarkedClues.Count > 0 || bookmarkedConversations.Count > 0);
