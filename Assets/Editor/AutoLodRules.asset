@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64a2f98bb82a75443a40a8097bf7bb25, type: 3}
+  m_Name: AutoLodRules
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::AutoLodRules
+  rules:
+  - name: Stone floor 4x4
+    nearMeshes:
+    - {fileID: 6125433451006615902, guid: 18a837caa0c7e9f4f8a3f8fc09ddceca, type: 3}
+    - {fileID: 428031844930777135, guid: ccd94d0c608d48940912fa36c1a5fbda, type: 3}
+    lowModel: {fileID: 919132149155446097, guid: 22f936da606fb8b429c8f31c5ec953c6, type: 3}
+    switchAt: 0.26
+    align: 0
