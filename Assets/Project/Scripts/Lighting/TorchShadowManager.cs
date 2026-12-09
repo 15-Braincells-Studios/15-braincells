@@ -8,6 +8,7 @@ using UnityEngine;
 //   the floor into the rooms below, so the GPU would otherwise keep working on lights you can't see.
 // - Shadows: point light shadows are expensive (6 shadow maps per torch) and URP only has room for a few.
 //   Only the torches closest to the camera get them, faded in and out. The rest still light the room.
+// - Candles: lights with a DistanceCulledLight switch off when far away, checked a few times per second.
 // One Update here instead of one per torch also saves the cost of ~190 separate Update calls.
 // You don't have to place this anywhere: the first torch that turns on creates it.
 public class TorchShadowManager : MonoBehaviour
@@ -40,6 +41,7 @@ public class TorchShadowManager : MonoBehaviour
 
     private static TorchShadowManager instance;
     private static readonly List<TorchFlicker> torches = new List<TorchFlicker>();
+    private static readonly List<DistanceCulledLight> simpleLights = new List<DistanceCulledLight>();
 
     private readonly HashSet<TorchFlicker> shadowed = new HashSet<TorchFlicker>();
     private Vector3 cameraPosition;
@@ -50,16 +52,35 @@ public class TorchShadowManager : MonoBehaviour
         if (!torches.Contains(torch))
             torches.Add(torch);
 
-        if (instance == null && Application.isPlaying)
-        {
-            GameObject managerObject = new GameObject("TorchShadowManager");
-            instance = managerObject.AddComponent<TorchShadowManager>();
-        }
+        EnsureInstance();
     }
 
     public static void Unregister(TorchFlicker torch)
     {
         torches.Remove(torch);
+    }
+
+    // Small lights that only switch off with distance (candles). Checked every refreshInterval, not every frame.
+    public static void RegisterLight(DistanceCulledLight light)
+    {
+        if (!simpleLights.Contains(light))
+            simpleLights.Add(light);
+
+        EnsureInstance();
+    }
+
+    public static void UnregisterLight(DistanceCulledLight light)
+    {
+        simpleLights.Remove(light);
+    }
+
+    private static void EnsureInstance()
+    {
+        if (instance == null && Application.isPlaying)
+        {
+            GameObject managerObject = new GameObject("TorchShadowManager");
+            instance = managerObject.AddComponent<TorchShadowManager>();
+        }
     }
 
     void Update()
@@ -75,6 +96,9 @@ public class TorchShadowManager : MonoBehaviour
         {
             refreshTimer = refreshInterval;
             PickClosestTorches();
+
+            for (int i = 0; i < simpleLights.Count; i++)
+                simpleLights[i].Refresh(cameraPosition);
         }
 
         int cameraFloor = FloorOf(cameraPosition.y);
