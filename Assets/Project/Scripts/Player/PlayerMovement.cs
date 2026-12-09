@@ -35,6 +35,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform playerCamera;
     [SerializeField] private float mouseSensitivity = 0.1f;
     [SerializeField] private float gamepadSensitivity = 150f;
+    private const string SensitivityKey = "LookSensitivity";
+    public float SensitivityMultiplier { get; private set; } = 1f;
+
+    public void SetSensitivityMultiplier(float value)
+    {
+        SensitivityMultiplier = value;
+        PlayerPrefs.SetFloat(SensitivityKey, value);
+    }
+    
     private InputAction lookAction;
     private float xRotation;
 
@@ -50,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        SensitivityMultiplier = PlayerPrefs.GetFloat(SensitivityKey, 1f);
         controller = GetComponent<CharacterController>();
 
         if (playerCamera == null) Debug.LogError("Player camera not found");
@@ -128,7 +138,8 @@ public class PlayerMovement : MonoBehaviour
         Vector2 lookDelta = lookAction.ReadValue<Vector2>();
 
         bool usingGamepad = lookAction.activeControl != null && lookAction.activeControl.device is Gamepad;
-        float sensitivity = usingGamepad ? gamepadSensitivity * Time.deltaTime : mouseSensitivity;
+        // float sensitivity = usingGamepad ? gamepadSensitivity * Time.deltaTime : mouseSensitivity;
+        float sensitivity = (usingGamepad ? gamepadSensitivity * Time.deltaTime : mouseSensitivity) * SensitivityMultiplier;
 
         xRotation -= lookDelta.y * sensitivity;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
