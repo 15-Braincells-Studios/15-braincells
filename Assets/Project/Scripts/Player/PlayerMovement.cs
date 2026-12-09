@@ -48,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
     private float xRotation;
 
     [Header("Crouching (visual only)")]
-    [SerializeField] private float standingCameraY = 0.8f;
+    private float standingCameraY; // taken from the camera's Transform when the game starts
     [SerializeField] private float crouchCameraOffset = 0.6f;
     [SerializeField] private float crouchSpeed = 2f;
     [SerializeField] private float crouchTransitionSpeed = 10f;
@@ -71,13 +71,8 @@ public class PlayerMovement : MonoBehaviour
         lookAction = InputSystem.actions.FindAction("Look");
         crouchAction = InputSystem.actions.FindAction("Crouch");
 
-        // Put the camera at the standing height right away
-        if (playerCamera != null)
-        {
-            Vector3 startPos = playerCamera.localPosition;
-            startPos.y = standingCameraY;
-            playerCamera.localPosition = startPos;
-        }
+        // Use the camera's own height from the Inspector as the standing height
+        if (playerCamera != null) standingCameraY = playerCamera.localPosition.y;
 
         // Make sure the player does not speed up from 0
         currentSpeed = baseSpeed;
