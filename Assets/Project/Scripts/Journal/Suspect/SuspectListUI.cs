@@ -13,6 +13,18 @@ public class SuspectListUI : MonoBehaviour
     [SerializeField] private TMP_Text detailOccupationText;
     [SerializeField] private TMP_Text detailDescriptionText;
     [SerializeField] private TMP_Text detailBioText;
+    [Tooltip("The big picture at the top right of the details page. Optional.")]
+    [SerializeField] private Image detailPortraitImage;
+
+    [Serializable]
+    public struct Portrait
+    {
+        public string characterId;
+        public Sprite sprite;
+    }
+
+    [Tooltip("The picture shown next to each suspect once they've been met, by character id (e.g. \"king\").")]
+    [SerializeField] private Portrait[] portraits = Array.Empty<Portrait>();
 
     [Header("Picking (from the accuse screen)")]
     [Tooltip("Shown on the detail page while the accuse screen is picking a target or culprit. " +
@@ -27,8 +39,16 @@ public class SuspectListUI : MonoBehaviour
     // True while the accuse screen is waiting for the player to choose someone
     public bool IsPicking => onPicked != null;
 
+    private Color emptyDetailPortraitColor;
+
     private void Awake()
     {
+        if (detailPortraitImage != null)
+        {
+            emptyDetailPortraitColor = detailPortraitImage.color;
+            detailPortraitImage.preserveAspect = true;
+        }
+
         if (pickButton != null)
         {
             pickButton.onClick.RemoveAllListeners();
@@ -65,13 +85,21 @@ public class SuspectListUI : MonoBehaviour
 
             if (matchingDialog != null)
             {
-                entryUI.Setup(suspect, SelectSuspect);
+                entryUI.Setup(suspect, GetPortrait(suspect.character_id), SelectSuspect);
             }
             else
             {
                 Debug.LogWarning("No NPC found for: " + suspect.character_id);
             }
         }
+    }
+
+    private Sprite GetPortrait(string characterId)
+    {
+        foreach (Portrait p in portraits)
+            if (p.characterId == characterId)
+                return p.sprite;
+        return null;
     }
 
     public void RefreshSuspectEntries()
@@ -170,6 +198,14 @@ public class SuspectListUI : MonoBehaviour
         detailOccupationText.text = suspect.has_been_met ? suspect.occupation : "????";
         detailDescriptionText.text = suspect.has_been_met ? suspect.description : "";
         detailBioText.text = suspect.has_been_met ? suspect.bio : "????";
+
+        // Like the list: the picture only once the player has talked to them
+        if (detailPortraitImage != null)
+        {
+            Sprite portrait = suspect.has_been_met ? GetPortrait(suspect.character_id) : null;
+            detailPortraitImage.sprite = portrait;
+            detailPortraitImage.color = portrait != null ? Color.white : emptyDetailPortraitColor;
+        }
     }
 
     // Only people the player has met can be picked, so the accuse screen never reveals a "????" name

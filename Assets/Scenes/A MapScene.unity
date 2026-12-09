@@ -100514,6 +100514,17 @@ Transform:
   - {fileID: 1998323592}
   m_Father: {fileID: 1267315288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &705334127 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7598836766213778561, guid: 3c63db35677e29045803998c12d798c3, type: 3}
+  m_PrefabInstance: {fileID: 596244745}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19053fe948f5414f89b1c5f934ceb095, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JournalUI
 --- !u!1 &705475710
 GameObject:
   m_ObjectHideFlags: 0
@@ -290999,6 +291010,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 861515970}
     - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: journalUI
+      value: 
+      objectReference: {fileID: 705334127}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
       propertyPath: accuseDoor
       value: 
       objectReference: {fileID: 0}
@@ -291022,6 +291037,42 @@ PrefabInstance:
       propertyPath: culpritDropdown
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: targetButton
+      value: 
+      objectReference: {fileID: 1522147414422333996}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: culpritButton
+      value: 
+      objectReference: {fileID: 1170855069662775482}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: targetLabel
+      value: 
+      objectReference: {fileID: 5099170761210701818}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: culpritLabel
+      value: 
+      objectReference: {fileID: 6279893399609374187}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: targetAnswerText
+      value: 
+      objectReference: {fileID: 2013663167997947874}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: culpritAnswerText
+      value: 
+      objectReference: {fileID: 1122593451317779018}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: signButton
+      value: 
+      objectReference: {fileID: 1183445183122004778}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: closeButton
+      value: 
+      objectReference: {fileID: 6156786503044777989}
+    - target: {fileID: 6013100486398551536, guid: 57cfd0ade17ef044d99366acc66260b4, type: 3}
+      propertyPath: continueButton
+      value: 
+      objectReference: {fileID: 1035225430164631719}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -315108,10 +315159,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7858619531176974383, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1995620503}
     - target: {fileID: 9157244423974812021, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 661927158}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -315236,3 +315291,84 @@ SceneRoots:
   - {fileID: 183005331}
   - {fileID: 1232128732}
   - {fileID: 1104188501}
+--- !u!114 &1522147414422333996 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9002966466400700970, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1170855069662775482 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8777657735833086140, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &5099170761210701818 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3399324388988340220, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &6279893399609374187 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4524321613427250669, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &2013663167997947874 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8223221851488473060, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1122593451317779018 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7384627426078538316, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &1183445183122004778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8755919412665465644, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6156786503044777989 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4368065007655200771, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1035225430164631719 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7472293409816088737, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
+  m_PrefabInstance: {fileID: 7633380706243928070}
+  m_PrefabAsset: {fileID: 0}
