@@ -72,6 +72,7 @@ public class MainMenuManager : MonoBehaviour
         Localization.OnLanguageChanged += UpdateAllText;
 
         UpdateAllText();
+        
     }
         
     private void OnDestroy()

@@ -34,6 +34,8 @@ public class PauseMenuManager : MonoBehaviour
     
     [Header("Game Settings")]
     [SerializeField] private string menuSceneName = "MainMenuScene";
+    
+    [SerializeField] private JournalAudio journalAudio;
 
     private string mainMenuScene;
     // static so other systems (like tutorial popups) can check it without a reference
@@ -137,6 +139,7 @@ public class PauseMenuManager : MonoBehaviour
 		settingsPanel.SetActive(false);
         quitConfirmationPanel.SetActive(false);
         PlayerHud.Hide(this);
+        journalAudio.PlayJournalOpen();
     }
 
     // RESUME GAME
@@ -159,6 +162,7 @@ public class PauseMenuManager : MonoBehaviour
 
     public void ShowSettings()
     {
+	    journalAudio.PlayJournalClose();
         pauseMenuPanel.SetActive(false);
     	settingsPanel.SetActive(true);
     	howToPlayPanel.SetActive(false);
@@ -173,6 +177,7 @@ public class PauseMenuManager : MonoBehaviour
     	settingsPanel.SetActive(false);
     	howToPlayPanel.SetActive(true);
     	quitConfirmationPanel.SetActive(false);
+	    journalAudio.PlayPageTurn();
     }
 
     // QUIT CONFIRMATION
@@ -182,11 +187,13 @@ public class PauseMenuManager : MonoBehaviour
 		settingsPanel.SetActive(false);
 		howToPlayPanel.SetActive(false);
         quitConfirmationPanel.SetActive(true);
+        journalAudio.PlayPageTurn();
     }
 
     public void CancelQuit()
     {
         ShowPauseMenu();
+        journalAudio.PlayPageTurn();
     }
 
     public void ConfirmQuit()
@@ -199,12 +206,14 @@ public class PauseMenuManager : MonoBehaviour
 	{
      	settingsPanel.SetActive(false);
     	pauseMenuPanel.SetActive(true);
+	    journalAudio.PlayPageTurn();
  	}
 
 	public void BackFromHowToPlay()
 	{
     	howToPlayPanel.SetActive(false);
    	 	pauseMenuPanel.SetActive(true);
+        journalAudio.PlayPageTurn();
 	}
 
     // SHOW PAUSE MENU
@@ -214,6 +223,7 @@ public class PauseMenuManager : MonoBehaviour
         howToPlayPanel.SetActive(false);
 		settingsPanel.SetActive(false);
         quitConfirmationPanel.SetActive(false);
+        journalAudio.PlayPageTurn();
     }
 
     // LOCALIZATION
