@@ -18,17 +18,16 @@ public class DrawerInteractor : MonoBehaviour
 
     private void Update()
     {
-        // No drawers while the game is paused
+        // Nothing opens while the game is paused
         if (Time.timeScale == 0f) return;
 
         if (!interactAction.WasPressedThisFrame()) return;
 
-        Drawer drawer = FindLookedAtDrawer();
-        if (drawer != null) drawer.Toggle();
-;
+        Openable openable = FindLookedAtOpenable();
+        if (openable != null) openable.Toggle();
     }
 
-    Drawer FindLookedAtDrawer()
+    Openable FindLookedAtOpenable()
     {
         if (playerCamera == null)
             return null;
@@ -37,7 +36,7 @@ public class DrawerInteractor : MonoBehaviour
         if (!Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out RaycastHit hit, interactRange, raycastMask))
             return null;
 
-        // find the Drawer script on the hit object or one of its parents
-        return hit.collider.GetComponentInParent<Drawer>();
+        // find a Drawer, Hinge, ... on the hit object or one of its parents
+        return hit.collider.GetComponentInParent<Openable>();
     }
 }

@@ -603,11 +603,11 @@ Transform:
   m_GameObject: {fileID: 1774811340643034571}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.41999838, y: 0.7, z: 0.6}
+  m_LocalPosition: {x: 0.2, y: -0.1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3367756099596992662}
+  m_Father: {fileID: 7888393562634607020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2191752010400652678
 GameObject:
@@ -772,6 +772,8 @@ GameObject:
   - component: {fileID: 7776863426925830414}
   - component: {fileID: 7360165046154036756}
   - component: {fileID: 2122170738902665601}
+  - component: {fileID: 4224386087553039847}
+  - component: {fileID: 7741791419281492324}
   m_Layer: 3
   m_Name: PlayerActionBased
   m_TagString: Player
@@ -794,7 +796,6 @@ Transform:
   m_Children:
   - {fileID: 4822781804060887078}
   - {fileID: 7888393562634607020}
-  - {fileID: 5192958390135019814}
   - {fileID: 6359509461545086432}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1025,6 +1026,131 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   candlePrefab: {fileID: 1239947158178422459, guid: c33ad4b019ef1bd4ebc7554941cc7982, type: 3}
   handSocket: {fileID: 5192958390135019814}
+--- !u!82 &4224386087553039847
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2896664513219903051}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &7741791419281492324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2896664513219903051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db27ce2e0072044ea553fd01b1d7857, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
+  characterController: {fileID: 0}
+  footstepSource: {fileID: 0}
+  footstepClips:
+  - {fileID: 8300000, guid: 473c9d24a9dc38f4a9295670ad5a5961, type: 3}
+  - {fileID: 8300000, guid: 0e9b14bc274c39b4a96f030c0bf083e1, type: 3}
+  - {fileID: 8300000, guid: f7d530020309ac24193f3e90021e0796, type: 3}
+  - {fileID: 8300000, guid: eac1b381eac11a142b646b5c285fb1e6, type: 3}
+  - {fileID: 8300000, guid: 15f26ed1f0bbf1d44936c0c07a156313, type: 3}
+  - {fileID: 8300000, guid: 4875015f1881def43b4448f8abbf634c, type: 3}
+  - {fileID: 8300000, guid: 6865cbca581add94bbe93a723373389d, type: 3}
+  - {fileID: 8300000, guid: b3ae0f9a87f1c0041a1d1e9c285d4490, type: 3}
+  stepInterval: 0.45
+  movementThreshold: 0.15
+  footstepVolume: 0.05
+  minPitch: 0.95
+  maxPitch: 1.05
 --- !u!1 &3324811843254589297
 GameObject:
   m_ObjectHideFlags: 0
@@ -1603,11 +1729,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5058222918578366311}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.119995914, y: 0.8, z: -0.07000012}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.12000014, y: 0.8, z: -0.07000012}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5192958390135019814}
   m_Father: {fileID: 3367756099596992662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &4638932010850724385
@@ -1914,11 +2041,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6677299427813180321}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -60}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 100}
   m_SizeDelta: {x: 1000, y: 90}
-  m_Pivot: {x: 0.5, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &3682354650522088797
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1949,8 +2076,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Room
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f79d027633068ad4aa079fc3c49b07fb, type: 2}
+  m_sharedMaterial: {fileID: 8371478170191981114, guid: f79d027633068ad4aa079fc3c49b07fb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
