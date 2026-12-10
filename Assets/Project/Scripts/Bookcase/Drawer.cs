@@ -18,6 +18,11 @@ public class Drawer : Openable
         Vector3 target = IsOpen ? startPosition + openOffset : startPosition;
         transform.localPosition = Vector3.MoveTowards(transform.localPosition, target, openSpeed * Time.deltaTime);
 
-        if (!IsOpen && transform.localPosition == startPosition) ReachedClosed();
+        if (transform.localPosition != target) return; // still moving
+
+        if (!IsOpen) ReachedClosed();
+
+        // in place: stop running Update until the next Toggle
+        enabled = false;
     }
 }

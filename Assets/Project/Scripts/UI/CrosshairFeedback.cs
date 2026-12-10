@@ -12,13 +12,8 @@ public class CrosshairFeedback : MonoBehaviour
     [SerializeField] private float shownRingScale = 1f;      // and grows to full size
     [SerializeField] private float changeSpeed = 12f;
 
-    private int raycastMask;
-
     private void Start()
     {
-        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
-
-
         // Start with the ring invisible
         SetRingAlpha(0f);
         ringImage.transform.localScale = Vector3.one * hiddenRingScale;
@@ -54,12 +49,8 @@ public class CrosshairFeedback : MonoBehaviour
         if (Project.Scripts.NPC.Dialog.AnyNpcLookedAt)
             return true;
 
-        if (playerCamera == null)
-            return false;
-
-        // Shoot a ray from the middle of the screen
-        if (!Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward,
-                             out RaycastHit hit, interactRange, raycastMask))
+        // The shared ray from the middle of the screen
+        if (!LookRaycast.TryGetHit(playerCamera, interactRange, out RaycastHit hit))
             return false;
 
         bool isOpenable = hit.collider.GetComponentInParent<Openable>() != null;

@@ -28,7 +28,6 @@ public class DoorInteractor : MonoBehaviour
     private InputAction interactAction;
     private float messageHideTime;
     private bool blockedLastFrame;
-    private int raycastMask;
 
     void Start()
     {
@@ -36,8 +35,6 @@ public class DoorInteractor : MonoBehaviour
         messageText.text = "";
 
         interactAction = InputSystem.actions.FindAction("Player/Interact");
-
-        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
 
         if (inventory == null)
             Debug.LogWarning("Geen Inventory gekoppeld aan DoorInteractor!");
@@ -60,7 +57,14 @@ public class DoorInteractor : MonoBehaviour
             return;
         }
         
-        AccuseDoor accuseDoor = FindLookedAtAccuseDoor();
+        // one ray for both kinds of door
+        if (!LookRaycast.TryGetHit(fpsCam, range, out RaycastHit hit))
+        {
+            promptText.text = "";
+            return;
+        }
+
+        AccuseDoor accuseDoor = hit.collider.GetComponentInParent<AccuseDoor>();
         if (accuseDoor != null)
         {
             promptText.text = accusePrompt.Replace("{0}", InputPrompts.GetDisplayName("Player/Interact"));
@@ -71,9 +75,10 @@ public class DoorInteractor : MonoBehaviour
             return;
         }
 
-        Door door = FindLookedAtDoor();
+        Door door = hit.collider.GetComponentInParent<Door>();
 
-        if (door == null)
+        // only the door itself counts, not the wall around it
+        if (door == null || !hit.transform.IsChildOf(door.hinge))
         {
             promptText.text = "";
             return;
@@ -88,44 +93,6 @@ public class DoorInteractor : MonoBehaviour
         UseDoor(door);
     }
     
-    AccuseDoor FindLookedAtAccuseDoor()
-    {
-        if (fpsCam == null)
-            return null;
-
-        if (!Physics.Raycast(
-                fpsCam.transform.position,
-                fpsCam.transform.forward,
-                out RaycastHit hit,
-                range,
-                raycastMask))
-            return null;
-
-        return hit.collider.GetComponentInParent<AccuseDoor>();
-    }
-
-    Door FindLookedAtDoor()
-    {
-        if (fpsCam == null)
-            return null;
-
-        if (!Physics.Raycast(
-                fpsCam.transform.position,
-                fpsCam.transform.forward,
-                out RaycastHit hit,
-                range,
-                raycastMask))
-            return null;
-
-        Door door = hit.collider.GetComponentInParent<Door>();
-
-        // only the door itself counts, not the wall around it
-        if (door == null || !hit.transform.IsChildOf(door.hinge))
-            return null;
-
-        return door;
-    }
-
     void UseDoor(Door door)
     {
         if (door.IsLocked)
