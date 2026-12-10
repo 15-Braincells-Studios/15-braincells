@@ -96,13 +96,16 @@ public class ClueEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private void SetRowAlpha(float alpha)
     {
-        if (rowImage == null)
-            rowImage = GetComponent<Image>();
+        if (button == null)
+            button = GetComponent<Button>();
 
-        if (rowImage == null) return;
+        if (button == null) return;
 
-        Color color = rowImage.color;
+        Image buttonImage = button.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
         color.a = alpha;
-        rowImage.color = color;
+        buttonImage.color = color;
     }
 }
