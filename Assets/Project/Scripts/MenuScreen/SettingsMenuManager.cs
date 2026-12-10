@@ -28,6 +28,7 @@ public class SettingsMenuManager : MonoBehaviour
 
     [SerializeField] private TMP_Dropdown resolutionDropdown;
     [SerializeField] private TMP_Dropdown qualityDropdown;
+    [SerializeField] private Toggle performanceStatsToggle;
 
     [Header("Gameplay Settings")] [SerializeField]
     private Slider cameraSensitivitySlider;
@@ -53,6 +54,7 @@ public class SettingsMenuManager : MonoBehaviour
     [SerializeField] private TMP_Text ResolutionText;
     [SerializeField] private TMP_Text QualityText;
     [SerializeField] private TMP_Text fovText;
+    [SerializeField] private TMP_Text performanceStatsText;
 
     [SerializeField] private TMP_Text camerasensitivityText;
     [SerializeField] private TMP_Text languageText;
@@ -74,6 +76,25 @@ public class SettingsMenuManager : MonoBehaviour
     
     private CameraSettings cameraSettings;
     
+    private void Awake()
+    {
+        // Done first and on its own, so an error elsewhere in the settings setup can't block it.
+        SetupPerformanceStatsToggle();
+    }
+
+    private void SetupPerformanceStatsToggle()
+    {
+        if (performanceStatsToggle == null)
+        {
+            Debug.LogWarning("[PerformanceStats] No toggle assigned on " + name);
+            return;
+        }
+
+        performanceStatsToggle.SetIsOnWithoutNotify(PerformanceStatsOverlay.IsEnabled);
+        performanceStatsToggle.onValueChanged.RemoveListener(SetShowPerformanceStats);
+        performanceStatsToggle.onValueChanged.AddListener(SetShowPerformanceStats);
+    }
+
     private void Start()
     {
         Localization.OnLanguageChanged += UpdateAllText;
@@ -287,6 +308,11 @@ public class SettingsMenuManager : MonoBehaviour
         PlayerPrefs.SetInt("Quality", index);
     }
 
+    public void SetShowPerformanceStats(bool show)
+    {
+        PerformanceStatsOverlay.SetEnabled(show);
+    }
+
     // GAMEPLAY SETTINGS
 
     public void SetCameraSensitivity(float value)
@@ -427,5 +453,8 @@ public class SettingsMenuManager : MonoBehaviour
         
         subtitleText.text = Localization.Get("subtitle_text");
         subtitleBackgroundOpacityText.text = Localization.Get("background_opacity_text");
+
+        if (performanceStatsText != null)
+            performanceStatsText.text = Localization.Get("show_performance_stats");
     }
 }
