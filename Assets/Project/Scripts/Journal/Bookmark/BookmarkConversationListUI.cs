@@ -1,6 +1,8 @@
 using Project.Scripts.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class BookmarkConversationListUI : MonoBehaviour
 {
@@ -118,5 +120,27 @@ public class BookmarkConversationListUI : MonoBehaviour
             rightPageConversation.SetActive(false);
             selectedPersonID = null;
         }
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetButtonAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetButtonAlpha(0f);
+    }
+
+    private void SetButtonAlpha(float alpha)
+    {
+        Button button = conversationsCategoryButton.GetComponent<Button>();
+        if (button == null) return;
+
+        Image buttonImage = button.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
+        color.a = alpha;
+        buttonImage.color = color;
     }
 }

@@ -1,8 +1,9 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class BookmarkClueEntryUI : MonoBehaviour
+public class BookmarkClueEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public TMP_Text clueNameText;
     public Button button;
@@ -64,5 +65,25 @@ public class BookmarkClueEntryUI : MonoBehaviour
         bool isBookmarked = bookmarkManager.bookmarkedClues.Contains(clueData);
 
         buttonImage.color = isBookmarked ? Color.yellow : Color.black;
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+    private void SetRowAlpha(float alpha)
+    {
+        if (button == null) return;
+
+        Image buttonImage = button.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
+        color.a = alpha;
+        buttonImage.color = color;
     }
 }

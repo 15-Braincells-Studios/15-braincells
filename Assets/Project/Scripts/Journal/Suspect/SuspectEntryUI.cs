@@ -3,7 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
-public class SuspectEntryUI : MonoBehaviour
+using UnityEngine.EventSystems;
+
+public class SuspectEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private Button entryButton;
     [SerializeField] private TMP_Text nameText;
@@ -38,6 +40,26 @@ public class SuspectEntryUI : MonoBehaviour
             portraitImage.color = show ? Color.white : emptyPortraitColor;
             portraitImage.preserveAspect = true;
         }
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+    private void SetRowAlpha(float alpha)
+    {
+        if (entryButton == null) return;
+
+        Image buttonImage = entryButton.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
+        color.a = alpha;
+        buttonImage.color = color;
     }
 
 }

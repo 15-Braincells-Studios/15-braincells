@@ -1,8 +1,9 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class BookmarkClueListUI : MonoBehaviour
+public class BookmarkClueListUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public GameObject bookmarkCluePrefab;
     public Transform bookmarkClueList;
@@ -142,5 +143,27 @@ public class BookmarkClueListUI : MonoBehaviour
             if (entry != null)
                 entry.SetEvidenceMark(evidence != null && evidence.IsSelected(entry.Clue));
         }
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetButtonAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetButtonAlpha(0f);
+    }
+
+    private void SetButtonAlpha(float alpha)
+    {
+        Button button = cluesCategoryButton.GetComponent<Button>();
+        if (button == null) return;
+
+        Image buttonImage = button.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
+        color.a = alpha;
+        buttonImage.color = color;
     }
 }

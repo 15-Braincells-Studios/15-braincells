@@ -1,8 +1,9 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class BookmarkConversationEntryUI : MonoBehaviour
+public class BookmarkConversationEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public TMP_Text personNameText;
     public Button button;
@@ -45,5 +46,25 @@ public class BookmarkConversationEntryUI : MonoBehaviour
 
         Image buttonImage = bookmarkButton.GetComponent<Image>();
         buttonImage.color = isBookmarked ? Color.yellow : Color.black;
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+    private void SetRowAlpha(float alpha)
+    {
+        if (button == null) return;
+
+        Image buttonImage = button.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
+        color.a = alpha;
+        buttonImage.color = color;
     }
 }
