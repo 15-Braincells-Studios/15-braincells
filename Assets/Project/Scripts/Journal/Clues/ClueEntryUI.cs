@@ -1,8 +1,8 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
-
-public class ClueEntryUI : MonoBehaviour
+public class ClueEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public TMP_Text clueNameText;
     public Button button;
@@ -83,5 +83,26 @@ public class ClueEntryUI : MonoBehaviour
 
         Image buttonImage = bookmarkButton.GetComponent<Image>();
         buttonImage.color = isBookmarked ? Color.yellow : Color.white;
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+
+    private void SetRowAlpha(float alpha)
+    {
+        if (rowImage == null)
+            rowImage = GetComponent<Image>();
+
+        if (rowImage == null) return;
+
+        Color color = rowImage.color;
+        color.a = alpha;
+        rowImage.color = color;
     }
 }
