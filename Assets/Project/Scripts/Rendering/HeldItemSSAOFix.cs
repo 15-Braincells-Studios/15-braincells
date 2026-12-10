@@ -13,6 +13,7 @@ public class HeldItemSSAOFix : ScriptableRendererFeature
     class DisableSSAOPass : ScriptableRenderPass
     {
         static readonly GlobalKeyword ssaoKeyword = GlobalKeyword.Create(ShaderKeywordStrings.ScreenSpaceOcclusion);
+        static readonly int ssaoParamID = Shader.PropertyToID("_AmbientOcclusionParam");
 
         class PassData { }
 
@@ -31,6 +32,11 @@ public class HeldItemSSAOFix : ScriptableRendererFeature
                 builder.SetRenderFunc((PassData _, UnsafeGraphContext ctx) =>
                 {
                     ctx.cmd.SetKeyword(ssaoKeyword, false);
+                    // In builds URP strips the SSAO-off shader variants (SSAO is on in every renderer and
+                    // "Strip Unused Variants" is enabled), so the keyword alone does nothing there.
+                    // With x = 0 the Lit shader computes ssao = saturate(sample + 1) = 1: no occlusion,
+                    // even in the SSAO-on variant. The SSAO pass sets this again every frame.
+                    ctx.cmd.SetGlobalVector(ssaoParamID, Vector4.zero);
                 });
             }
         }
