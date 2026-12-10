@@ -30,6 +30,11 @@ Shader "15Braincells/StylizedFlame"
         _FlameIntensity ("Intensity", Float) = 1
         _FlickerSpeed ("Flicker Speed", Float) = 3
         _FlickerAmount ("Flicker Amount", Range(0, 0.5)) = 0.1
+
+        [Header(Orientation)]
+        // off: the flame always stands straight up in the world (torches, candles on tables)
+        // on: the flame follows the object's own up axis, e.g. a candle held in the hand that tilts
+        [ToggleUI] _AlignToObject ("Align To Object Up", Float) = 0
     }
 
     SubShader
@@ -77,6 +82,7 @@ Shader "15Braincells/StylizedFlame"
                 half _FlameIntensity;
                 float _FlickerSpeed;
                 half _FlickerAmount;
+                half _AlignToObject;
             CBUFFER_END
 
             struct Attributes
@@ -132,19 +138,25 @@ Shader "15Braincells/StylizedFlame"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
 
-                // turn the quad towards the camera, but keep it standing upright
+                // turn the quad towards the camera, but only around its up axis so it keeps standing upright
                 float3 center = TransformObjectToWorld(float3(0, 0, 0));
-                float scaleX = length(float3(UNITY_MATRIX_M._m00, UNITY_MATRIX_M._m10, UNITY_MATRIX_M._m20));
-                float scaleY = length(float3(UNITY_MATRIX_M._m01, UNITY_MATRIX_M._m11, UNITY_MATRIX_M._m21));
+                float3 axisX = float3(UNITY_MATRIX_M._m00, UNITY_MATRIX_M._m10, UNITY_MATRIX_M._m20);
+                float3 axisY = float3(UNITY_MATRIX_M._m01, UNITY_MATRIX_M._m11, UNITY_MATRIX_M._m21);
+                float scaleX = length(axisX);
+                float scaleY = length(axisY);
+
+                // world up, or the object's own up axis when the flame should tilt with its candle
+                float3 up = _AlignToObject > 0.5 ? axisY / max(scaleY, 1e-6) : float3(0, 1, 0);
 
                 float3 toCamera = _WorldSpaceCameraPos - center;
-                toCamera.y = 0;
-                toCamera = dot(toCamera, toCamera) > 1e-6 ? normalize(toCamera) : float3(0, 0, 1);
-                float3 right = normalize(cross(float3(0, 1, 0), toCamera));
+                toCamera -= up * dot(toCamera, up);
+                float3 right = dot(toCamera, toCamera) > 1e-6
+                    ? normalize(cross(up, toCamera))
+                    : axisX / max(scaleX, 1e-6); // camera exactly above/below: keep the quad's own facing
 
                 float3 positionWS = center
                     + right * input.positionOS.x * scaleX
-                    + float3(0, 1, 0) * input.positionOS.y * scaleY;
+                    + up * input.positionOS.y * scaleY;
 
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.uv = input.uv;

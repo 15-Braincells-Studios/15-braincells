@@ -29,9 +29,13 @@ public class JournalTabs : MonoBehaviour
     [SerializeField] private GameObject bookmarksButton;
     [SerializeField] private GameObject suspectsButton;
     [Header("Tab Positions")]
-    public float normalX = -790;
-    public float activeX = -920;
-
+    public float normalX = -760;
+    public float objectiveX = -920;
+    public float conversationX = -920;
+    public float evidenceX = -920;
+    public float suspectsX = -920;
+    public float bookmarksX = -920;
+    public float inventoryX = -920;
     [Header("Choosing evidence")]
     [Tooltip("How visible the tabs that can't be used are while evidence is chosen (0 = hidden, 1 = normal).")]
     [Range(0f, 1f)] public float lockedTabAlpha = 0.35f;
@@ -134,16 +138,24 @@ public class JournalTabs : MonoBehaviour
             suspectsTabImage
         };
 
+        float[] activePositions =
+        {
+            objectiveX,
+            inventoryX,
+            evidenceX,
+            conversationX,
+            bookmarksX,
+            suspectsX
+        };
+
         foreach (Image tab in tabs)
         {
+            int index = System.Array.IndexOf(tabs, tab);
+
             if (tab == selectedTab)
-            {
-                SetTabPosition(tab, activeX);
-            }
+                SetTabPosition(tab, activePositions[index]);
             else
-            {
                 SetTabPosition(tab, normalX);
-            }
         }
     }
 
@@ -157,12 +169,24 @@ public class JournalTabs : MonoBehaviour
 
     void TabHoverEnter(Image tab)
     {
-        SetTabPosition(tab, activeX);
+        SetTabPosition(tab, GetActiveX(tab));
     }
 
     void TabHoverExit(Image tab)
     {
-        SetTabPosition(tab, tab == selectedTab ? activeX : normalX);
+        SetTabPosition(tab, tab == selectedTab ? GetActiveX(tab) : normalX);
+    }
+
+    float GetActiveX(Image tab)
+    {
+        if (tab == objectiveTabImage) return objectiveX;
+        if (tab == inventoryTabImage) return inventoryX;
+        if (tab == cluesTabImage) return evidenceX;
+        if (tab == conversationTabImage) return conversationX;
+        if (tab == bookmarksTabImage) return bookmarksX;
+        if (tab == suspectsTabImage) return suspectsX;
+
+        return normalX;
     }
 
     public void ObjectiveHoverEnter(BaseEventData data) => TabHoverEnter(objectiveTabImage);

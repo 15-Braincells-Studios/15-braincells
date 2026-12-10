@@ -34,11 +34,21 @@ public class PlayerMovement : MonoBehaviour
     [Header("Looking")]
     [SerializeField] private Transform playerCamera;
     [SerializeField] private float mouseSensitivity = 0.1f;
+    [SerializeField] private float gamepadSensitivity = 150f;
+    private const string SensitivityKey = "LookSensitivity";
+    public float SensitivityMultiplier { get; private set; } = 1f;
+
+    public void SetSensitivityMultiplier(float value)
+    {
+        SensitivityMultiplier = value;
+        PlayerPrefs.SetFloat(SensitivityKey, value);
+    }
+    
     private InputAction lookAction;
     private float xRotation;
 
     [Header("Crouching (visual only)")]
-    [SerializeField] private float standingCameraY = 0.8f;
+    private float standingCameraY; // taken from the camera's Transform when the game starts
     [SerializeField] private float crouchCameraOffset = 0.6f;
     [SerializeField] private float crouchSpeed = 2f;
     [SerializeField] private float crouchTransitionSpeed = 10f;
@@ -49,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        SensitivityMultiplier = PlayerPrefs.GetFloat(SensitivityKey, 1f);
         controller = GetComponent<CharacterController>();
 
         if (playerCamera == null) Debug.LogError("Player camera not found");
@@ -60,13 +71,8 @@ public class PlayerMovement : MonoBehaviour
         lookAction = InputSystem.actions.FindAction("Look");
         crouchAction = InputSystem.actions.FindAction("Crouch");
 
-        // Put the camera at the standing height right away
-        if (playerCamera != null)
-        {
-            Vector3 startPos = playerCamera.localPosition;
-            startPos.y = standingCameraY;
-            playerCamera.localPosition = startPos;
-        }
+        // Use the camera's own height from the Inspector as the standing height
+        if (playerCamera != null) standingCameraY = playerCamera.localPosition.y;
 
         // Make sure the player does not speed up from 0
         currentSpeed = baseSpeed;
@@ -126,11 +132,15 @@ public class PlayerMovement : MonoBehaviour
         // Mouse look
         Vector2 lookDelta = lookAction.ReadValue<Vector2>();
 
-        xRotation -= lookDelta.y * mouseSensitivity;
+        bool usingGamepad = lookAction.activeControl != null && lookAction.activeControl.device is Gamepad;
+        // float sensitivity = usingGamepad ? gamepadSensitivity * Time.deltaTime : mouseSensitivity;
+        float sensitivity = (usingGamepad ? gamepadSensitivity * Time.deltaTime : mouseSensitivity) * SensitivityMultiplier;
+
+        xRotation -= lookDelta.y * sensitivity;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-        
+
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        transform.Rotate(Vector3.up * (lookDelta.x * mouseSensitivity));
+        transform.Rotate(Vector3.up * (lookDelta.x * sensitivity));
 
         // Crouch toggle (only moves the camera, hitbox stays the same)
         if (crouchAction != null && crouchAction.WasPressedThisFrame()) isCrouching = !isCrouching;

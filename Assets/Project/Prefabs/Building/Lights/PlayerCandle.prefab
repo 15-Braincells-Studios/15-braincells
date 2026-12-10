@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3765789816679230381}
   - component: {fileID: 1466793762214065074}
   - component: {fileID: 768507389879164526}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: CandleLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,7 +157,7 @@ GameObject:
   - component: {fileID: 4112493510158679632}
   - component: {fileID: 163180679211250484}
   - component: {fileID: 4589195076881356995}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: CandleLight (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,7 +284,7 @@ GameObject:
   - component: {fileID: 6182081998328676162}
   - component: {fileID: 8158839287731516608}
   - component: {fileID: 6353955924647293143}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Flame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -339,7 +339,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c1adf736dafae204ebc30490d4831463, type: 2}
+  - {fileID: 2100000, guid: 1bf1d72747c54b3b96d771a3fbecd990, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -417,11 +417,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2693843516631538779, guid: 6e3c509c67ec368489205ef2b68b118a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6e3c509c67ec368489205ef2b68b118a, type: 3}
       propertyPath: m_Name
       value: PlayerCandle
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6e3c509c67ec368489205ef2b68b118a, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7071182760956848314, guid: 6e3c509c67ec368489205ef2b68b118a, type: 3}
       propertyPath: m_RenderingLayerMask
@@ -429,7 +433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8513859187771203891, guid: 6e3c509c67ec368489205ef2b68b118a, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

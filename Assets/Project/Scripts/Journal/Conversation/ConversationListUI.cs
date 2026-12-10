@@ -9,6 +9,7 @@ public class ConversationListUI : MonoBehaviour
     public Dictionary<string, List<string>> conversations =
         new Dictionary<string, List<string>>();
     public GameObject bookmarkIcon;
+    public GameObject noConversationText;
     // Every line heard, as a clue, so it can be handed in as evidence on the accuse screen.
     // Not shown on the clue page. Not saved by Unity.
     public List<ClueData> ConversationClues { get; } = new List<ClueData>();
@@ -57,6 +58,7 @@ public class ConversationListUI : MonoBehaviour
             return;
 
         people.Add(personID);
+        noConversationText.SetActive(false);
         bookmarkIcon.SetActive(true);
         if (!conversations.ContainsKey(personID))
         {

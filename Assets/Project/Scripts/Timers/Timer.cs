@@ -8,7 +8,6 @@ public class Timer : MonoBehaviour
     public float time;
     public static float finalTime;
     [SerializeField] private TextMeshProUGUI timerText;
-    [SerializeField] private GameObject gameoverScreen;
     [SerializeField] private float timeLimit = 15f;
     [SerializeField] private MonoBehaviour playerMovement;
     public bool running = true;
@@ -16,7 +15,6 @@ public class Timer : MonoBehaviour
     private void Start()
     {
         Time.timeScale = 1f;
-        gameoverScreen.SetActive(false);
     }
     // Update is called once per frame
     private void Update()
@@ -50,9 +48,6 @@ public class Timer : MonoBehaviour
 
         if (playerMovement != null)
             playerMovement.enabled = false;
-
-        gameoverScreen.SetActive(true);
-
         Time.timeScale = 0f;
     }
     public void RestartLevel()

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 819478822127163281}
   - component: {fileID: 3765789816679230381}
   - component: {fileID: 1466793762214065074}
+  - component: {fileID: 8633230639703690887}
   m_Layer: 0
   m_Name: CandleLight
   m_TagString: Untagged
@@ -127,6 +128,19 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &8633230639703690887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055217777113894170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d3eeb77dfb8fd049a2fbbf37a771cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DistanceCulledLight
+  cullDistance: 15
 --- !u!1 &7591465453013357601
 GameObject:
   m_ObjectHideFlags: 0
