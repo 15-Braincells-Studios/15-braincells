@@ -199,7 +199,7 @@ public class PauseMenuManager : MonoBehaviour
     public void ConfirmQuit()
     {
 	    Time.timeScale = 1f;
-	    SceneManager.LoadScene("MainMenuScene");
+	    SceneLoader.Load("MainMenuScene");
     }
 
 	public void BackFromSettings()

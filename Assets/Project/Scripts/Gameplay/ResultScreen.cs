@@ -1,7 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using Project.Scripts.Core;
 
 public class ResultScreen : MonoBehaviour
 {
@@ -88,6 +88,6 @@ public class ResultScreen : MonoBehaviour
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;   // AccuseManager sets this to 0 when the result shows
-        SceneManager.LoadScene(mainMenuScene);
+        SceneLoader.Load(mainMenuScene);
     }
 }
