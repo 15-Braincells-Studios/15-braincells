@@ -150,8 +150,7 @@ public class MainMenuManager : MonoBehaviour
         }
 
         Debug.Log("Starting investigation Day " + currentDay);
-        SceneManager.LoadScene(gameSceneName);
-        Debug.Log("it should load scene");
+        LoadingScreenManager.Load(gameSceneName);
     }
 
     // TESTING LEVELS
@@ -176,7 +175,7 @@ public class MainMenuManager : MonoBehaviour
         SelectedCase.Fixed(testLevelCases[index]);
 
         Debug.Log($"Starting test level {index + 1} ({testLevelCases[index].name})");
-        SceneManager.LoadScene(gameSceneName);
+        LoadingScreenManager.Load(gameSceneName);
     }
 
     // SETTINGS MENU
