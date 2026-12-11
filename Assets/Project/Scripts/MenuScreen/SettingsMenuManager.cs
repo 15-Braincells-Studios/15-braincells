@@ -99,18 +99,28 @@ public class SettingsMenuManager : MonoBehaviour
     {
         // Is null in the main menu (no player there); that's fine, we just save the value
         cameraSettings = FindFirstObjectByType<CameraSettings>();
-        
+
+        // Changing minValue/maxValue clamps the slider's value and fires onValueChanged.
+        // The slider also calls UpdateFOV from the inspector, so without this guard the clamp
+        // (0 -> minFOV) would save that FOV over the player's own setting.
+        configuringFov = true;
         fovSlider.minValue = minFOV;
         fovSlider.maxValue = maxFOV;
         fovSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat("FOV", 70f));
+        configuringFov = false;
 
         fovSlider.onValueChanged.RemoveListener(UpdateFOV);
         fovSlider.onValueChanged.AddListener(UpdateFOV);
     }
 
+    private bool configuringFov;
+
     //update the fov slider and adjust it in realtime
     public void UpdateFOV(float value)
     {
+        if (configuringFov)
+            return;
+
         PlayerPrefs.SetFloat("FOV", value);
             PlayerPrefs.Save();
         
