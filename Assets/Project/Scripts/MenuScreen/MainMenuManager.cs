@@ -175,7 +175,8 @@ public class MainMenuManager : MonoBehaviour
         SelectedCase.Fixed(testLevelCases[index]);
 
         Debug.Log($"Starting test level {index + 1} ({testLevelCases[index].name})");
-        LoadingScreenManager.Load(gameSceneName);
+        // LoadingScreenManager.Load(gameSceneName);
+        SceneManager.LoadScene("A MapScene");
     }
 
     // SETTINGS MENU
