@@ -68,12 +68,9 @@ public class ItemInspector : MonoBehaviour
     private InputAction scrollAction;
     private InputAction pointAction;
     private InputAction clickAction;
-    private int raycastMask;
 
     void Start()
     {
-        raycastMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
-
         promptText.SetActive(false);
         inspectPanel.SetActive(false);
         foundText.text = "";
@@ -204,15 +201,7 @@ public class ItemInspector : MonoBehaviour
 
     GameObject FindLookedAtTarget()
     {
-        if (fpsCam == null)
-            return null;
-
-        if (!Physics.Raycast(
-                fpsCam.transform.position,
-                fpsCam.transform.forward,
-                out RaycastHit hit,
-                range,
-                raycastMask))
+        if (!LookRaycast.TryGetHit(fpsCam, range, out RaycastHit hit))
             return null;
 
         Transform target = hit.transform;

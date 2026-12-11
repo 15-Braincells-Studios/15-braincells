@@ -17,6 +17,11 @@ public class Hinge : Openable
         Quaternion target = IsOpen ? closedRotation * Quaternion.Euler(openAngles) : closedRotation;
         transform.localRotation = Quaternion.RotateTowards(transform.localRotation, target, openSpeed * Time.deltaTime);
 
-        if (!IsOpen && transform.localRotation == closedRotation) ReachedClosed();
+        if (transform.localRotation != target) return; // still swinging
+
+        if (!IsOpen) ReachedClosed();
+
+        // in place: stop running Update until the next Toggle
+        enabled = false;
     }
 }

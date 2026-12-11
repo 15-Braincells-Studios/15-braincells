@@ -16,6 +16,9 @@ public abstract class Openable : MonoBehaviour
     {
         IsOpen = !IsOpen;
 
+        // wake up Update so the part starts moving; it switches itself off again once it's there
+        enabled = true;
+
         if (IsOpen)
         {
             closeSoundPending = false;
