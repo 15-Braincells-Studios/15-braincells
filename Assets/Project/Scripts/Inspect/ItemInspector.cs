@@ -42,6 +42,13 @@ public class ItemInspector : MonoBehaviour
     public Inventory inventory;
     [Tooltip("Journal clues. Empty: found in the scene.")]
     public ClueManager clueManager;
+    
+    public GameObject hintText;
+    public GameObject notePanel;
+    public Button plainTextButton;
+    public TMP_Text plainTextButtonLabel;
+    public TMP_Text plainText;
+    private string currentNoteText = "";
 
     private GameObject inspectCopy;
     private bool canRotate = true;
@@ -74,6 +81,8 @@ public class ItemInspector : MonoBehaviour
         promptText.SetActive(false);
         inspectPanel.SetActive(false);
         foundText.text = "";
+        if (plainTextButton != null)
+            plainTextButton.onClick.AddListener(TogglePlainText);
         if (noteText != null)
             noteText.gameObject.SetActive(false);
 
@@ -142,8 +151,11 @@ public class ItemInspector : MonoBehaviour
         OpenInspect(target, item != null ? item.itemName : note.InspectTitle, note);
 
         // reading a generated note, letter or object puts it in the journal
-        if (note != null)
-            AddToJournal(note.ToClueData());
+        bool hasText = note != null && note.ReadText != "";
+        currentNoteText = hasText ? note.ReadText : "";
+        if (noteText != null)
+            noteText.text = hasText ? note.ReadText : "";
+        SetNoteMode(hasText);
 
         // DEMO ONLY: an item of the presentation case (like the toxin vial) becomes evidence when inspected
         AddPresentationItem(target);
@@ -479,11 +491,33 @@ public class ItemInspector : MonoBehaviour
         if (noteText != null && !visible)
             noteText.gameObject.SetActive(false);
     }
-
+    
+    void SetNoteMode(bool showNote)
+    {
+        if (notePanel != null) notePanel.SetActive(showNote);
+        if (noteText != null) noteText.gameObject.SetActive(showNote);
+        if (hintText != null) hintText.SetActive(!showNote);
+        if (plainTextButton != null) plainTextButton.gameObject.SetActive(showNote);
+        if (plainText != null) plainText.gameObject.SetActive(false);
+        if (plainTextButtonLabel != null) plainTextButtonLabel.text = "View as plain text";
+    }
+    
+    public void TogglePlainText()
+    {
+        Debug.Log("Plain text knop geklikt");
+        bool show = !plainText.gameObject.activeSelf;
+        plainText.text = currentNoteText;
+        plainText.gameObject.SetActive(show);
+        if (plainTextButtonLabel != null)
+            plainTextButtonLabel.text = show ? "Hide plain text" : "View as plain text";
+    }
+    
     // Called by Interact here, or by PauseMenuManager when Escape is pressed
     public void CloseInspect()
     {
-        if (!IsOpen) return;
+        if (noteText != null)
+            noteText.text = "";
+        SetNoteMode(false);
 
         SetHovered(null, null);
         foundText.text = "";
