@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using System;
 using UnityEngine.EventSystems;
 
-public class SuspectEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SuspectEntryUI : MonoBehaviour
 {
     [SerializeField] private Button entryButton;
     [SerializeField] private TMP_Text nameText;
@@ -15,7 +15,7 @@ public class SuspectEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private Sprite portrait;
     private Color emptyPortraitColor;
     public string CharacterId => characterId;
-
+    
     public void Setup(SuspectData suspect, Sprite portrait, Action<SuspectData> onSelected)
     {
         characterId = suspect.character_id;
@@ -41,25 +41,4 @@ public class SuspectEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             portraitImage.preserveAspect = true;
         }
     }
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        SetRowAlpha(1f);
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        SetRowAlpha(0f);
-    }
-    private void SetRowAlpha(float alpha)
-    {
-        if (entryButton == null) return;
-
-        Image buttonImage = entryButton.targetGraphic as Image;
-        if (buttonImage == null) return;
-
-        Color color = buttonImage.color;
-        color.a = alpha;
-        buttonImage.color = color;
-    }
-
 }
