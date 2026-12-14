@@ -56,7 +56,7 @@ public class JournalUI : MonoBehaviour
 
         if (playerMovement != null)
             playerMovement.enabled = true;
-        SetOpen(true);
+        SetOpen(false);
     }
 
     void Update()
@@ -175,6 +175,17 @@ public class JournalUI : MonoBehaviour
         IsOpen = open;
 
         journal.SetActive(open);
+
+        if (open)
+        {
+            if (tabs == null)
+                tabs = FindFirstObjectByType<JournalTabs>(FindObjectsInactive.Include);
+
+            if (tabs != null)
+                tabs.SelectCurrentTab();
+            else
+                Debug.LogWarning("JournalUI: JournalTabs not found.");
+        }
 
         if (userFeedback != null)
         {
