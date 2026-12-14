@@ -17,13 +17,13 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: a9cae61f36dd8a741b53dfd0d11f00a2
-    name: MyExposedParam 2
+    name: Dialogue
   - guid: 67c96fcb848697b4c951bb97a8ee3cc3
-    name: MyExposedParam 3
+    name: MasterV
   - guid: 581c076bb970bdf48908ae9c3572f4fa
-    name: MyExposedParam 1
+    name: Music
   - guid: 437fed06dbe94c449bc937baa7934d04
-    name: MyExposedParam
+    name: SFX
   m_AudioMixerGroupViews:
   - guids:
     - a663ccbb07efb5448aa715f29a75e64e
@@ -78,7 +78,8 @@ AudioMixerSnapshotController:
   m_Name: Snapshot
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: e295ce503a7579e48b38827070298cec
-  m_FloatValues: {}
+  m_FloatValues:
+    67c96fcb848697b4c951bb97a8ee3cc3: 0.13552584
   m_TransitionOverrides: {}
 --- !u!244 &291471564829207040
 AudioMixerEffectController:

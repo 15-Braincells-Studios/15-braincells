@@ -37,6 +37,8 @@ public class PauseMenuManager : MonoBehaviour
     
     [SerializeField] private JournalAudio journalAudio;
 
+	[SerializeField] private FootstepAudio footstepAudio;
+
     private string mainMenuScene;
     // static so other systems (like tutorial popups) can check it without a reference
     public static bool IsPaused { get; private set; }
@@ -140,6 +142,7 @@ public class PauseMenuManager : MonoBehaviour
         quitConfirmationPanel.SetActive(false);
         PlayerHud.Hide(this);
         journalAudio.PlayJournalOpen();
+		footstepAudio.SetFootstepsEnabled(false);
     }
 
     // RESUME GAME
@@ -158,6 +161,7 @@ public class PauseMenuManager : MonoBehaviour
 		settingsPanel.SetActive(false);
         quitConfirmationPanel.SetActive(false);
         PlayerHud.Show(this);
+		footstepAudio.SetFootstepsEnabled(true);
     }
 
     public void ShowSettings()
