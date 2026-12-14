@@ -75,12 +75,6 @@ public class JournalTabs : MonoBehaviour
         if (selectedTab == null)
             OpenObjective();
     }
-    private void OnEnable()
-    {
-        if (selectedTab == null)
-            OpenObjective();
-    }
-
     public void OpenObjective()
     {
         CloseAllTabs();
