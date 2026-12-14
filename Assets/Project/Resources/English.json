@@ -58,7 +58,38 @@
     {"group": "guard", "key": "guard_1_line_2", "value": "Fine, you may pass.", "isClue": true},
     
     {"group": "item", "key": "rusty_key", "value": "Rusty Key", "description": "An old rusty key.", "isClue": true},
-    {"group": "item", "key": "secret_letter", "value": "Secret Letter", "description": "A suspicious letter.", "isClue": true}
+    {"group": "item", "key": "secret_letter", "value": "Secret Letter", "description": "A suspicious letter.", "isClue": true},
+
+    {"group": "Report", "key": "report_letterhead", "value": "Royal Intelligence\n<size=65%>Confidential</size>"},
+
+    {"group": "Accuse Screen", "key": "accuse_addressee", "value": "To the Mistress of Whispers"},
+    {"group": "Accuse Screen", "key": "accuse_intro", "value": "I write to report my findings of the investigation into the suspected assassination attempt at the royal court"},
+    {"group": "Accuse Screen", "key": "accuse_target", "value": "Intended Target"},
+    {"group": "Accuse Screen", "key": "accuse_culprit", "value": "Suspected Culprit"},
+    {"group": "Accuse Screen", "key": "accuse_select_character", "value": "{ Select Character }"},
+    {"group": "Accuse Screen", "key": "accuse_pick_target", "value": "Select as target"},
+    {"group": "Accuse Screen", "key": "accuse_pick_culprit", "value": "Select as culprit"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_intro", "value": "The evidence I have gathered is the following:"},
+    {"group": "Accuse Screen", "key": "accuse_supporting_evidence", "value": "Supporting Evidence"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_counter", "value": "Selected journal entries  [{0}/{1}]", "description": "{0} = how many are selected, {1} = the maximum"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_empty", "value": "{ Select evidence in the journal }"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_submitted", "value": "Submitted evidence:"},
+    {"group": "Accuse Screen", "key": "accuse_closing", "value": "I submit this report for your judgement\nYour obedient servant,"},
+    {"group": "Accuse Screen", "key": "accuse_seal", "value": "Seal & Send"},
+    {"group": "Accuse Screen", "key": "accuse_seal_info", "value": "Once sealed, this report will be delivered to the Mistress of Whispers and your investigation will conclude."},
+    {"group": "Accuse Screen", "key": "accuse_continue", "value": "Continue"},
+    {"group": "Accuse Screen", "key": "accuse_back", "value": "Back to the investigation"},
+
+    {"group": "Result Screen", "key": "result_strong", "value": "Strong Case"},
+    {"group": "Result Screen", "key": "result_weak", "value": "Weak Case"},
+    {"group": "Result Screen", "key": "result_failed", "value": "Failed Case"},
+    {"group": "Result Screen", "key": "result_time", "value": "Time"},
+    {"group": "Result Screen", "key": "result_case_solved", "value": "Case Solved"},
+    {"group": "Result Screen", "key": "result_evidence", "value": "Correct Evidence: {0} × {1}", "description": "{0} = points per evidence, {1} = how many were correct"},
+    {"group": "Result Screen", "key": "result_bonus", "value": "Strong Case Bonus (streak {0})", "description": "{0} = strong cases in a row, this one included"},
+    {"group": "Result Screen", "key": "result_case_points", "value": "Current Case Points"},
+    {"group": "Result Screen", "key": "result_total_points", "value": "Total Points"},
+    {"group": "Result Screen", "key": "result_return", "value": "Return"}
   ],
   "suspects": [
     {

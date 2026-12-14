@@ -74693,6 +74693,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6963376761061210860, guid: 9d2acdaa31462934ba6de436c6c9b346, type: 3}
+      propertyPath: stepDelay
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963376761061210860, guid: 9d2acdaa31462934ba6de436c6c9b346, type: 3}
+      propertyPath: fadeDuration
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963376761061210860, guid: 9d2acdaa31462934ba6de436c6c9b346, type: 3}
+      propertyPath: countDuration
+      value: 0.6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -315296,14 +315308,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Accuse Canvas
       objectReference: {fileID: 0}
-    - target: {fileID: 3082728671841220033, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
-      propertyPath: m_PlaneDistance
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3419384373476289613, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
-      propertyPath: clueManager
-      value: 
-      objectReference: {fileID: 596244748}
     - target: {fileID: 4226576252866972019, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -315392,10 +315396,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1995620503}
-    - target: {fileID: 8123707413032999284, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 9157244423974812021, guid: 2f7d80edc0fce3341a7ef7771dff0ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
