@@ -227,15 +227,5 @@ public class JournalTabs : MonoBehaviour
             OpenObjective();
         else if (selectedTab == objectiveTabImage)
             menuNavigation.SelectButton(objectiveButton);
-        else if (selectedTab == inventoryTabImage)
-            menuNavigation.SelectButton(inventoryButton);
-        else if (selectedTab == cluesTabImage)
-            menuNavigation.SelectButton(cluesButton);
-        else if (selectedTab == conversationTabImage)
-            menuNavigation.SelectButton(conversationButton);
-        else if (selectedTab == bookmarksTabImage)
-            menuNavigation.SelectButton(bookmarksButton);
-        else if (selectedTab == suspectsTabImage)
-            menuNavigation.SelectButton(suspectsButton);
     }
 }
