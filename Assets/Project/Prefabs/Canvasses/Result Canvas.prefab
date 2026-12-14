@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 5209079722327477477}
   - component: {fileID: 5535907071499440929}
   - component: {fileID: 3490185388616442322}
+  - component: {fileID: 6334527038472811905}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -299,6 +300,20 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6334527038472811905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947298646598735056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65a677cf4e4ccaa33560e72a385506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Core.LocalizedText
+  key: result_time
+  actionName: 
 --- !u!1 &1273776044985322178
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,9 +527,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResultScreen
   mainMenuScene: MainMenuScene
   titleText: {fileID: 5559780580604598612}
-  failedTitle: Failed Case
-  weakTitle: Weak Case
-  strongTitle: Strong Case
   timeValue: {fileID: 3462827297377908158}
   caseSolvedValue: {fileID: 982987944943990896}
   evidenceLabel: {fileID: 5412058957414440029}
@@ -524,11 +536,16 @@ MonoBehaviour:
   bonusValue: {fileID: 3803711623835376290}
   caseValue: {fileID: 103845238379488884}
   totalValue: {fileID: 2159859798513846785}
-  evidenceLabelFormat: "Correct Evidence: {0} \xD7 {1}"
-  bonusLabelFormat: Strong Case Bonus (streak {0})
   strongColor: {r: 0.18039216, g: 0.41960785, b: 0.18431373, a: 1}
   weakColor: {r: 0.5411765, g: 0.3529412, b: 0, a: 1}
   failedColor: {r: 0.54509807, g: 0.11764706, b: 0.11764706, a: 1}
+  returnButton: {fileID: 3763682663239008136}
+  fadeDuration: 0.25
+  countDuration: 0.8
+  stepDelay: 0.25
+  popScale: 1.25
+  popDuration: 0.2
+  allowSkip: 1
 --- !u!1 &1893629962021614026
 GameObject:
   m_ObjectHideFlags: 0
@@ -829,6 +846,7 @@ GameObject:
   - component: {fileID: 9046518277872395746}
   - component: {fileID: 6251553386554317987}
   - component: {fileID: 8349100403092151224}
+  - component: {fileID: 2427327133716675874}
   m_Layer: 5
   m_Name: Header
   m_TagString: Untagged
@@ -957,6 +975,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2427327133716675874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2594241614861815256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65a677cf4e4ccaa33560e72a385506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Core.LocalizedText
+  key: report_letterhead
+  actionName: 
 --- !u!1 &3372886041125776158
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,6 +1000,7 @@ GameObject:
   - component: {fileID: 5081406414771293449}
   - component: {fileID: 7957112005613270525}
   - component: {fileID: 339621694044957819}
+  - component: {fileID: 1449475604133350840}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1094,6 +1127,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1449475604133350840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3372886041125776158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65a677cf4e4ccaa33560e72a385506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Core.LocalizedText
+  key: result_return
+  actionName: 
 --- !u!1 &3763682663239008136
 GameObject:
   m_ObjectHideFlags: 0
@@ -1477,6 +1524,7 @@ GameObject:
   - component: {fileID: 7342039363732357822}
   - component: {fileID: 5626654392317695004}
   - component: {fileID: 221659469008960242}
+  - component: {fileID: 9031614310366018465}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1623,6 +1671,20 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &9031614310366018465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3914161080372512635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65a677cf4e4ccaa33560e72a385506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Core.LocalizedText
+  key: result_total_points
+  actionName: 
 --- !u!1 &4309651017613338502
 GameObject:
   m_ObjectHideFlags: 0
@@ -2524,6 +2586,7 @@ GameObject:
   - component: {fileID: 9127897503862256801}
   - component: {fileID: 7546929836699176192}
   - component: {fileID: 7315828581296520248}
+  - component: {fileID: 9011303988712311910}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -2670,6 +2733,20 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &9011303988712311910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7152962776928053917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65a677cf4e4ccaa33560e72a385506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Core.LocalizedText
+  key: result_case_points
+  actionName: 
 --- !u!1 &7273536535050766877
 GameObject:
   m_ObjectHideFlags: 0
@@ -3126,6 +3203,7 @@ GameObject:
   - component: {fileID: 1148944748913561985}
   - component: {fileID: 783349406723702566}
   - component: {fileID: 1391316241930055217}
+  - component: {fileID: 4718868520402783370}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -3272,6 +3350,20 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4718868520402783370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8704392276622769029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a65a677cf4e4ccaa33560e72a385506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Core.LocalizedText
+  key: result_case_solved
+  actionName: 
 --- !u!1 &8741819496210491294
 GameObject:
   m_ObjectHideFlags: 0
