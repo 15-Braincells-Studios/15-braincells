@@ -21,6 +21,11 @@ public class ConversationLineClicker : MonoBehaviour, IPointerClickHandler
 
         clicker.text = conversationText;
         clicker.onLineClicked = lineClicked;
+
+        // Without this the click goes through the text to whatever is behind it and no line is ever clicked.
+        // Set here, not only in the prefab, so a prefab change can't silently break it again.
+        conversationText.raycastTarget = true;
+
         return clicker;
     }
 
