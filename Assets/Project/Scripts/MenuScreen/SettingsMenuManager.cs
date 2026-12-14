@@ -173,7 +173,7 @@ public class SettingsMenuManager : MonoBehaviour
         SetupQualityDropdown();
 
         LoadSettings();
-
+		SetupAudioSliders();
         ShowAudioSettings();
 
         UpdateAllText();
@@ -266,27 +266,35 @@ public class SettingsMenuManager : MonoBehaviour
 
     public void SetMasterVolume(float value)
     {
-        SetMixerVolume("MasterVolume", value);
-        PlayerPrefs.SetFloat("MasterVolume", value);
+        SetMixerVolume("MasterV", value);
+        PlayerPrefs.SetFloat("Master", value);
     }
 
     public void SetMusicVolume(float value)
     {
-        SetMixerVolume("MusicVolume", value);
-        PlayerPrefs.SetFloat("MusicVolume", value);
+        SetMixerVolume("Music", value);
+        PlayerPrefs.SetFloat("Music", value);
     }
 
     public void SetSoundEffectsVolume(float value)
     {
-        SetMixerVolume("SFXVolume", value);
-        PlayerPrefs.SetFloat("SFXVolume", value);
+        SetMixerVolume("SFX", value);
+        PlayerPrefs.SetFloat("SFX", value);
     }
 
     public void SetDialogueVolume(float value)
     {
-        SetMixerVolume("DialogueVolume", value);
-        PlayerPrefs.SetFloat("DialogueVolume", value);
+        SetMixerVolume("Dialogue", value);
+        PlayerPrefs.SetFloat("Dialogue", value);
     }
+
+	private void SetupAudioSliders()
+	{
+    	masterVolumeSlider.onValueChanged.AddListener(SetMasterVolume);
+    	musicVolumeSlider.onValueChanged.AddListener(SetMusicVolume);
+    	soundEffectsSlider.onValueChanged.AddListener(SetSoundEffectsVolume);
+    	dialogueSlider.onValueChanged.AddListener(SetDialogueVolume);
+	}
 
     // GRAPHICS SETTINGS
 
