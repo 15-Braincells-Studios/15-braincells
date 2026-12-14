@@ -1,7 +1,8 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SuspectStatusButton : MonoBehaviour
+public class SuspectStatusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     // Which question this button answers. The accuse screen fills its target/culprit
     // from the one suspect whose button is on the check mark.
@@ -51,5 +52,24 @@ public class SuspectStatusButton : MonoBehaviour
     private void UpdateStatus()
     {
         statusImage.sprite = statusSprites[currentStatus];
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        SetAlpha(1f);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        SetAlpha(0f);
+    }
+
+    private void SetAlpha(float alpha)
+    {
+        Image buttonImage = button.targetGraphic as Image;
+        if (buttonImage == null) return;
+
+        Color color = buttonImage.color;
+        color.a = alpha;
+        buttonImage.color = color;
     }
 }
