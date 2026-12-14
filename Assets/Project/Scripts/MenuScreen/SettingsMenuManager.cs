@@ -28,6 +28,8 @@ public class SettingsMenuManager : MonoBehaviour
 
     [SerializeField] private TMP_Dropdown resolutionDropdown;
     [SerializeField] private TMP_Dropdown qualityDropdown;
+    [SerializeField] private TMP_Dropdown fpsDropdown;
+    [SerializeField] private Toggle performanceStatsToggle;
 
     [Header("Gameplay Settings")] [SerializeField]
     private Slider cameraSensitivitySlider;
@@ -53,6 +55,8 @@ public class SettingsMenuManager : MonoBehaviour
     [SerializeField] private TMP_Text ResolutionText;
     [SerializeField] private TMP_Text QualityText;
     [SerializeField] private TMP_Text fovText;
+    [SerializeField] private TMP_Text performanceStatsText;
+    [SerializeField] private TMP_Text fpsText;
 
     [SerializeField] private TMP_Text camerasensitivityText;
     [SerializeField] private TMP_Text languageText;
@@ -74,6 +78,93 @@ public class SettingsMenuManager : MonoBehaviour
     
     private CameraSettings cameraSettings;
     
+    private void Awake()
+    {
+        // Done first and on its own, so an error elsewhere in the settings setup can't block it.
+        SetupPerformanceStatsToggle();
+        SetupFpsDropdown();
+    }
+
+    // FRAME RATE
+    // Saved as the frame rate itself: 0 = VSync, -1 = unlimited, anything else = cap.
+
+    private const string FpsKey = "FpsLimit";
+    private static readonly int[] FpsOptions = { 0, 30, 60, 120, 144, -1 };
+
+    private static int SavedFps => PlayerPrefs.GetInt(FpsKey, 0);
+
+    // Applies the saved frame rate when the game starts, before any settings panel is opened.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void ApplySavedFps()
+    {
+        ApplyFps(SavedFps);
+    }
+
+    // targetFrameRate is ignored while VSync is on, so VSync is switched off for every option except "VSync".
+    private static void ApplyFps(int fps)
+    {
+        QualitySettings.vSyncCount = fps == 0 ? 1 : 0;
+        Application.targetFrameRate = fps > 0 ? fps : -1;
+    }
+
+    private void SetupFpsDropdown()
+    {
+        if (fpsDropdown == null)
+        {
+            Debug.LogWarning("[FPS] No dropdown assigned on " + name);
+            return;
+        }
+
+        RefreshFpsLabels();
+        fpsDropdown.onValueChanged.RemoveListener(SetFps);
+        fpsDropdown.onValueChanged.AddListener(SetFps);
+    }
+
+    // Rebuilt when the language changes, so "VSync" and "Unlimited" are translated
+    private void RefreshFpsLabels()
+    {
+        if (fpsDropdown == null)
+            return;
+
+        var labels = new System.Collections.Generic.List<string>();
+        foreach (int fps in FpsOptions)
+        {
+            if (fps == 0)
+                labels.Add(Localization.Get("settings_fps_vsync"));
+            else if (fps < 0)
+                labels.Add(Localization.Get("settings_fps_unlimited"));
+            else
+                labels.Add(fps.ToString());
+        }
+
+        fpsDropdown.ClearOptions();
+        fpsDropdown.AddOptions(labels);
+
+        int index = System.Array.IndexOf(FpsOptions, SavedFps);
+        fpsDropdown.SetValueWithoutNotify(index >= 0 ? index : 0);
+        fpsDropdown.RefreshShownValue();
+    }
+
+    public void SetFps(int index)
+    {
+        int fps = FpsOptions[Mathf.Clamp(index, 0, FpsOptions.Length - 1)];
+        ApplyFps(fps);
+        PlayerPrefs.SetInt(FpsKey, fps);
+    }
+
+    private void SetupPerformanceStatsToggle()
+    {
+        if (performanceStatsToggle == null)
+        {
+            Debug.LogWarning("[PerformanceStats] No toggle assigned on " + name);
+            return;
+        }
+
+        performanceStatsToggle.SetIsOnWithoutNotify(PerformanceStatsOverlay.IsEnabled);
+        performanceStatsToggle.onValueChanged.RemoveListener(SetShowPerformanceStats);
+        performanceStatsToggle.onValueChanged.AddListener(SetShowPerformanceStats);
+    }
+
     private void Start()
     {
         Localization.OnLanguageChanged += UpdateAllText;
@@ -293,8 +384,14 @@ public class SettingsMenuManager : MonoBehaviour
     public void SetQuality(int index)
     {
         QualitySettings.SetQualityLevel(index);
+        ApplyFps(SavedFps); // a quality level brings its own VSync setting, which would undo the frame rate choice
 
         PlayerPrefs.SetInt("Quality", index);
+    }
+
+    public void SetShowPerformanceStats(bool show)
+    {
+        PerformanceStatsOverlay.SetEnabled(show);
     }
 
     // GAMEPLAY SETTINGS
@@ -395,6 +492,9 @@ public class SettingsMenuManager : MonoBehaviour
         qualityDropdown.SetValueWithoutNotify(quality);
         QualitySettings.SetQualityLevel(quality);
 
+        // FRAME RATE (after quality, which resets VSync)
+        ApplyFps(SavedFps);
+
         // GAMEPLAY
         float sensitivity = PlayerPrefs.GetFloat(
             "CameraSensitivity",
@@ -437,5 +537,12 @@ public class SettingsMenuManager : MonoBehaviour
         
         subtitleText.text = Localization.Get("subtitle_text");
         subtitleBackgroundOpacityText.text = Localization.Get("background_opacity_text");
+
+        if (performanceStatsText != null)
+            performanceStatsText.text = Localization.Get("show_performance_stats");
+
+        if (fpsText != null)
+            fpsText.text = Localization.Get("settings_fps");
+        RefreshFpsLabels();
     }
 }
