@@ -27,6 +27,10 @@ public class AccuseDoor : MonoBehaviour
     // True once the player has accused, so the door can't be used again
     public bool HasAccused => AnyAccused;
 
+    // How many doors exist right now. When the last one is destroyed (the level unloads)
+    // the case is over, so the next time the level loads the player can accuse again.
+    private static int doorCount;
+
     // Statics survive between play sessions when domain reload is turned off
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -34,10 +38,13 @@ public class AccuseDoor : MonoBehaviour
         Current = null;
         AnyAccused = false;
         AnyOpened = null;
+        doorCount = 0;
     }
 
     private void Awake()
     {
+        doorCount++;
+
         // Without this the player could walk and look around behind the accuse screen
         if (disableWhileOpen == null || disableWhileOpen.Length == 0)
         {
@@ -51,6 +58,16 @@ public class AccuseDoor : MonoBehaviour
     {
         if (Current == this)
             Current = null;
+
+        // Statics outlive the scene: without this, accusing once blocked the doors
+        // (and Escape, via PauseMenuManager) the next time the level was loaded
+        doorCount--;
+        if (doorCount <= 0)
+        {
+            doorCount = 0;
+            Current = null;
+            AnyAccused = false;
+        }
     }
 
     public void Interact()

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Project.Scripts.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,22 +10,21 @@ using UnityEngine.UI;
 // this box only lists what was chosen. Clicking it opens the journal.
 public class EvidencePicker : MonoBehaviour
 {
+    // Text keys in Resources/English.json (group "Accuse Screen")
+    private const string CounterKey = "accuse_evidence_counter";   // {0} = how many are selected, {1} = the maximum
+    private const string EmptyKey = "accuse_evidence_empty";       // the only row while nothing is chosen yet
+    private const string ReviewHeadingKey = "accuse_evidence_submitted";   // replaces the counter after signing
+
     public Transform listParent;
     public EvidenceEntryUI entryPrefab;
     public TMP_Text selectedText;
 
     [Tooltip("Every case has exactly 5 pieces of evidence: when/where, method, fake alibi, contradiction, motive.")]
     public int maxSelected = 5;
-    [Tooltip("Counter text. {0} = how many are selected, {1} = the maximum.")]
-    public string counterFormat = "[{0}/{1}]";
-    [Tooltip("The only row while nothing is chosen yet.")]
-    public string emptyText = "{ Select evidence in the journal }";
     [Tooltip("Optional: the box around the list. Clicking it opens the journal, like clicking a row.")]
     public Button openJournalButton;
 
     [Header("Review (after signing)")]
-    [Tooltip("Replaces the [x/5] counter after signing.")]
-    public string reviewHeading = "Submitted evidence:";
     [Tooltip("The evidence lines copy font, style and colour from this text so they look written, like the answers (use TargetAnswer).")]
     public TMP_Text reviewStyle;
     [Tooltip("Font size of the evidence lines after signing. 0 keeps the row's own size.")]
@@ -44,7 +44,7 @@ public class EvidencePicker : MonoBehaviour
     // No room for more: the journal then only lets the player remove evidence
     public bool IsFull => Selected.Count >= maxSelected;
 
-    public string CounterText => string.Format(counterFormat, Selected.Count, maxSelected);
+    public string CounterText => string.Format(Localization.Get(CounterKey), Selected.Count, maxSelected);
 
     // Just "[2/5]", for the journal's evidence button and hint
     public string ShortCounterText => $"[{Selected.Count}/{maxSelected}]";
@@ -70,7 +70,7 @@ public class EvidencePicker : MonoBehaviour
 
         if (Selected.Count == 0)
         {
-            Instantiate(entryPrefab, listParent).SetupPlaceholder(emptyText, RequestJournal);
+            Instantiate(entryPrefab, listParent).SetupPlaceholder(Localization.Get(EmptyKey), RequestJournal);
         }
         else
         {
@@ -127,7 +127,7 @@ public class EvidencePicker : MonoBehaviour
         }
 
         if (selectedText != null)
-            selectedText.text = reviewHeading;
+            selectedText.text = Localization.Get(ReviewHeadingKey);
 
         ScrollRect scrollRect = listParent.GetComponentInParent<ScrollRect>();
 

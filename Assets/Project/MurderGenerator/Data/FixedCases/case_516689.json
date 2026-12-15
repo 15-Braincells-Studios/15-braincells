@@ -1,0 +1,29 @@
+{
+  "number": 516689,
+  "method": "shot_from_the_gallery",
+  "murderRoom": "throne_room",
+  "murderTime": "19:10",
+  "murderer": "princess",
+  "victim": "doctor",
+  "motive": "the_gold_maker",
+  "fakeAlibi": "the_shooting_contest",
+  "contradiction": "take_my_place",
+  "clues": [
+    { "type": "method", "id": "shot_from_the_gallery_a1" },
+    { "type": "method", "id": "shot_from_the_gallery_b5" },
+    { "type": "method", "id": "shot_from_the_gallery_c2", "characters": ["queen", "chef", "princess", "weapons_master"] },
+    { "type": "method", "id": "shot_from_the_gallery_d4", "characters": ["head_of_household", "head_guard", "doctor"] },
+
+    { "type": "motive", "id": "the_gold_maker", "speaker": "queen", "suspect": "princess", "victim": "doctor" },
+
+    { "type": "alibi", "id": "the_shooting_contest", "character": "princess" },
+    { "type": "alibi", "id": "listening_to_the_townsfolk", "character": "prince" },
+    { "type": "alibi", "id": "the_new_blade", "character": "weapons_master" },
+
+    { "type": "contradiction", "id": "take_my_place", "speaker": "head_guard" },
+    { "type": "contradiction", "id": "comrades_cant_come" },
+
+    { "type": "herring", "id": "coins_for_a_guard", "character": "librarian", "speaker": "queen", "explainer": "head_guard" },
+    { "type": "herring", "id": "reading_the_labels", "character": "prince", "speaker": "librarian" }
+  ]
+}

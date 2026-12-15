@@ -151,6 +151,10 @@ public class ItemInspector : MonoBehaviour
         OpenInspect(target, item != null ? item.itemName : note.InspectTitle, note);
 
         // reading a generated note, letter or object puts it in the journal
+        if (note != null)
+            AddToJournal(note.ToClueData());
+
+        // notes with something to read get the note panel and the plain text button
         bool hasText = note != null && note.ReadText != "";
         currentNoteText = hasText ? note.ReadText : "";
         if (noteText != null)

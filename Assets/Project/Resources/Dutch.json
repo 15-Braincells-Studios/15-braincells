@@ -26,6 +26,10 @@
     {"group": "Graphics Settings", "key": "graphics_resolution", "value": "Resolutie"},
     {"group": "Graphics Settings", "key": "graphics_quality", "value": "Grafische kwaliteit"},
     {"group": "Graphics Settings", "key": "graphics_field_of_view", "value": "Gezichtsveld"},
+    {"group": "Graphics Settings", "key": "show_performance_stats", "value": "Prestatiestatistieken tonen"},
+    {"group": "Graphics Settings", "key": "settings_fps", "value": "Framerate"},
+    {"group": "Graphics Settings", "key": "settings_fps_vsync", "value": "VSync"},
+    {"group": "Graphics Settings", "key": "settings_fps_unlimited", "value": "Onbeperkt"},
 
     {"group": "Volume Settings", "key": "master_vol", "value": "Hoofdvolume"},
     {"group": "Volume Settings", "key": "music_vol", "value": "Muziekvolume"},
@@ -44,6 +48,7 @@
     {"group": "ui", "key": "ui_interact", "value": "Druk op [{0}] om te praten"},
     {"group": "ui", "key": "ui_next", "value": "{0}"},
     {"group": "ui", "key": "ui_inspect", "value": "{0} - Inspecteer"},
+    {"group": "ui", "key": "ui_loading", "value": "Laden..."},
 
     {"group": "door", "key": "door_open", "value": "Druk op [{0}] om te openen"},
     {"group": "door", "key": "door_close", "value": "Druk op [{0}] om te sluiten"},
@@ -54,7 +59,38 @@
     {"group": "guard", "key": "guard_1_line_2", "value": "Goed, je mag passeren.", "isClue": true},
 
     {"group": "item", "key": "rusty_key", "value": "Roestige sleutel", "description": "Een oude, roestige sleutel.", "isClue": true},
-    {"group": "item", "key": "secret_letter", "value": "Geheime brief", "description": "Een verdachte brief.", "isClue": true}
+    {"group": "item", "key": "secret_letter", "value": "Geheime brief", "description": "Een verdachte brief.", "isClue": true},
+
+    {"group": "Report", "key": "report_letterhead", "value": "Koninklijke Inlichtingendienst\n<size=65%>Vertrouwelijk</size>"},
+
+    {"group": "Accuse Screen", "key": "accuse_addressee", "value": "Aan de Meesteres der Fluisteringen"},
+    {"group": "Accuse Screen", "key": "accuse_intro", "value": "Hierbij breng ik verslag uit van mijn onderzoek naar de vermoedelijke moordaanslag aan het koninklijk hof"},
+    {"group": "Accuse Screen", "key": "accuse_target", "value": "Beoogd doelwit"},
+    {"group": "Accuse Screen", "key": "accuse_culprit", "value": "Vermoedelijke dader"},
+    {"group": "Accuse Screen", "key": "accuse_select_character", "value": "{ Kies personage }"},
+    {"group": "Accuse Screen", "key": "accuse_pick_target", "value": "Kies als doelwit"},
+    {"group": "Accuse Screen", "key": "accuse_pick_culprit", "value": "Kies als dader"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_intro", "value": "Het bewijs dat ik heb verzameld is het volgende:"},
+    {"group": "Accuse Screen", "key": "accuse_supporting_evidence", "value": "Ondersteunend bewijs"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_counter", "value": "Gekozen dagboeknotities  [{0}/{1}]", "description": "{0} = hoeveel er gekozen zijn, {1} = het maximum"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_empty", "value": "{ Kies bewijs in het dagboek }"},
+    {"group": "Accuse Screen", "key": "accuse_evidence_submitted", "value": "Ingediend bewijs:"},
+    {"group": "Accuse Screen", "key": "accuse_closing", "value": "Ik leg dit verslag ter beoordeling aan u voor\nUw gehoorzame dienaar,"},
+    {"group": "Accuse Screen", "key": "accuse_seal", "value": "Verzegel & Verstuur"},
+    {"group": "Accuse Screen", "key": "accuse_seal_info", "value": "Na het verzegelen wordt dit verslag bezorgd bij de Meesteres der Fluisteringen en is je onderzoek afgerond."},
+    {"group": "Accuse Screen", "key": "accuse_continue", "value": "Doorgaan"},
+    {"group": "Accuse Screen", "key": "accuse_back", "value": "Terug naar het onderzoek"},
+
+    {"group": "Result Screen", "key": "result_strong", "value": "Sterke zaak"},
+    {"group": "Result Screen", "key": "result_weak", "value": "Zwakke zaak"},
+    {"group": "Result Screen", "key": "result_failed", "value": "Mislukte zaak"},
+    {"group": "Result Screen", "key": "result_time", "value": "Tijd"},
+    {"group": "Result Screen", "key": "result_case_solved", "value": "Zaak opgelost"},
+    {"group": "Result Screen", "key": "result_evidence", "value": "Juist bewijs: {0} × {1}", "description": "{0} = punten per bewijsstuk, {1} = hoeveel er juist waren"},
+    {"group": "Result Screen", "key": "result_bonus", "value": "Bonus sterke zaak (reeks {0})", "description": "{0} = sterke zaken op rij, deze meegerekend"},
+    {"group": "Result Screen", "key": "result_case_points", "value": "Punten deze zaak"},
+    {"group": "Result Screen", "key": "result_total_points", "value": "Totaal aantal punten"},
+    {"group": "Result Screen", "key": "result_return", "value": "Terug"}
   ],
   "suspects": [
     {
