@@ -23,6 +23,12 @@ public class SettingsMenuManager : MonoBehaviour
     [SerializeField] private Slider soundEffectsSlider;
     [SerializeField] private Slider dialogueSlider;
 
+    [Tooltip("Slider position (0-1) that plays sounds at their normal volume. This is also the default.")]
+    [SerializeField, Range(0.1f, 1f)] private float normalVolumePosition = 0.8f;
+
+    [Tooltip("How many dB louder than normal the sound gets with the slider all the way up.")]
+    [SerializeField, Range(0f, 20f)] private float maxVolumeBoostDb = 10f;
+
     [Header("Graphics Settings")] [SerializeField]
     private TMP_Dropdown windowModeDropdown;
 
@@ -173,7 +179,7 @@ public class SettingsMenuManager : MonoBehaviour
         SetupQualityDropdown();
 
         LoadSettings();
-
+		SetupAudioSliders();
         ShowAudioSettings();
 
         UpdateAllText();
@@ -255,38 +261,69 @@ public class SettingsMenuManager : MonoBehaviour
 
     // AUDIO SETTINGS
 
+    // Exposed parameter names in MainAudioMixer. These must match the mixer exactly.
+    private const string MasterMixerParam = "MasterV";
+    private const string MusicMixerParam = "Music";
+    private const string SfxMixerParam = "SFX";
+    private const string DialogueMixerParam = "Dialogue";
+
+    // PlayerPrefs keys the volumes are saved under. Used for both saving and loading.
+    private const string MasterVolumeKey = "Master";
+    private const string MusicVolumeKey = "Music";
+    private const string SfxVolumeKey = "SFX";
+    private const string DialogueVolumeKey = "Dialogue";
+
     private void SetMixerVolume(string parameter, float value)
     {
         if (audioMixer == null)
             return; // no mixer yet, so skip the audio; the value is still saved to PlayerPrefs
 
-        float volume = Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f;
-        audioMixer.SetFloat(parameter, volume);
+        if (!audioMixer.SetFloat(parameter, SliderToDecibels(value)))
+            Debug.LogWarning($"[Audio] '{parameter}' is not an exposed parameter on {audioMixer.name}");
+    }
+
+    // Below normalVolumePosition the slider turns the sound down (down to -80 dB, silent, at 0).
+    // Above it the slider turns the sound up, reaching +maxVolumeBoostDb at the end.
+    private float SliderToDecibels(float value)
+    {
+        if (value <= normalVolumePosition)
+            return Mathf.Max(20f * Mathf.Log10(Mathf.Max(value, 0.0001f) / normalVolumePosition), -80f);
+
+        float boost = (value - normalVolumePosition) / (1f - normalVolumePosition);
+        return Mathf.Lerp(0f, maxVolumeBoostDb, boost);
     }
 
     public void SetMasterVolume(float value)
     {
-        SetMixerVolume("MasterVolume", value);
-        PlayerPrefs.SetFloat("MasterVolume", value);
+        SetMixerVolume(MasterMixerParam, value);
+        PlayerPrefs.SetFloat(MasterVolumeKey, value);
     }
 
     public void SetMusicVolume(float value)
     {
-        SetMixerVolume("MusicVolume", value);
-        PlayerPrefs.SetFloat("MusicVolume", value);
+        SetMixerVolume(MusicMixerParam, value);
+        PlayerPrefs.SetFloat(MusicVolumeKey, value);
     }
 
     public void SetSoundEffectsVolume(float value)
     {
-        SetMixerVolume("SFXVolume", value);
-        PlayerPrefs.SetFloat("SFXVolume", value);
+        SetMixerVolume(SfxMixerParam, value);
+        PlayerPrefs.SetFloat(SfxVolumeKey, value);
     }
 
     public void SetDialogueVolume(float value)
     {
-        SetMixerVolume("DialogueVolume", value);
-        PlayerPrefs.SetFloat("DialogueVolume", value);
+        SetMixerVolume(DialogueMixerParam, value);
+        PlayerPrefs.SetFloat(DialogueVolumeKey, value);
     }
+
+	private void SetupAudioSliders()
+	{
+    	masterVolumeSlider.onValueChanged.AddListener(SetMasterVolume);
+    	musicVolumeSlider.onValueChanged.AddListener(SetMusicVolume);
+    	soundEffectsSlider.onValueChanged.AddListener(SetSoundEffectsVolume);
+    	dialogueSlider.onValueChanged.AddListener(SetDialogueVolume);
+	}
 
     // GRAPHICS SETTINGS
 
@@ -423,20 +460,21 @@ public class SettingsMenuManager : MonoBehaviour
     private void LoadSettings()
     {
         // AUDIO
-        float master = PlayerPrefs.GetFloat("MasterVolume", 1f);
-        float music = PlayerPrefs.GetFloat("MusicVolume", 1f);
-        float sfx = PlayerPrefs.GetFloat("SFXVolume", 1f);
-        float dialogue = PlayerPrefs.GetFloat("DialogueVolume", 1f);
+        // Default is the "normal volume" position, so the slider has room to go louder.
+        float master = PlayerPrefs.GetFloat(MasterVolumeKey, normalVolumePosition);
+        float music = PlayerPrefs.GetFloat(MusicVolumeKey, normalVolumePosition);
+        float sfx = PlayerPrefs.GetFloat(SfxVolumeKey, normalVolumePosition);
+        float dialogue = PlayerPrefs.GetFloat(DialogueVolumeKey, normalVolumePosition);
 
         masterVolumeSlider.SetValueWithoutNotify(master);
         musicVolumeSlider.SetValueWithoutNotify(music);
         soundEffectsSlider.SetValueWithoutNotify(sfx);
         dialogueSlider.SetValueWithoutNotify(dialogue);
 
-        SetMixerVolume("MasterVolume", master);
-        SetMixerVolume("MusicVolume", music);
-        SetMixerVolume("SFXVolume", sfx);
-        SetMixerVolume("DialogueVolume", dialogue);
+        SetMixerVolume(MasterMixerParam, master);
+        SetMixerVolume(MusicMixerParam, music);
+        SetMixerVolume(SfxMixerParam, sfx);
+        SetMixerVolume(DialogueMixerParam, dialogue);
 
         // WINDOW MODE
         int windowMode = PlayerPrefs.GetInt("WindowMode", 0);
