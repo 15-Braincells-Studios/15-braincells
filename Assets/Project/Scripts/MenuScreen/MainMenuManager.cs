@@ -65,6 +65,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject creditsButton;
     [SerializeField] private GameObject quitGameButton;
     [SerializeField] private GameObject mainMenuButton;
+    [SerializeField] private GameObject testLevelButton;
     
 
 
@@ -160,8 +161,8 @@ public class MainMenuManager : MonoBehaviour
     {
         mainMenuPanel.SetActive(false);
         testingLevelsPanel.SetActive(true);
-        
-        menuNavigation.SelectButton(audioButton); 
+
+        menuNavigation.SelectButton(testLevelButton);
     }
     
     // Hook this up on the level buttons with the int set to 0 for Level 1, 1 for Level 2.
