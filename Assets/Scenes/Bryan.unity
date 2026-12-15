@@ -2294,6 +2294,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 132953994}
   m_SourcePrefab: {fileID: 100100000, guid: 13f183df5929eeb4e90281caa2805b48, type: 3}
+--- !u!1 &1064540646 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5958259162896090054, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+  m_PrefabInstance: {fileID: 2023545096}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1081177321
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3173,6 +3178,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 643917935284566022, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 643917935284566022, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 643917935284566022, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 643917935284566022, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 643917935284566022, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 643917935284566022, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 2896664513219903051, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
       propertyPath: m_Name
       value: PlayerActionBased
@@ -3217,18 +3246,46 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3851274694579776119, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4226227178733897899, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
       propertyPath: inventory
       value: 
       objectReference: {fileID: 1407387733}
+    - target: {fileID: 4226227178733897899, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: plainTextHint
+      value: 
+      objectReference: {fileID: 1064540646}
     - target: {fileID: 5841965767235910403, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
       propertyPath: inventory
       value: 
       objectReference: {fileID: 1407387733}
+    - target: {fileID: 5958259162896090054, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Name
+      value: PlainTextHint
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550437419392214258, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550437419392214258, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2778056885495665868, guid: 365110e4276ba4f339fa6de6014e3a8a, type: 3}
+    - target: {fileID: 6550437419392214258, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550437419392214258, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550437419392214258, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6550437419392214258, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
