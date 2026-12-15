@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public class MenuNavigation : MonoBehaviour
 {
     // True after the mouse moved, clicked or scrolled; false after a controller or keyboard press.
-    public static bool UsingMouse { get; private set; }
+    public static bool UsingMouse { get; set; }
 
     private static int lastDetectedFrame = -1;
 

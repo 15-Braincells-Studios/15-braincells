@@ -11,7 +11,6 @@ public class ClueListUI : MonoBehaviour
     public Image clueImage;
     public TMP_Text clueName;
     public TMP_Text clueDescription;
-
     public GameObject noEvidenceText;
     
     [Header("Evidence (journal opened from the accuse screen)")]

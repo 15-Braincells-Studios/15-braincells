@@ -181,9 +181,10 @@ public class JournalUI : MonoBehaviour
                 tabs = FindFirstObjectByType<JournalTabs>(FindObjectsInactive.Include);
 
             if (tabs != null)
+            {
+                MenuNavigation.UsingMouse = false;
                 tabs.SelectCurrentTab();
-            else
-                Debug.LogWarning("JournalUI: JournalTabs not found.");
+            }
         }
 
         if (userFeedback != null)
