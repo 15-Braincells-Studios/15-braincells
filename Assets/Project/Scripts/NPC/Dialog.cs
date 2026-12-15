@@ -80,6 +80,10 @@ namespace Project.Scripts.NPC
             // using the new input systems interact button E for keyboard
             _interactAction = InputSystem.actions.FindAction("Interact");
             dialogueCamera.Priority = inactivePriority;
+
+            // NPC prefabs can't reference the scene's player, so find it when it isn't set in the inspector
+            if (PlayerCamera == null) PlayerCamera = Camera.main;
+            if (player == null) player = FindAnyObjectByType<PlayerMovement>();
         }
 
         private void OnDisable()

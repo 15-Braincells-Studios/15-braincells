@@ -212,9 +212,9 @@ MonoBehaviour:
   statusImage: {fileID: 6865653696662006657}
   button: {fileID: 6255825036132503925}
   role: 1
-  unknownSprite: {fileID: -5794217376590152435, guid: 6392541057808854a8fa4ea19f67727b, type: 3}
-  victimSprite: {fileID: -3092352334065337645, guid: 4bd4bc3314236534c8cadb9d06c4a51e, type: 3}
-  perpetratorSprite: {fileID: -2246650992860625620, guid: 0e94be01eb5b8d54d9376443e82d056f, type: 3}
+  unknownSprite: {fileID: 47480688892538606, guid: e2f7e852193e840549eebad160a26d9c, type: 3}
+  victimSprite: {fileID: 5542459850171591866, guid: 322600cafc5394816bf18b8992a118f4, type: 3}
+  perpetratorSprite: {fileID: -2608672962693305295, guid: 2c1d46d67c09a401f8305e3f5094f75e, type: 3}
 --- !u!1 &1221621545870026503
 GameObject:
   m_ObjectHideFlags: 0
@@ -505,8 +505,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f79d027633068ad4aa079fc3c49b07fb, type: 2}
-  m_sharedMaterial: {fileID: 8371478170191981114, guid: f79d027633068ad4aa079fc3c49b07fb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2650e4b2aca39d040a7a1b5a803ffbe0, type: 2}
+  m_sharedMaterial: {fileID: -4565714227686390781, guid: 2650e4b2aca39d040a7a1b5a803ffbe0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -569,7 +569,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -0.5901413, w: 0}
+  m_margin: {x: 0, y: 0, z: 1.244194, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -751,7 +751,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -819,7 +819,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50, y: 90}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2234680387133654650
 CanvasRenderer:
@@ -849,7 +849,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5794217376590152435, guid: 6392541057808854a8fa4ea19f67727b, type: 3}
+  m_Sprite: {fileID: 47480688892538606, guid: e2f7e852193e840549eebad160a26d9c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -894,7 +894,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50, y: 90}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4826241337706274656
 CanvasRenderer:
@@ -924,7 +924,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5794217376590152435, guid: 6392541057808854a8fa4ea19f67727b, type: 3}
+  m_Sprite: {fileID: 47480688892538606, guid: e2f7e852193e840549eebad160a26d9c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -968,7 +968,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -21.133017, y: -10}
+  m_AnchoredPosition: {x: -21.133017, y: -30}
   m_SizeDelta: {x: 270.27, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1111348451651642886
@@ -1001,8 +1001,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Head of Household
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f79d027633068ad4aa079fc3c49b07fb, type: 2}
-  m_sharedMaterial: {fileID: 8371478170191981114, guid: f79d027633068ad4aa079fc3c49b07fb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2650e4b2aca39d040a7a1b5a803ffbe0, type: 2}
+  m_sharedMaterial: {fileID: -4565714227686390781, guid: 2650e4b2aca39d040a7a1b5a803ffbe0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1208,9 +1208,9 @@ MonoBehaviour:
   statusImage: {fileID: 6719338695852649991}
   button: {fileID: 3500323765575086642}
   role: 2
-  unknownSprite: {fileID: -5794217376590152435, guid: 6392541057808854a8fa4ea19f67727b, type: 3}
-  victimSprite: {fileID: -3092352334065337645, guid: 4bd4bc3314236534c8cadb9d06c4a51e, type: 3}
-  perpetratorSprite: {fileID: -2246650992860625620, guid: 0e94be01eb5b8d54d9376443e82d056f, type: 3}
+  unknownSprite: {fileID: 47480688892538606, guid: e2f7e852193e840549eebad160a26d9c, type: 3}
+  victimSprite: {fileID: 5542459850171591866, guid: 322600cafc5394816bf18b8992a118f4, type: 3}
+  perpetratorSprite: {fileID: -2608672962693305295, guid: 2c1d46d67c09a401f8305e3f5094f75e, type: 3}
 --- !u!1 &7599769313800715606
 GameObject:
   m_ObjectHideFlags: 0

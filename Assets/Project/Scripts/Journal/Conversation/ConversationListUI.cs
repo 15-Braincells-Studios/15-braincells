@@ -15,6 +15,7 @@ public class ConversationListUI : MonoBehaviour
     public List<ClueData> ConversationClues { get; } = new List<ClueData>();
 
     public TMP_Text conversationText;
+    public TMP_Text characterNameText;
     public GameObject conversationEntryPrefab;
     public Transform content;
 
@@ -123,6 +124,18 @@ public class ConversationListUI : MonoBehaviour
             return;
 
         shownPersonID = personID;
+
+        foreach (Transform child in content)
+        {
+            ConversationEntryUI entry = child.GetComponent<ConversationEntryUI>();
+
+            if (entry != null && entry.PersonID == personID)
+            {
+                characterNameText.text = entry.personNameText.text;
+                break;
+            }
+        }
+
         Redraw();
     }
 
