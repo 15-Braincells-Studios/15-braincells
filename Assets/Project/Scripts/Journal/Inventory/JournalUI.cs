@@ -45,7 +45,7 @@ public class JournalUI : MonoBehaviour
 
     void Start()
     {
-        openInventoryAction = InputSystem.actions.FindAction("Openinventory");
+        openInventoryAction = InputSystem.actions.FindAction("OpenJournal");
 
         if (accuseManager == null)
             accuseManager = FindFirstObjectByType<AccuseManager>(FindObjectsInactive.Include);
@@ -63,8 +63,7 @@ public class JournalUI : MonoBehaviour
     {
         // Don't open the journal on top of the pause menu
         if (Time.timeScale == 0f) return;
-
-        openInventoryAction = InputSystem.actions.FindAction("OpenJournal");
+        
         if (openInventoryAction.WasPressedThisFrame())
         {
             if (IsOpen)
