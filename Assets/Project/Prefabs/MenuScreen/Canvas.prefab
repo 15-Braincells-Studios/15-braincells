@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5045577631543580058
 RectTransform:
   m_ObjectHideFlags: 0
@@ -107,8 +107,8 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
+    m_SelectedSprite: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -4326,6 +4326,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4521470976109274031}
     m_Modifications:
+    - target: {fileID: 579549204411667333, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
+      propertyPath: m_SpriteState.m_PressedSprite
+      value: 
+      objectReference: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
+    - target: {fileID: 579549204411667333, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
+      propertyPath: m_SpriteState.m_SelectedSprite
+      value: 
+      objectReference: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
+    - target: {fileID: 8285241040316538271, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
+      propertyPath: m_SpriteState.m_PressedSprite
+      value: 
+      objectReference: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
+    - target: {fileID: 8285241040316538271, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
+      propertyPath: m_SpriteState.m_SelectedSprite
+      value: 
+      objectReference: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
+    - target: {fileID: 3273772330764034968, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018306432043210595, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 224235544057172367, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
       propertyPath: m_Color.a
       value: 0
@@ -5270,11 +5294,11 @@ PrefabInstance:
       objectReference: {fileID: 6309910871067908375, guid: 207217d5f300f4312afea29a764b7467, type: 3}
     - target: {fileID: 1470616954032728502, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1470616954032728502, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: PlayTestLevel
+      value: showTestingPanel
       objectReference: {fileID: 0}
     - target: {fileID: 1990739064527444648, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
       propertyPath: m_fontSize
@@ -5346,7 +5370,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6018306432043210595, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6020296354909364757, guid: 5177e884e8c5dc245867ef48b346d2be, type: 3}
       propertyPath: m_Type

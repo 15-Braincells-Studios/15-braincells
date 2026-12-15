@@ -331,7 +331,7 @@ MonoBehaviour:
   gameSceneName: A MapScene
   testLevelCases:
   - {fileID: 4900000, guid: f15a7f2a332c44141bfcb4a1112f4751, type: 3}
-  - {fileID: 4900000, guid: 327c0f0e748d05d468f75572f807a4de, type: 3}
+  - {fileID: 4900000, guid: c0f3f748949484dd275a81447456fea7, type: 3}
   usePlayButtonFixedCase: 1
   playButtonFixedCase: {fileID: 4900000, guid: f15a7f2a332c44141bfcb4a1112f4751, type: 3}
   menuNavigation: {fileID: 1938082986}
@@ -340,6 +340,7 @@ MonoBehaviour:
   creditsButton: {fileID: 7992283930823752354}
   quitGameButton: {fileID: 7992283930823752353}
   mainMenuButton: {fileID: 7992283930823752352}
+  testLevelButton: {fileID: 7992283930823752356}
 --- !u!4 &556887846
 Transform:
   m_ObjectHideFlags: 0
@@ -1037,6 +1038,11 @@ GameObject:
 --- !u!1 &7992283930823752355 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8068581369933731364, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
+  m_PrefabInstance: {fileID: 7992283930823752351}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7992283930823752356 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8520605456427735281, guid: cf6e8dac3b08e194f85008bd03f71986, type: 3}
   m_PrefabInstance: {fileID: 7992283930823752351}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
