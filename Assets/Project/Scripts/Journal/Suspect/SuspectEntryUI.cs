@@ -41,4 +41,5 @@ public class SuspectEntryUI : MonoBehaviour
             portraitImage.preserveAspect = true;
         }
     }
+    
 }

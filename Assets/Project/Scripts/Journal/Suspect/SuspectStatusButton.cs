@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SuspectStatusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SuspectStatusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
 {
     // Which question this button answers. The accuse screen fills its target/culprit
     // from the one suspect whose button is on the check mark.
@@ -59,6 +59,15 @@ public class SuspectStatusButton : MonoBehaviour, IPointerEnterHandler, IPointer
     }
 
     public void OnPointerExit(PointerEventData eventData)
+    {
+        SetAlpha(0f);
+    }
+    public void OnSelect(BaseEventData eventData)
+    {
+        SetAlpha(1f);
+    }
+
+    public void OnDeselect(BaseEventData eventData)
     {
         SetAlpha(0f);
     }

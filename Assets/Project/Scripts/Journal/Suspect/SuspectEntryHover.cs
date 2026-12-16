@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SuspectEntryHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SuspectEntryHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
 {
     [SerializeField] private Button entryButton;
 
@@ -12,6 +12,15 @@ public class SuspectEntryHover : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
 
     public void OnPointerExit(PointerEventData eventData)
+    {
+        SetAlpha(0f);
+    }
+    public void OnSelect(BaseEventData eventData)
+    {
+        SetAlpha(1f);
+    }
+
+    public void OnDeselect(BaseEventData eventData)
     {
         SetAlpha(0f);
     }

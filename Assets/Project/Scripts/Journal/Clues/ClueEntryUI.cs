@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-public class ClueEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ClueEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
 {
     public TMP_Text clueNameText;
     public Button button;
@@ -90,6 +90,15 @@ public class ClueEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     }
 
     public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+    public void OnSelect(BaseEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnDeselect(BaseEventData eventData)
     {
         SetRowAlpha(0f);
     }

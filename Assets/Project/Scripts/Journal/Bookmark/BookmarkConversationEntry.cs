@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class BookmarkConversationEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class BookmarkConversationEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
 {
     public TMP_Text personNameText;
     public Button button;
@@ -53,6 +53,15 @@ public class BookmarkConversationEntryUI : MonoBehaviour, IPointerEnterHandler, 
     }
 
     public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+    public void OnSelect(BaseEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnDeselect(BaseEventData eventData)
     {
         SetRowAlpha(0f);
     }

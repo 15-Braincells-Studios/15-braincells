@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventoryEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class InventoryEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
 {
     public TMP_Text itemNameText;
     private InventoryItem currentItem;
@@ -30,6 +30,15 @@ public class InventoryEntryUI : MonoBehaviour, IPointerEnterHandler, IPointerExi
     }
 
     public void OnPointerExit(PointerEventData eventData)
+    {
+        SetRowAlpha(0f);
+    }
+    public void OnSelect(BaseEventData eventData)
+    {
+        SetRowAlpha(1f);
+    }
+
+    public void OnDeselect(BaseEventData eventData)
     {
         SetRowAlpha(0f);
     }
