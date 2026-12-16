@@ -43,6 +43,13 @@ public class CandleHolder : MonoBehaviour
         }
     }
 
+    public void SetCandleVisible(bool visible)
+    {
+        if (currentCandle == null) return;
+
+        currentCandle.SetActive(visible);
+    }
+    
     public void UnequipCandle()
     {
         if (currentCandle == null) return;

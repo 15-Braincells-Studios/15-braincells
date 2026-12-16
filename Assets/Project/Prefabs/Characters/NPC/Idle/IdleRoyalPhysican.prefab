@@ -85,31 +85,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -34.69
+      value: -36.52282
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.49999988
+      value: -4.0160494
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -13.407703
+      value: -1.5886059
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -117,7 +117,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4e5aef4ebfd81734ea2705b43c42bd2e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -177,6 +177,7 @@ MonoBehaviour:
   interactDistance: 4
   lookRadius: 0.8
   npcHeight: 1.8
+  candleHolder: {fileID: 0}
   clueManager: {fileID: 0}
   InteractPrompt: {fileID: 0}
   DialogBox: {fileID: 0}
@@ -188,7 +189,7 @@ MonoBehaviour:
   PlayerCamera: {fileID: 0}
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 264
 --- !u!95 &6204261931033763852
 Animator:
   serializedVersion: 7

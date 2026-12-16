@@ -125,6 +125,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "PlainText",
+                    "type": "Button",
+                    "id": "acf1c28a-e485-49fc-b0ff-bd312fee1791",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -571,11 +581,44 @@
                 {
                     "name": "",
                     "id": "1eaf266e-4911-4004-a6cb-e8928a43e461",
-                    "path": "<Gamepad>/dpad/down",
+                    "path": "<XInputController>/select",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "OpenJournal",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "32b8e5e1-544c-4881-9af0-df80e4e5d8ec",
+                    "path": "<DualShockGamepad>/touchpadButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "OpenJournal",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4549a308-2cdd-4474-82e6-d6e7ffeea757",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlainText",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "261a05c2-62b7-4ffb-908b-cea24c2e9ee6",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlainText",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

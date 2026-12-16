@@ -45,7 +45,7 @@ public class JournalUI : MonoBehaviour
 
     void Start()
     {
-        openInventoryAction = InputSystem.actions.FindAction("Openinventory");
+        openInventoryAction = InputSystem.actions.FindAction("OpenJournal");
 
         if (accuseManager == null)
             accuseManager = FindFirstObjectByType<AccuseManager>(FindObjectsInactive.Include);
@@ -56,15 +56,14 @@ public class JournalUI : MonoBehaviour
 
         if (playerMovement != null)
             playerMovement.enabled = true;
-        SetOpen(true);
+        SetOpen(false);
     }
 
     void Update()
     {
         // Don't open the journal on top of the pause menu
         if (Time.timeScale == 0f) return;
-
-        openInventoryAction = InputSystem.actions.FindAction("OpenJournal");
+        
         if (openInventoryAction.WasPressedThisFrame())
         {
             if (IsOpen)
@@ -175,6 +174,17 @@ public class JournalUI : MonoBehaviour
         IsOpen = open;
 
         journal.SetActive(open);
+
+        if (open)
+        {
+            if (tabs == null)
+                tabs = FindFirstObjectByType<JournalTabs>(FindObjectsInactive.Include);
+
+            if (tabs != null)
+                tabs.SelectCurrentTab();
+            else
+                Debug.LogWarning("JournalUI: JournalTabs not found.");
+        }
 
         if (userFeedback != null)
         {

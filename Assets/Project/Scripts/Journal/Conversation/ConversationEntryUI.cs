@@ -10,6 +10,7 @@ public class ConversationEntryUI : MonoBehaviour, IPointerEnterHandler, IPointer
     public Button bookmarkButton;
 
     private string personID;
+    public string PersonID => personID;
     private ConversationListUI conversationListUI;
     private BookmarkManager bookmarkManager;
 

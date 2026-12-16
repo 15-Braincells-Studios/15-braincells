@@ -39,10 +39,9 @@ namespace Project.Scripts.NPC
         private readonly HashSet<GenClue> addedToJournal = new();
         
         [SerializeField] private float npcHeight = 1.8f;
-        
+        [SerializeField] private CandleHolder candleHolder;
         [SerializeField] private ClueManager clueManager;
         [SerializeField] private GameObject InteractPrompt;
-        
         [SerializeField] private GameObject DialogBox;
         [SerializeField] private TMP_Text DialogueText;
         [SerializeField] private GameObject NextLinePrompt;
@@ -167,6 +166,7 @@ namespace Project.Scripts.NPC
         private void StartDialogue()
         {
             player.SetCanMove(false);
+            candleHolder.SetCandleVisible(false);
             SuspectData suspect = System.Array.Find(
                 Localization.Suspects,
                 s => s.character_id == characterId
@@ -281,6 +281,7 @@ namespace Project.Scripts.NPC
             DialogueText.text = "";
             NextLinePrompt.SetActive(false);
             DialogBox.SetActive(false);
+            candleHolder.SetCandleVisible(true); 
             if (SpeakerNameText != null) SpeakerNameText.text = "";
 
             // first conversation ever: explain where conversations end up
