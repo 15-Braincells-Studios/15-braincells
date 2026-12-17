@@ -151,6 +151,7 @@ public class MainMenuManager : MonoBehaviour
         }
 
         Debug.Log("Starting investigation Day " + currentDay);
+        Localization.ResetSuspects();
         SceneLoader.Load(gameSceneName);
         Debug.Log("it should load scene");
     }
@@ -177,6 +178,7 @@ public class MainMenuManager : MonoBehaviour
         SelectedCase.Fixed(testLevelCases[index]);
 
         Debug.Log($"Starting test level {index + 1} ({testLevelCases[index].name})");
+        Localization.ResetSuspects();
         SceneLoader.Load(gameSceneName);
     }
 
