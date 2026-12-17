@@ -388,35 +388,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
---- !u!1 &457652685 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 453860869417347829, guid: 3c63db35677e29045803998c12d798c3, type: 3}
-  m_PrefabInstance: {fileID: 1070574756379068568}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &457652687 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2393007188066238504, guid: 3c63db35677e29045803998c12d798c3, type: 3}
-  m_PrefabInstance: {fileID: 1070574756379068568}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457652685}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
---- !u!114 &457652690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457652685}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3adeb37aec4f4032919d73bb347fc0ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControllerScroll
-  scrollRect: {fileID: 457652687}
 --- !u!1001 &1137238728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1099,10 +1070,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2751615557599177881, guid: 3c63db35677e29045803998c12d798c3, type: 3}
-      propertyPath: m_RaycastTarget
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3333242539701988981, guid: 3c63db35677e29045803998c12d798c3, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1198,10 +1165,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 453860869417347829, guid: 3c63db35677e29045803998c12d798c3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 457652690}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c63db35677e29045803998c12d798c3, type: 3}
 --- !u!114 &3506092740511362008 stripped
 MonoBehaviour:
