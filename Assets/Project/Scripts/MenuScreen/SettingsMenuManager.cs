@@ -326,6 +326,39 @@ public class SettingsMenuManager : MonoBehaviour
 	}
 
     // GRAPHICS SETTINGS
+	public void SetWindowMode(int index)
+	{
+		FullScreenMode mode;
+
+		switch (index)
+		{
+    		case 0:
+        		// Windowed
+        		mode = FullScreenMode.Windowed;
+        	break;
+
+    		case 1:
+        		// Fullscreen Borderless
+        		mode = FullScreenMode.FullScreenWindow;
+   		    break;
+
+    		case 2:
+        		// Exclusive Fullscreen
+        		mode = FullScreenMode.ExclusiveFullScreen;
+        	break;
+
+    		default:
+        		mode = FullScreenMode.Windowed;
+        		index = 0;
+        	break;
+		}
+
+		Screen.fullScreenMode = mode;
+
+		PlayerPrefs.SetInt("WindowMode", index);
+		PlayerPrefs.Save();
+	}
+
 
     private void SetupResolutionDropdown()
     {
@@ -373,26 +406,6 @@ public class SettingsMenuManager : MonoBehaviour
 
         qualityDropdown.value = QualitySettings.GetQualityLevel();
         qualityDropdown.RefreshShownValue();
-    }
-
-    public void SetWindowMode(int index)
-    {
-        switch (index)
-        {
-            case 0:
-                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-                break;
-
-            case 1:
-                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-                break;
-
-            case 2:
-                Screen.fullScreenMode = FullScreenMode.Windowed;
-                break;
-        }
-
-        PlayerPrefs.SetInt("WindowMode", index);
     }
 
     public void SetResolution(int index)
@@ -477,10 +490,15 @@ public class SettingsMenuManager : MonoBehaviour
         SetMixerVolume(DialogueMixerParam, dialogue);
 
         // WINDOW MODE
-        int windowMode = PlayerPrefs.GetInt("WindowMode", 0);
+		int windowMode = PlayerPrefs.GetInt("WindowMode", 0);
 
-        windowModeDropdown.SetValueWithoutNotify(windowMode);
-        SetWindowMode(windowMode);
+		// Make sure the saved index is valid.
+		windowMode = Mathf.Clamp(windowMode, 0, 2);
+
+		windowModeDropdown.SetValueWithoutNotify(windowMode);
+		windowModeDropdown.RefreshShownValue();
+
+		SetWindowMode(windowMode);
 
         // RESOLUTION
         int savedWidth = PlayerPrefs.GetInt(
