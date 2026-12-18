@@ -40,6 +40,7 @@ public class ItemInspector : MonoBehaviour
     public PlayerMovement playerMovement;
     public PickupObject pickup;
     public Inventory inventory;
+    public FootstepAudio footstepAudio;
     [Tooltip("Journal clues. Empty: found in the scene.")]
     public ClueManager clueManager;
 
@@ -101,6 +102,9 @@ public class ItemInspector : MonoBehaviour
             inspectCamera = stage.inspectCamera;
             inspectPivot = stage.inspectPivot;
         }
+
+        // same for the footsteps: a scene object, not part of the prefab
+        if (footstepAudio == null) footstepAudio = FindFirstObjectByType<FootstepAudio>();
 
         if (inspectCamera == null || inspectPivot == null)
         {
@@ -312,6 +316,7 @@ public class ItemInspector : MonoBehaviour
         inspectCamera.enabled = true;
 
         playerMovement.enabled = false;
+        if (footstepAudio != null) footstepAudio.SetFootstepsEnabled(false);
         if (pickup != null)
             pickup.enabled = false;
 
@@ -566,6 +571,7 @@ public class ItemInspector : MonoBehaviour
         inspectCamera.enabled = false;
 
         playerMovement.enabled = true;
+        if (footstepAudio != null) footstepAudio.SetFootstepsEnabled(true);
         if (pickup != null)
             pickup.enabled = true;
 
