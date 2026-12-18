@@ -963,6 +963,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerActionBased
       objectReference: {fileID: 0}
+    - target: {fileID: 2896664513219903051, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.06
@@ -1002,6 +1006,14 @@ PrefabInstance:
     - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3851274694579776119, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509594709110543553, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1295,6 +1307,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: InspectStage
       objectReference: {fileID: 0}
+    - target: {fileID: 8023748602214308906, guid: 5850ee2fc57ae5c4a9544ef24a526c23, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1322,6 +1338,10 @@ PrefabInstance:
     - target: {fileID: 2101950380848986828, guid: 8aa06946ef296914e8068f6e951e7a94, type: 3}
       propertyPath: m_Name
       value: Timer Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101950380848986828, guid: 8aa06946ef296914e8068f6e951e7a94, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048576178692805318, guid: 8aa06946ef296914e8068f6e951e7a94, type: 3}
       propertyPath: m_Pivot.x
@@ -1416,10 +1436,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1441815371317077319, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1890548737937965714, guid: c0860fe5e76828043b227d8214fba575, type: 3}
       propertyPath: m_Name
       value: DialogueCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 2245118979200620328, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_margin.x
+      value: 9.875028
+      objectReference: {fileID: 0}
+    - target: {fileID: 2245118979200620328, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_margin.z
+      value: -13.601513
+      objectReference: {fileID: 0}
+    - target: {fileID: 5031971013883987809, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6254864640328688198, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9116892639013029624, guid: f4e6f8d30dd4c45a6b0a62e289388345, type: 3}
     - target: {fileID: 6524381447105042836, guid: c0860fe5e76828043b227d8214fba575, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1499,6 +1539,18 @@ PrefabInstance:
     - target: {fileID: 6524381447105042836, guid: c0860fe5e76828043b227d8214fba575, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6813173184997685471, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6813173184997685471, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6813173184997685471, guid: c0860fe5e76828043b227d8214fba575, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 55
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1930,9 +1982,21 @@ PrefabInstance:
       propertyPath: conversationListUI
       value: 
       objectReference: {fileID: 1734125836}
+    - target: {fileID: 2293439087852558824, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
+      propertyPath: m_isOrthographic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2293439087852558824, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
+      propertyPath: m_ActiveFontFeatures.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3480402594024288459, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
       propertyPath: m_Name
       value: Accuse Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 3480402594024288459, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2259,6 +2323,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3db27ce2e0072044ea553fd01b1d7857, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
+--- !u!114 &1010890860 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2352490284217864596, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+  m_PrefabInstance: {fileID: 502406466}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f0dce8919ad933418ab8ca5f5257f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!1001 &1022481135
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2568,9 +2643,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 228969875}
     - target: {fileID: 7598836766213778561, guid: 3c63db35677e29045803998c12d798c3, type: 3}
+      propertyPath: tabs
+      value: 
+      objectReference: {fileID: 1238841609}
+    - target: {fileID: 7598836766213778561, guid: 3c63db35677e29045803998c12d798c3, type: 3}
+      propertyPath: footstepAudio
+      value: 
+      objectReference: {fileID: 1010890859}
+    - target: {fileID: 7598836766213778561, guid: 3c63db35677e29045803998c12d798c3, type: 3}
       propertyPath: playerMovement
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1010890860}
     - target: {fileID: 8514987150546213730, guid: 3c63db35677e29045803998c12d798c3, type: 3}
       propertyPath: bookmarkManager
       value: 
@@ -2633,6 +2716,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e1d235b4905c0e248b066725683131a4, type: 3}
   m_PrefabInstance: {fileID: 408804298}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1238841609 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4749164646612577302, guid: 3c63db35677e29045803998c12d798c3, type: 3}
+  m_PrefabInstance: {fileID: 1176193480}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7bfa3ba4bf040cf8686f27f8095b9b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JournalTabs
 --- !u!114 &1301317403 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8039229524893055114, guid: c0860fe5e76828043b227d8214fba575, type: 3}
