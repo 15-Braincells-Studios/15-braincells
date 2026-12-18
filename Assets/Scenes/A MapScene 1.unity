@@ -95886,6 +95886,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AccuseDoor
   accuseCanvas: {fileID: 73027514}
   disableWhileOpen: []
+  footstepAudio: {fileID: 0}
 --- !u!1001 &663075347
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -279638,6 +279639,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 54699257}
+    - target: {fileID: 4703839263655884449, guid: eff9d6d6ef47bd141bc454b30270643a, type: 3}
+      propertyPath: footstepAudio
+      value: 
+      objectReference: {fileID: 54699246}
     - target: {fileID: 7506640770380495281, guid: eff9d6d6ef47bd141bc454b30270643a, type: 3}
       propertyPath: m_Name
       value: MenuCanvas
