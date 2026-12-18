@@ -45,7 +45,7 @@ public class MainMenuManager : MonoBehaviour
         Color.gray;
 
    [Header("Game Settings")]
-   [SerializeField] private string gameSceneName = "A MapScene";
+   [SerializeField] private string gameSceneName = "A MapScene 1";
    
 
     [Header("Testing Levels")]
@@ -179,7 +179,9 @@ public class MainMenuManager : MonoBehaviour
 
         Debug.Log($"Starting test level {index + 1} ({testLevelCases[index].name})");
         Localization.ResetSuspects();
-        SceneLoader.Load(gameSceneName);
+        Debug.Log($"Loading '{gameSceneName}' from {name}", this);
+        SceneManager.LoadScene(gameSceneName);
+        // SceneLoader.Load(gameSceneName);
     }
 
     // SETTINGS MENU
