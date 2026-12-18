@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class JournalNotificationManager : MonoBehaviour
 {
+     [Header("Audio Source")]
+     [SerializeField] private AudioSource audioSource;
+    
+     [Header("Notification write sound")]
+     [SerializeField] private AudioClip notificationSound;
+    
     public static JournalNotificationManager Instance { get; private set; }
 
     [SerializeField] private Transform notificationContainer;
@@ -18,7 +24,7 @@ public class JournalNotificationManager : MonoBehaviour
             notificationPrefab,
             notificationContainer
         );
-
         notification.Show(message);
+        audioSource.PlayOneShot(notificationSound);
     }
 }

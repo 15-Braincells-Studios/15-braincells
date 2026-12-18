@@ -4,6 +4,13 @@ using UnityEngine;
 
 public class JournalNotificationUI : MonoBehaviour
 {
+   // [Header("Audio Source")]
+   // [SerializeField] private AudioSource audioSource;
+    
+   // [Header("Notification write sound")]
+   // [SerializeField] private AudioClip notificationSound;
+    
+    
     [SerializeField] private TMP_Text messageText;
     [SerializeField] private float displayDuration = 3f;
 
@@ -14,6 +21,7 @@ public class JournalNotificationUI : MonoBehaviour
 
         StopAllCoroutines();
         StartCoroutine(HideAfterDelay());
+        //audioSource.PlayOneShot(notificationSound);
     }
 
     private IEnumerator HideAfterDelay()
