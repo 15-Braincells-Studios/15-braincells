@@ -26,8 +26,9 @@ public class ConversationListUI : MonoBehaviour
     public string evidenceHint = "Click a line to add it as evidence {0}";
     [Tooltip("First line instead of evidenceHint when no more evidence fits. {0} = the counter.")]
     public string evidenceFullHint = "Evidence is full {0}: click a highlighted line to remove it";
-    [Tooltip("Highlight behind the lines chosen as evidence.")]
-    public Color evidenceHighlight = new Color(0.55f, 0.40f, 0.20f, 0.30f);
+    // Text colour, not a <mark> box: TMP draws <mark> with the font's '_' glyph, which the journal font (Geordi) lacks.
+    [Tooltip("Text colour of the lines chosen as evidence.")]
+    public Color evidenceColor = new Color(0.78f, 0.18f, 0.18f, 1f);
 
     // The clue for each line, per person, in the same order as conversations[personID]
     private readonly Dictionary<string, List<ClueData>> lineClues = new Dictionary<string, List<ClueData>>();
@@ -160,7 +161,7 @@ public class ConversationListUI : MonoBehaviour
     }
 
     // The text of a person's conversation. While the accuse screen is open every line is a link
-    // (so it can be clicked), the chosen lines are highlighted and a hint line goes on top.
+    // (so it can be clicked), the chosen lines are coloured and a hint line goes on top.
     // Also used by the Bookmarks page, so both pages look and work the same.
     public string BuildConversationText(string personID)
     {
@@ -172,7 +173,7 @@ public class ConversationListUI : MonoBehaviour
             return string.Join("\n\n", lines);
 
         lineClues.TryGetValue(personID, out List<ClueData> clues);
-        string highlight = ColorUtility.ToHtmlStringRGBA(evidenceHighlight);
+        string chosenColor = ColorUtility.ToHtmlStringRGBA(evidenceColor);
 
         StringBuilder text = new StringBuilder();
         string hint = evidence.IsFull ? evidenceFullHint : evidenceHint;
@@ -183,9 +184,9 @@ public class ConversationListUI : MonoBehaviour
             bool chosen = clues != null && i < clues.Count && evidence.IsSelected(clues[i]);
 
             text.Append("\n\n<link=\"").Append(i).Append("\">");
-            if (chosen) text.Append("<mark=#").Append(highlight).Append('>');
+            if (chosen) text.Append("<color=#").Append(chosenColor).Append('>');
             text.Append(lines[i]);
-            if (chosen) text.Append("</mark>");
+            if (chosen) text.Append("</color>");
             text.Append("</link>");
         }
 

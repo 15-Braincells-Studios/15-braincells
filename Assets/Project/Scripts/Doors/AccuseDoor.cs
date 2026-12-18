@@ -12,6 +12,8 @@ public class AccuseDoor : MonoBehaviour
     [Tooltip("Scripts to disable while the popup is open (player movement, camera look, interaction...). " +
              "If left empty, the PlayerMovement in the scene is used.")]
     public MonoBehaviour[] disableWhileOpen;
+    [Tooltip("Silenced while the popup is open. Found in the scene if left empty.")]
+    [SerializeField] private FootstepAudio footstepAudio;
 
     // The door whose accuse screen is open right now, or null when none is
     public static AccuseDoor Current { get; private set; }
@@ -52,6 +54,9 @@ public class AccuseDoor : MonoBehaviour
             if (player != null)
                 disableWhileOpen = new MonoBehaviour[] { player };
         }
+
+        if (footstepAudio == null)
+            footstepAudio = FindFirstObjectByType<FootstepAudio>();
     }
 
     private void OnDestroy()
@@ -131,5 +136,10 @@ public class AccuseDoor : MonoBehaviour
     {
         foreach (var script in disableWhileOpen)
             if (script != null) script.enabled = enabled;
+
+        // Disabling movement leaves the CharacterController's last velocity in place,
+        // so FootstepAudio would keep "walking" behind the accuse screen
+        if (footstepAudio != null)
+            footstepAudio.SetFootstepsEnabled(enabled);
     }
 }
