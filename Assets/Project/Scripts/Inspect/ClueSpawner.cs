@@ -23,6 +23,11 @@ public class ClueSpawner : MonoBehaviour
     [Header("Prefab per kind")]
     [Tooltip("A sheet of paper. Needs a GeneratedNote (sets the inspect tag) and a collider.")]
     public GeneratedNote notePrefab;
+    [Tooltip("Used instead of the note prefab on a spawn point that stands upright (a wall): the paper with a nail. " +
+             "Empty: always the note prefab.")]
+    public GeneratedNote pinnedNotePrefab;
+    [Tooltip("How far (in degrees) the paper may lean back from straight up and still count as upright and get the pinned model.")]
+    [Range(0f, 90f)] public float uprightAngle = 45f;
     [Tooltip("A letter, scroll or ledger. Empty: the note prefab is used.")]
     public GeneratedNote documentPrefab;
     [Tooltip("Used for items that have no override below. Empty: the item is skipped with a warning.")]
@@ -112,6 +117,10 @@ public class ClueSpawner : MonoBehaviour
                 continue;
             }
 
+            // a paper on a wall gets the nail, a paper lying on a desk stays plain
+            if (prefab == notePrefab && pinnedNotePrefab != null && IsUpright(point))
+                prefab = pinnedNotePrefab;
+
             GeneratedNote note = Instantiate(prefab, point.transform.position, point.transform.rotation, point.transform);
             note.Assign(clue);
             spawned.Add(note.gameObject);
@@ -145,6 +154,14 @@ public class ClueSpawner : MonoBehaviour
             case ClueForm.Visual: return visualPrefab;
             default: return null;
         }
+    }
+
+    // The paper models stand upright with their face along the blue (forward) axis.
+    // So the paper stands up when that axis is close to level, and lies flat when it points up or down.
+    bool IsUpright(ClueSpawnPoint point)
+    {
+        float tilt = Vector3.Angle(point.transform.forward, Vector3.ProjectOnPlane(point.transform.forward, Vector3.up));
+        return tilt <= uprightAngle;
     }
 
     // A random free point in the clue's room that takes its kind of object.

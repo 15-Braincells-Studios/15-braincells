@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using TMPro;
-using UnityEngine.SceneManagement;
+using Project.Scripts.Core;
 
 public class Timer : MonoBehaviour
 {
@@ -53,6 +53,6 @@ public class Timer : MonoBehaviour
     public void RestartLevel()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneLoader.Reload();
     }
 }

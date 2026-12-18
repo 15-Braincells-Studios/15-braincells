@@ -51,6 +51,11 @@ public class MainMenuManager : MonoBehaviour
     [Header("Testing Levels")]
     [Tooltip("Fixed cases from MurderGenerator/Data/FixedCases.")]
     [SerializeField] private TextAsset[] testLevelCases;
+
+    [Header("Play Button Fixed Case")]
+    [Tooltip("On: the Play button starts the fixed case below instead of a random one.")]
+    [SerializeField] private bool usePlayButtonFixedCase;
+    [SerializeField] private TextAsset playButtonFixedCase;
     
     [Header ("Menu Navigation")]
     [SerializeField] private MenuNavigation menuNavigation;
@@ -60,6 +65,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject creditsButton;
     [SerializeField] private GameObject quitGameButton;
     [SerializeField] private GameObject mainMenuButton;
+    [SerializeField] private GameObject testLevelButton;
     
 
 
@@ -131,11 +137,22 @@ public class MainMenuManager : MonoBehaviour
         PlayerPrefs.SetInt("currentDay", currentDay);
         PlayerPrefs.Save();
 
-        // The normal Play button always gives a random case.
-        SelectedCase.Random();
+        // Toggle on: the chosen fixed case. Toggle off: a random case.
+        if (usePlayButtonFixedCase && playButtonFixedCase != null)
+        {
+            SelectedCase.Fixed(playButtonFixedCase);
+            Debug.Log($"Starting fixed case {playButtonFixedCase.name}");
+        }
+        else
+        {
+            if (usePlayButtonFixedCase)
+                Debug.LogWarning("MainMenuManager: fixed case toggle is on but no case is assigned; playing a random case.", this);
+            SelectedCase.Random();
+        }
 
         Debug.Log("Starting investigation Day " + currentDay);
-        SceneManager.LoadScene(gameSceneName);
+        Localization.ResetSuspects();
+        SceneLoader.Load(gameSceneName);
         Debug.Log("it should load scene");
     }
 
@@ -145,8 +162,8 @@ public class MainMenuManager : MonoBehaviour
     {
         mainMenuPanel.SetActive(false);
         testingLevelsPanel.SetActive(true);
-        
-        menuNavigation.SelectButton(audioButton); 
+
+        menuNavigation.SelectButton(testLevelButton);
     }
     
     // Hook this up on the level buttons with the int set to 0 for Level 1, 1 for Level 2.
@@ -161,7 +178,8 @@ public class MainMenuManager : MonoBehaviour
         SelectedCase.Fixed(testLevelCases[index]);
 
         Debug.Log($"Starting test level {index + 1} ({testLevelCases[index].name})");
-        SceneManager.LoadScene(gameSceneName);
+        Localization.ResetSuspects();
+        SceneLoader.Load(gameSceneName);
     }
 
     // SETTINGS MENU

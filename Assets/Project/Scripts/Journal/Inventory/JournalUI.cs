@@ -12,7 +12,7 @@ public class JournalUI : MonoBehaviour
     public Image selectedItemImage;
     public TMP_Text itemName;
     public TMP_Text itemDescription;
-
+    [SerializeField] private FootstepAudio footstepAudio;
     [Header("On top of the accuse screen")]
     [Tooltip("Found in the journal if left empty.")]
     public JournalTabs tabs;
@@ -45,7 +45,7 @@ public class JournalUI : MonoBehaviour
 
     void Start()
     {
-        openInventoryAction = InputSystem.actions.FindAction("Openinventory");
+        openInventoryAction = InputSystem.actions.FindAction("OpenJournal");
 
         if (accuseManager == null)
             accuseManager = FindFirstObjectByType<AccuseManager>(FindObjectsInactive.Include);
@@ -56,17 +56,18 @@ public class JournalUI : MonoBehaviour
 
         if (playerMovement != null)
             playerMovement.enabled = true;
-        SetOpen(true);
+        SetOpen(false);
     }
 
     void Update()
     {
         // Don't open the journal on top of the pause menu
         if (Time.timeScale == 0f) return;
-
-        openInventoryAction = InputSystem.actions.FindAction("OpenJournal");
+        
         if (openInventoryAction.WasPressedThisFrame())
         {
+            footstepAudio.SetFootstepsEnabled(false);
+
             if (IsOpen)
                 Close();
             // The accuse screen is open: it hides itself and opens the journal on top
@@ -88,6 +89,7 @@ public class JournalUI : MonoBehaviour
         }
 
         if (IsOpen) SetOpen(false);
+        footstepAudio.SetFootstepsEnabled(true);
     }
 
     // Opens the journal on top of the accuse screen, just to read.
@@ -175,6 +177,18 @@ public class JournalUI : MonoBehaviour
         IsOpen = open;
 
         journal.SetActive(open);
+
+        if (open)
+        {
+            if (tabs == null)
+                tabs = FindFirstObjectByType<JournalTabs>(FindObjectsInactive.Include);
+
+            if (tabs != null)
+            {
+                MenuNavigation.UsingMouse = false;
+                tabs.SelectCurrentTab();
+            }
+        }
 
         if (userFeedback != null)
         {

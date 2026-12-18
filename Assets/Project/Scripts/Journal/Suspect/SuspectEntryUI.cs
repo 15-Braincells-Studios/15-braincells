@@ -3,6 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using UnityEngine.EventSystems;
+
 public class SuspectEntryUI : MonoBehaviour
 {
     [SerializeField] private Button entryButton;
@@ -13,7 +15,7 @@ public class SuspectEntryUI : MonoBehaviour
     private Sprite portrait;
     private Color emptyPortraitColor;
     public string CharacterId => characterId;
-
+    
     public void Setup(SuspectData suspect, Sprite portrait, Action<SuspectData> onSelected)
     {
         characterId = suspect.character_id;
@@ -39,5 +41,5 @@ public class SuspectEntryUI : MonoBehaviour
             portraitImage.preserveAspect = true;
         }
     }
-
+    
 }

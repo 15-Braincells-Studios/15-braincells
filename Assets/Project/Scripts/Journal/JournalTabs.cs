@@ -75,7 +75,6 @@ public class JournalTabs : MonoBehaviour
         if (selectedTab == null)
             OpenObjective();
     }
-
     public void OpenObjective()
     {
         CloseAllTabs();
@@ -215,5 +214,12 @@ public class JournalTabs : MonoBehaviour
         conversation.SetActive(false);
         bookmarks.SetActive(false);
         suspects.SetActive(false);
+    }
+    public void SelectCurrentTab()
+    {
+        if (selectedTab == null)
+            OpenObjective();
+        else if (selectedTab == objectiveTabImage)
+            menuNavigation.SelectButton(objectiveButton);
     }
 }

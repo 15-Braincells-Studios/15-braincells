@@ -23,6 +23,8 @@ public class FootstepAudio : MonoBehaviour
     private float stepTimer;
     private int lastClipIndex = -1;
 
+    private bool footstepsEnabled = true;
+
     private void Awake()
     {
         if (characterController == null)
@@ -37,7 +39,13 @@ public class FootstepAudio : MonoBehaviour
         if (characterController == null || footstepSource == null)
             return;
 
-        // Get the player's horizontal movement speed.
+        // Stop footsteps when disabled or game is paused.
+        if (!footstepsEnabled || Time.timeScale <= 0f)
+        {
+            StopFootsteps();
+            return;
+        }
+
         Vector3 velocity = characterController.velocity;
         velocity.y = 0f;
 
@@ -59,15 +67,29 @@ public class FootstepAudio : MonoBehaviour
         }
     }
 
+    public void SetFootstepsEnabled(bool enabled)
+    {
+        footstepsEnabled = enabled;
+
+        if (!enabled)
+            StopFootsteps();
+    }
+
+    private void StopFootsteps()
+    {
+        stepTimer = 0f;
+
+        if (footstepSource != null)
+            footstepSource.Stop();
+    }
+
     private void PlayFootstep()
     {
         if (footstepClips == null || footstepClips.Length == 0)
             return;
 
-        // Choose a random sound.
         int randomIndex = Random.Range(0, footstepClips.Length);
 
-        // Avoid playing the same sound twice in a row.
         if (footstepClips.Length > 1)
         {
             while (randomIndex == lastClipIndex)
@@ -78,10 +100,8 @@ public class FootstepAudio : MonoBehaviour
 
         lastClipIndex = randomIndex;
 
-        // Slightly vary the pitch.
         footstepSource.pitch = Random.Range(minPitch, maxPitch);
 
-        // Play the selected footstep.
         footstepSource.PlayOneShot(
             footstepClips[randomIndex],
             footstepVolume

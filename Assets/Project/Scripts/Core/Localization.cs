@@ -123,6 +123,13 @@ namespace Project.Scripts.Core
                 suspect.has_been_met = true;
             }
         }
+        public static void ResetSuspects()
+        {
+            foreach (SuspectData suspect in Suspects)
+            {
+                suspect.has_been_met = false;
+            }
+        }
         // Checks if a dialogue entry is marked as an important clue
         public static bool IsClue(string key)
         {

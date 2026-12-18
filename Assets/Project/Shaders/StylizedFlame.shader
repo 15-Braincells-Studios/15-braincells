@@ -4,6 +4,8 @@
 // so no texture is needed. Every flame picks its own random seed from its world position and
 // flickers by itself, so all torches can share one material and no script has to touch it per frame
 // (this keeps the flames compatible with the SRP Batcher). TorchFlicker.cs only scales the flame.
+// Moving flames (the candle in the player's hand) need "Fixed Seed" on their material, otherwise
+// the seed changes every frame while walking and the flame jitters.
 Shader "15Braincells/StylizedFlame"
 {
     Properties
@@ -35,6 +37,8 @@ Shader "15Braincells/StylizedFlame"
         // off: the flame always stands straight up in the world (torches, candles on tables)
         // on: the flame follows the object's own up axis, e.g. a candle held in the hand that tilts
         [ToggleUI] _AlignToObject ("Align To Object Up", Float) = 0
+        // on: fixed seed, for flames that move (the candle in the player's hand)
+        [ToggleUI] _FixedSeed ("Fixed Seed (moving flame)", Float) = 0
     }
 
     SubShader
@@ -83,6 +87,7 @@ Shader "15Braincells/StylizedFlame"
                 float _FlickerSpeed;
                 half _FlickerAmount;
                 half _AlignToObject;
+                half _FixedSeed;
             CBUFFER_END
 
             struct Attributes
@@ -162,7 +167,10 @@ Shader "15Braincells/StylizedFlame"
                 output.uv = input.uv;
 
                 // random seed per flame, taken from where the flame stands in the world
-                float seed = Hash21(center.xz + center.y * 0.37) * 100.0;
+                // (moving flames use a fixed number, else the seed would change every frame)
+                float seed = _FixedSeed > 0.5
+                    ? 17.0
+                    : Hash21(center.xz + center.y * 0.37) * 100.0;
 
                 // same two-layer flicker TorchFlicker used to send: slow breathing + faster crackle
                 float ft = _Time.y * _FlickerSpeed;

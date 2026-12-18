@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Project.Scripts.Core;
 using UnityEngine;
 using TMPro;
 using GenClue = FifteenBraincells.MurderGenerator.Output.Clue;
@@ -15,9 +16,11 @@ public class ConversationListUI : MonoBehaviour
     public List<ClueData> ConversationClues { get; } = new List<ClueData>();
 
     public TMP_Text conversationText;
+    public TMP_Text characterNameText;
     public GameObject conversationEntryPrefab;
     public Transform content;
-
+    public TMP_Text characterRealNameText;
+    
     [Header("Evidence (journal opened from the accuse screen)")]
     [Tooltip("First line of the conversation while lines can be chosen as evidence. {0} = the evidence counter, e.g. [2/5]")]
     public string evidenceHint = "Click a line to add it as evidence {0}";
@@ -123,6 +126,23 @@ public class ConversationListUI : MonoBehaviour
             return;
 
         shownPersonID = personID;
+
+        foreach (Transform child in content)
+        {
+            ConversationEntryUI entry = child.GetComponent<ConversationEntryUI>();
+
+            if (entry != null && entry.PersonID == personID)
+            {
+                var suspect = System.Array.Find(Localization.Suspects, s => s.character_id == personID);
+
+                if (suspect != null)
+                    characterRealNameText.text = suspect.name;
+
+                characterNameText.text = entry.personNameText.text;
+                break;
+            }
+        }
+
         Redraw();
     }
 

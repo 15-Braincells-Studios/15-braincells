@@ -28,8 +28,6 @@ public class AccuseManager : MonoBehaviour
     public TMP_Text culpritLabel;
     [Tooltip("Found in the scene if left empty.")]
     public JournalUI journalUI;
-    public string pickTargetText = "Select as target";
-    public string pickCulpritText = "Select as culprit";
     
     [Header("Evidence")]
     public EvidencePicker evidencePicker;
@@ -65,7 +63,10 @@ public class AccuseManager : MonoBehaviour
     [Tooltip("Keep your old rule: also require all clue items to be collected. Turn off until supporting evidence is implemented.")]
     public bool requireAllClues = false;
 
-    private const string PlaceholderText = "{ Select Character }";
+    // Text keys in Resources/English.json (group "Accuse Screen")
+    private const string PlaceholderKey = "accuse_select_character";   // target/culprit button before a choice
+    private const string PickTargetKey = "accuse_pick_target";         // journal's confirm button when choosing the target
+    private const string PickCulpritKey = "accuse_pick_culprit";       // journal's confirm button when choosing the culprit
 
     private string selectedTargetId;
     private string selectedCulpritId;
@@ -145,7 +146,7 @@ public class AccuseManager : MonoBehaviour
     // Target button: choose the target on the journal's suspects page
     public void PickTarget()
     {
-        OpenJournalToPick(pickTargetText, selectedTargetId, id =>
+        OpenJournalToPick(Localization.Get(PickTargetKey), selectedTargetId, id =>
         {
             selectedTargetId = id;
             targetFromJournal = false;
@@ -156,7 +157,7 @@ public class AccuseManager : MonoBehaviour
     // Culprit button: choose the culprit on the journal's suspects page
     public void PickCulprit()
     {
-        OpenJournalToPick(pickCulpritText, selectedCulpritId, id =>
+        OpenJournalToPick(Localization.Get(PickCulpritKey), selectedCulpritId, id =>
         {
             selectedCulpritId = id;
             culpritFromJournal = false;
@@ -257,7 +258,7 @@ public class AccuseManager : MonoBehaviour
         if (label == null) return;
 
         label.text = characterId == null
-            ? PlaceholderText
+            ? Localization.Get(PlaceholderKey)
             : CaseManager.Instance.GetDisplayName(characterId);
     }
 

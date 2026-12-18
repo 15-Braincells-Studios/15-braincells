@@ -160,7 +160,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AccuseDoor
   accuseCanvas: {fileID: 1879901464}
   disableWhileOpen:
-  - {fileID: 1209737220}
+  - {fileID: 0}
 --- !u!1 &72008099 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5031971013883987809, guid: c0860fe5e76828043b227d8214fba575, type: 3}
@@ -345,10 +345,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5572288824657550145, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 5572288824657550145, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -361,9 +357,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 5572288824657550145, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 5572288824657550145, guid: dc45edbc3f34db94e814b971cfef4be4, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -955,6 +951,63 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &502406466
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2896664513219903051, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_Name
+      value: PlayerActionBased
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -18.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.3663
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
 --- !u!114 &513484162 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1573849456961546816, guid: 4d579b60ab3dafe4386c98099a234f2d, type: 3}
@@ -1100,11 +1153,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3bb8b2d93625e134e9ef18ec0bfd4bd7, type: 3}
---- !u!20 &583015109 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 4638932010850724385, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-  m_PrefabInstance: {fileID: 2023545096}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &584728716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1158,10 +1206,6 @@ PrefabInstance:
       value: IdleRoyalLibrarian
       objectReference: {fileID: 0}
     - target: {fileID: 1612628460405892355, guid: 934416609f3b3d64084ae841260a2848, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 1612628460405892355, guid: 934416609f3b3d64084ae841260a2848, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -1174,9 +1218,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 1612628460405892355, guid: 934416609f3b3d64084ae841260a2848, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 1612628460405892355, guid: 934416609f3b3d64084ae841260a2848, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -1359,14 +1403,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5482204905985416919, guid: 8aa06946ef296914e8068f6e951e7a94, type: 3}
-      propertyPath: gameoverScreen
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5482204905985416919, guid: 8aa06946ef296914e8068f6e951e7a94, type: 3}
-      propertyPath: playerMovement
-      value: 
-      objectReference: {fileID: 1209737220}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1955,10 +1991,6 @@ PrefabInstance:
       value: IdlePrince
       objectReference: {fileID: 0}
     - target: {fileID: 1271185310170727343, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 1271185310170727343, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -1971,9 +2003,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 1271185310170727343, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 1271185310170727343, guid: 215a9a535833fab4a9d53da9c27c84cb, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -2122,7 +2154,7 @@ PrefabInstance:
     - target: {fileID: 4703839263655884449, guid: eff9d6d6ef47bd141bc454b30270643a, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1209737220}
+      objectReference: {fileID: 0}
     - target: {fileID: 4703839263655884449, guid: eff9d6d6ef47bd141bc454b30270643a, type: 3}
       propertyPath: journalUI
       value: 
@@ -2134,7 +2166,7 @@ PrefabInstance:
     - target: {fileID: 4703839263655884449, guid: eff9d6d6ef47bd141bc454b30270643a, type: 3}
       propertyPath: itemInspector
       value: 
-      objectReference: {fileID: 1209737224}
+      objectReference: {fileID: 0}
     - target: {fileID: 7506640770380495281, guid: eff9d6d6ef47bd141bc454b30270643a, type: 3}
       propertyPath: m_Name
       value: MenuCanvas
@@ -2216,6 +2248,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 318282499}
   m_SourcePrefab: {fileID: 100100000, guid: 67f1976cd8cdf304491889a7a09738a2, type: 3}
+--- !u!114 &1010890859 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7741791419281492324, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
+  m_PrefabInstance: {fileID: 502406466}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db27ce2e0072044ea553fd01b1d7857, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
 --- !u!1001 &1022481135
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2347,6 +2390,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9755f5c6a33cb64da844e430813d915, type: 3}
+--- !u!1001 &1171668542
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1314462897262535054, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: forms
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1314462897262535054, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: roomId
+      value: kitchen
+      objectReference: {fileID: 0}
+    - target: {fileID: 2950999206633507592, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_Name
+      value: Item Spawn Point
+      objectReference: {fileID: 0}
+    - target: {fileID: 2950999206633507592, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.67219245
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.74037653
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 95.527
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886448423402754374, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8b3ebdd4eb5ecf24eb6531b39b76f15a, type: 3}
 --- !u!1001 &1176193480
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2458,7 +2570,7 @@ PrefabInstance:
     - target: {fileID: 7598836766213778561, guid: 3c63db35677e29045803998c12d798c3, type: 3}
       propertyPath: playerMovement
       value: 
-      objectReference: {fileID: 1209737220}
+      objectReference: {fileID: 0}
     - target: {fileID: 8514987150546213730, guid: 3c63db35677e29045803998c12d798c3, type: 3}
       propertyPath: bookmarkManager
       value: 
@@ -2473,28 +2585,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 445621762969931193, guid: c0860fe5e76828043b227d8214fba575, type: 3}
   m_PrefabInstance: {fileID: 790068084}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1209737220 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2352490284217864596, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-  m_PrefabInstance: {fileID: 2023545096}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f0dce8919ad933418ab8ca5f5257f56, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
---- !u!114 &1209737224 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4226227178733897899, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-  m_PrefabInstance: {fileID: 2023545096}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61ca72277b3632843a77b997d7759c4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemInspector
 --- !u!1 &1233569341 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e1d235b4905c0e248b066725683131a4, type: 3}
@@ -2554,17 +2644,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &1407387733 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6131237223212871516, guid: 3c63db35677e29045803998c12d798c3, type: 3}
-  m_PrefabInstance: {fileID: 1176193480}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d66283b0d51bbe94f88f7be1a0fd6a70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!1001 &1346546048
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.18831
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -16.52517
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 122.41158
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460673924680726458, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5353902528326264557, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_Name
+      value: ItemSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 5353902528326264557, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 663649ecd9fdfe742a1f2b1ef5c5c214, type: 3}
 --- !u!1001 &1519951465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2616,6 +2756,14 @@ PrefabInstance:
     - target: {fileID: 2949749954195456658, guid: c816fc376f1417b43bbf388299e9e90f, type: 3}
       propertyPath: m_Name
       value: CaseManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7360255806158401772, guid: c816fc376f1417b43bbf388299e9e90f, type: 3}
+      propertyPath: fixedCase
+      value: 
+      objectReference: {fileID: 4900000, guid: f15a7f2a332c44141bfcb4a1112f4751, type: 3}
+    - target: {fileID: 7360255806158401772, guid: c816fc376f1417b43bbf388299e9e90f, type: 3}
+      propertyPath: useFixedSeed
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3023,75 +3171,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2619086233303812490, guid: e1d235b4905c0e248b066725683131a4, type: 3}
---- !u!1001 &2023545096
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1774811340643034571, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2896664513219903051, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_Name
-      value: PlayerActionBased
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -17.31
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.45
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -9.48
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367756099596992662, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4226227178733897899, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: inventory
-      value: 
-      objectReference: {fileID: 1407387733}
-    - target: {fileID: 5841965767235910403, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
-      propertyPath: inventory
-      value: 
-      objectReference: {fileID: 1407387733}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a39d34bbf4fff0f4f89225cd63521869, type: 3}
 --- !u!1001 &2024728412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3420,10 +3499,6 @@ PrefabInstance:
       value: IdleChef
       objectReference: {fileID: 0}
     - target: {fileID: 6937255978040129946, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 6937255978040129946, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3436,9 +3511,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 6937255978040129946, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 6937255978040129946, guid: e2538cc3fd1a58b44a48089620a4e701, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -3509,10 +3584,6 @@ PrefabInstance:
       value: IdleHeadofHousehold
       objectReference: {fileID: 0}
     - target: {fileID: 2718988315363738083, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 2718988315363738083, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3525,9 +3596,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 2718988315363738083, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 2718988315363738083, guid: 70d19c286ad66664db9378d83b5c0117, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -3554,10 +3625,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3570,9 +3637,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 2672085275290026102, guid: 613089262b063ef4d9349d9a2f03a26b, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -3643,10 +3710,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 598031033532797320, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 598031033532797320, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3659,9 +3722,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 598031033532797320, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 598031033532797320, guid: 519ef2c46db705a4c8e1c2ac71651efd, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -3776,10 +3839,6 @@ PrefabInstance:
       value: IdleHeadOfGuard
       objectReference: {fileID: 0}
     - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3792,9 +3851,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 5993356827593383306, guid: 54d80771c38b8964aa555910d04183f5, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -3865,10 +3924,6 @@ PrefabInstance:
       value: IdleGuard2
       objectReference: {fileID: 0}
     - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3881,9 +3936,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 3462027968480015187, guid: c24b51cfffd8e254c90d550216cbd8ad, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -3910,10 +3965,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5107234726383242644, guid: 892bb13b738816848990b105d4c4a6e9, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 5107234726383242644, guid: 892bb13b738816848990b105d4c4a6e9, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -3926,9 +3977,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 5107234726383242644, guid: 892bb13b738816848990b105d4c4a6e9, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 5107234726383242644, guid: 892bb13b738816848990b105d4c4a6e9, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -4108,10 +4159,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -4124,9 +4171,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 4187979225566412124, guid: aa00977f45c530041938cdb218dd06eb, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -4254,10 +4301,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -4270,9 +4313,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 1618133334905865117, guid: 9f93c2257f00cd84fba720ac8c19e4e9, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -4343,10 +4386,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 165536846038159171, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 165536846038159171, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -4359,9 +4398,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 165536846038159171, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 165536846038159171, guid: 6c3d07c388ce0144e89fc63b66c98f82, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -4521,10 +4560,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1209737220}
-    - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
       propertyPath: DialogBox
       value: 
       objectReference: {fileID: 72008099}
@@ -4537,9 +4572,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1301317403}
     - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
-      propertyPath: PlayerCamera
+      propertyPath: footstepAudio
       value: 
-      objectReference: {fileID: 583015109}
+      objectReference: {fileID: 1010890859}
     - target: {fileID: 760772878778181112, guid: 933006029c470b94db83c909a2b8cfa6, type: 3}
       propertyPath: InteractPrompt
       value: 
@@ -4618,9 +4653,9 @@ SceneRoots:
   - {fileID: 1176193480}
   - {fileID: 869844058}
   - {fileID: 993970062}
-  - {fileID: 2023545096}
   - {fileID: 790068084}
   - {fileID: 2073945116}
+  - {fileID: 502406466}
   - {fileID: 1519951465}
   - {fileID: 1733605294}
   - {fileID: 756157545}
@@ -4644,3 +4679,5 @@ SceneRoots:
   - {fileID: 1081177321}
   - {fileID: 1621485725}
   - {fileID: 2024728412}
+  - {fileID: 1171668542}
+  - {fileID: 1346546048}

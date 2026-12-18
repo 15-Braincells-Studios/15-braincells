@@ -43,6 +43,17 @@ public class ItemInspector : MonoBehaviour
     [Tooltip("Journal clues. Empty: found in the scene.")]
     public ClueManager clueManager;
 
+    public GameObject hintText;
+    public GameObject notePanel;
+    [Tooltip("The 'Read Plain Text [T]' row in the hints. Only shown for notes with text.")]
+    public GameObject plainTextHint;
+    [Tooltip("Only the words of the hint, so they can switch between Read and Close Plain Text.")]
+    public TMP_Text plainTextHintLabel;
+    [Tooltip("The dark box that holds the plain text.")]
+    public GameObject plainTextPanel;
+    public TMP_Text plainText;
+    private string currentNoteText = "";
+
     private GameObject inspectCopy;
     private bool canRotate = true;
     private DocumentView openDocument;
@@ -68,6 +79,7 @@ public class ItemInspector : MonoBehaviour
     private InputAction scrollAction;
     private InputAction pointAction;
     private InputAction clickAction;
+    private InputAction plainTextAction;
 
     void Start()
     {
@@ -105,8 +117,12 @@ public class ItemInspector : MonoBehaviour
         scrollAction = InputSystem.actions.FindAction("UI/ScrollWheel");
         pointAction = InputSystem.actions.FindAction("UI/Point");
         clickAction = InputSystem.actions.FindAction("UI/RightClick");
+        plainTextAction = InputSystem.actions.FindAction("Player/PlainText");
+
+        if (plainTextAction == null)
+            Debug.LogWarning("ItemInspector: no 'PlainText' action in the Player map of the Input Actions asset, the T key won't work.");
     }
-    
+
     void Update()
     {
         if (inspectCopy == null)
@@ -144,6 +160,13 @@ public class ItemInspector : MonoBehaviour
         // reading a generated note, letter or object puts it in the journal
         if (note != null)
             AddToJournal(note.ToClueData());
+
+        // notes with something to read get the note panel and the plain text hint
+        bool hasText = note != null && note.ReadText != "";
+        currentNoteText = hasText ? note.ReadText : "";
+        if (noteText != null)
+            noteText.text = hasText ? note.ReadText : "";
+        SetNoteMode(hasText);
 
         // DEMO ONLY: an item of the presentation case (like the toxin vial) becomes evidence when inspected
         AddPresentationItem(target);
@@ -220,7 +243,7 @@ public class ItemInspector : MonoBehaviour
         Inspectable inspectable = inspectObject.GetComponent<Inspectable>();
         return inspectable != null ? inspectable.itemSO : null;
     }
-    
+
     void OpenInspect(GameObject target, string itemName, GeneratedNote note)
     {
         // notes and letters are shown straight on and can't be turned; other things keep the angle the player sees them at
@@ -313,7 +336,7 @@ public class ItemInspector : MonoBehaviour
 
         return bounds;
     }
-    
+
     void UpdateInspecting()
     {
         // Escape is handled by PauseMenuManager, which calls CloseInspect()
@@ -322,6 +345,10 @@ public class ItemInspector : MonoBehaviour
             CloseInspect();
             return;
         }
+
+        // T toggles the plain text, only for notes that have text
+        if (plainTextAction != null && currentNoteText != "" && plainTextAction.WasPressedThisFrame())
+            TogglePlainText();
 
         // rotate around the pivot while left mouse is held (not for notes and letters)
         if (canRotate && leftClickAction.IsPressed())
@@ -370,7 +397,7 @@ public class ItemInspector : MonoBehaviour
         Transform cam = inspectCamera.transform;
         cam.position = inspectPivot.position - cam.forward * fitDistance * zoom;
     }
-    
+
     // The collider under the mouse on the inspect stage, or null
     Collider FindHoveredCollider()
     {
@@ -417,7 +444,7 @@ public class ItemInspector : MonoBehaviour
             Debug.LogWarning("Deze clue heeft geen Item SO!");
             return;
         }
-        
+
         // put it in the journal's inventory; if it's full, the clue stays where it is
         if (inventory != null)
         {
@@ -445,7 +472,7 @@ public class ItemInspector : MonoBehaviour
         // the journal's clues tab hooks in here later
         Debug.Log("Clue found: " + clue.itemSO.itemName);
     }
-    
+
     // Opens the small door on the copy, and on the real prop so it stays open
     void OpenHatch(StatueHatch hatch)
     {
@@ -480,10 +507,41 @@ public class ItemInspector : MonoBehaviour
             noteText.gameObject.SetActive(false);
     }
 
+    void SetNoteMode(bool showNote)
+    {
+        if (notePanel != null) notePanel.SetActive(showNote);
+        if (noteText != null) noteText.gameObject.SetActive(showNote);
+        if (hintText != null) hintText.SetActive(!showNote);
+        if (plainTextHint != null) plainTextHint.SetActive(showNote);
+        if (plainTextPanel != null) plainTextPanel.SetActive(false);
+        if (plainTextHintLabel != null) plainTextHintLabel.text = "Read Plain Text";
+    }
+
+    public void TogglePlainText()
+    {
+        if (plainTextPanel == null)
+            return;
+
+        bool show = !plainTextPanel.activeSelf;
+        plainText.text = currentNoteText;
+        plainTextPanel.SetActive(show);
+        
+        if (inspectCopy != null)
+            inspectCopy.SetActive(!show);
+        
+        if (noteText != null)
+            noteText.gameObject.SetActive(!show);
+
+        if (plainTextHintLabel != null)
+            plainTextHintLabel.text = show ? "Close Plain Text T" : "Read Plain Text T";
+    }
+
     // Called by Interact here, or by PauseMenuManager when Escape is pressed
     public void CloseInspect()
     {
-        if (!IsOpen) return;
+        if (noteText != null)
+            noteText.text = "";
+        SetNoteMode(false);
 
         SetHovered(null, null);
         foundText.text = "";

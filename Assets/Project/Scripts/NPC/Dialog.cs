@@ -39,16 +39,23 @@ namespace Project.Scripts.NPC
         private readonly HashSet<GenClue> addedToJournal = new();
         
         [SerializeField] private float npcHeight = 1.8f;
-        
+        [SerializeField] private CandleHolder candleHolder;
         [SerializeField] private ClueManager clueManager;
         [SerializeField] private GameObject InteractPrompt;
-        
         [SerializeField] private GameObject DialogBox;
         [SerializeField] private TMP_Text DialogueText;
         [SerializeField] private GameObject NextLinePrompt;
         [SerializeField] private TMP_Text SpeakerNameText;
+        [SerializeField] private FootstepAudio footstepAudio;
         
         [SerializeField] private float TypeSpeed = 0.02f;
+
+        [Tooltip("Lines longer than this are shown as several dialog boxes (the journal still gets one entry)")]
+        [SerializeField] private int maxCharsPerBox = 120;
+
+        // What the dialog box actually shows: _lines with long lines split into several boxes
+        private readonly List<string> _displayLines = new();
+        private readonly List<string> _displayGroups = new();
 
         private int lineIndex = 0;
         
@@ -80,6 +87,12 @@ namespace Project.Scripts.NPC
             // using the new input systems interact button E for keyboard
             _interactAction = InputSystem.actions.FindAction("Interact");
             dialogueCamera.Priority = inactivePriority;
+
+            // NPC prefabs can't reference the scene's player, so find it when it isn't set in the inspector
+            if (PlayerCamera == null) PlayerCamera = Camera.main;
+            if (player == null) player = FindAnyObjectByType<PlayerMovement>();
+            if (footstepAudio == null) footstepAudio = FindFirstObjectByType<FootstepAudio>();
+            if (candleHolder == null) candleHolder = FindFirstObjectByType<CandleHolder>();
         }
 
         private void OnDisable()
@@ -162,7 +175,9 @@ namespace Project.Scripts.NPC
         // start dialogue and turn on dialogue panels while turning off interaction panel
         private void StartDialogue()
         {
+            if (candleHolder != null) candleHolder.SetCandleVisible(false);
             player.SetCanMove(false);
+            candleHolder.SetCandleVisible(false);
             SuspectData suspect = System.Array.Find(
                 Localization.Suspects,
                 s => s.character_id == characterId
@@ -252,10 +267,22 @@ namespace Project.Scripts.NPC
                     conversationListUI.AddConversationLine(characterId, _lines[i], _groups[i], clues[i]);
                 }
             }
-            if (_lines.Count == 0) return;  
-            
+            if (_lines.Count == 0) return;
+
+            // Split long lines over several dialog boxes; the journal above already got the full lines
+            _displayLines.Clear();
+            _displayGroups.Clear();
+            for (int i = 0; i < _lines.Count; i++)
+            {
+                int before = _displayLines.Count;
+                SplitLine(_lines[i], maxCharsPerBox, _displayLines);
+                for (int j = before; j < _displayLines.Count; j++)
+                    _displayGroups.Add(_groups[i]);
+            }
+
             SetCanInteract(false);
             isInteracting = true;
+            if (footstepAudio != null) footstepAudio.SetFootstepsEnabled(false);
             PlayerHud.Hide(this);
             dialogueCamera.Priority = activePriority;
             DialogueText.text = "";
@@ -268,8 +295,10 @@ namespace Project.Scripts.NPC
         // stop all dialogue and turn off all panels
         private void EndDialogue()
         {
+            if (candleHolder != null) candleHolder.SetCandleVisible(true);
             PlayerCamera.cullingMask = originalMask; 
             player.SetCanMove(true);
+            if (footstepAudio != null) footstepAudio.SetFootstepsEnabled(true);
             StopAllCoroutines();
             isInteracting = false;
             PlayerHud.Show(this);
@@ -277,6 +306,7 @@ namespace Project.Scripts.NPC
             DialogueText.text = "";
             NextLinePrompt.SetActive(false);
             DialogBox.SetActive(false);
+            candleHolder.SetCandleVisible(true); 
             if (SpeakerNameText != null) SpeakerNameText.text = "";
 
             // first conversation ever: explain where conversations end up
@@ -291,11 +321,11 @@ namespace Project.Scripts.NPC
                 var cm = CaseManager.Instance;
                 SpeakerNameText.text = (cm != null && !string.IsNullOrEmpty(characterId))
                     ? cm.GetDisplayName(characterId)
-                    : _groups[lineIndex];
+                    : _displayGroups[lineIndex];
             }
 
             isTyping = true;
-            DialogueText.text = _lines[lineIndex];
+            DialogueText.text = _displayLines[lineIndex];
             DialogueText.maxVisibleCharacters = 0;
             DialogueText.ForceMeshUpdate();
             int totalChars = DialogueText.textInfo.characterCount;
@@ -316,12 +346,59 @@ namespace Project.Scripts.NPC
 
             lineIndex++;
             
-            if (lineIndex >= _lines.Count)
+            if (lineIndex >= _displayLines.Count)
             {
                 EndDialogue();
                 return;
             }
             StartCoroutine(WriteLine());
+        }
+
+        // Cuts a line into parts of at most maxChars, of roughly equal length,
+        // preferring to cut after a sentence (". ", "! ", "? ", ", ") and otherwise at a space.
+        private static void SplitLine(string line, int maxChars, List<string> parts)
+        {
+            line = (line ?? "").Trim();
+            if (maxChars <= 0)
+            {
+                parts.Add(line);
+                return;
+            }
+
+            while (line.Length > maxChars)
+            {
+                int boxesLeft = Mathf.CeilToInt(line.Length / (float)maxChars);
+                int target = line.Length / boxesLeft;
+                int cut = FindBreak(line, target, maxChars);
+                parts.Add(line.Substring(0, cut).Trim());
+                line = line.Substring(cut).Trim();
+            }
+            if (line.Length > 0 || parts.Count == 0) parts.Add(line);
+        }
+
+        // Best place to cut: a sentence end near the target, else a space near the target, else a hard cut
+        private static int FindBreak(string line, int target, int maxChars)
+        {
+            int minCut = maxChars / 3; // don't leave a tiny first part
+            int best = -1;
+            int bestScore = int.MaxValue;
+
+            for (int i = minCut; i <= maxChars && i < line.Length; i++)
+            {
+                if (line[i] != ' ') continue;
+                char prev = line[i - 1];
+                bool sentenceEnd = prev == '.' || prev == '!' || prev == '?';
+                bool comma = prev == ',' || prev == ';' || prev == ':';
+
+                // distance from the target, with a big bonus for clean sentence breaks
+                int score = Mathf.Abs(i - target) - (sentenceEnd ? maxChars : comma ? maxChars / 3 : 0);
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    best = i;
+                }
+            }
+            return best > 0 ? best : maxChars;
         }
     }
 }
