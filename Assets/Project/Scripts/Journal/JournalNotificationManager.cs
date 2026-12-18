@@ -25,6 +25,9 @@ public class JournalNotificationManager : MonoBehaviour
             notificationContainer
         );
         notification.Show(message);
-        audioSource.PlayOneShot(notificationSound);
+
+        // Not set in every scene: a missing sound must not break the dialogue or clue code that called this
+        if (audioSource != null && notificationSound != null)
+            audioSource.PlayOneShot(notificationSound);
     }
 }
