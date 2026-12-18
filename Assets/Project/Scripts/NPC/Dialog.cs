@@ -46,6 +46,7 @@ namespace Project.Scripts.NPC
         [SerializeField] private TMP_Text DialogueText;
         [SerializeField] private GameObject NextLinePrompt;
         [SerializeField] private TMP_Text SpeakerNameText;
+        [SerializeField] private FootstepAudio footstepAudio;
         
         [SerializeField] private float TypeSpeed = 0.02f;
 
@@ -90,6 +91,8 @@ namespace Project.Scripts.NPC
             // NPC prefabs can't reference the scene's player, so find it when it isn't set in the inspector
             if (PlayerCamera == null) PlayerCamera = Camera.main;
             if (player == null) player = FindAnyObjectByType<PlayerMovement>();
+            if (footstepAudio == null) footstepAudio = FindFirstObjectByType<FootstepAudio>();
+            if (candleHolder == null) candleHolder = FindFirstObjectByType<CandleHolder>();
         }
 
         private void OnDisable()
@@ -172,6 +175,7 @@ namespace Project.Scripts.NPC
         // start dialogue and turn on dialogue panels while turning off interaction panel
         private void StartDialogue()
         {
+            if (candleHolder != null) candleHolder.SetCandleVisible(false);
             player.SetCanMove(false);
             candleHolder.SetCandleVisible(false);
             SuspectData suspect = System.Array.Find(
@@ -278,6 +282,7 @@ namespace Project.Scripts.NPC
 
             SetCanInteract(false);
             isInteracting = true;
+            if (footstepAudio != null) footstepAudio.SetFootstepsEnabled(false);
             PlayerHud.Hide(this);
             dialogueCamera.Priority = activePriority;
             DialogueText.text = "";
@@ -290,8 +295,10 @@ namespace Project.Scripts.NPC
         // stop all dialogue and turn off all panels
         private void EndDialogue()
         {
+            if (candleHolder != null) candleHolder.SetCandleVisible(true);
             PlayerCamera.cullingMask = originalMask; 
             player.SetCanMove(true);
+            if (footstepAudio != null) footstepAudio.SetFootstepsEnabled(true);
             StopAllCoroutines();
             isInteracting = false;
             PlayerHud.Show(this);
